@@ -679,11 +679,11 @@ def main():
     ap.add_argument("--dry-history", action="store_true", help="不更新 sent_history.json（用于测试）")
     args = ap.parse_args()
 
-    base_url = os.environ.get("LLM_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1").strip()
-    api_key = os.environ.get("LLM_API_KEY", "").strip()
-    model = os.environ.get("LLM_MODEL", "kimi-k3.1-pro").strip()
+    base_url = (os.environ.get("LLM_BASE_URL") or "").strip() or "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    api_key = (os.environ.get("LLM_API_KEY") or "").strip()
+    model = (os.environ.get("LLM_MODEL") or "").strip() or "kimi-k3.1-pro"
     if not api_key:
-        print("ERROR: 缺少环境变量 LLM_API_KEY", file=sys.stderr)
+        print("ERROR: 缺少环境变量 LLM_API_KEY（请检查 GitHub Secrets 中的 LLM_API_KEY 是否拼写正确）", file=sys.stderr)
         raise SystemExit(2)
 
     dt = bj_now()

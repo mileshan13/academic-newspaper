@@ -48,18 +48,25 @@ jobs:
 
       - name: 抓取最新经管文献并生成结构化精读
         id: fetch
-        continue-on-error: true
         run: |
+          set +e
           python fetch_and_summarize.py
-          echo "exit_code=0" >> "$GITHUB_OUTPUT"
+          rc=$?
+          set -e
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -eq 10 ]; then
+            echo "今日无足够新增文献，跳过排版与发送。"
+            exit 0
+          fi
+          exit "$rc"
 
       - name: 排印老报纸头版、离线 HTML 与原生邮件正文
-        if: steps.fetch.outcome == 'success'
+        if: steps.fetch.outputs.exit_code == '0'
         run: |
           python newspaper_gen.py
 
       - name: 发送原生 HTML 图文学术快报
-        if: steps.fetch.outcome == 'success'
+        if: steps.fetch.outputs.exit_code == '0'
         run: |
           TODAY=$(date +%Y-%m-%d)
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
@@ -69,7 +76,7 @@ jobs:
           fi
 
       - name: 上传当日头版与交互 HTML 归档（保留 30 天）
-        if: steps.fetch.outcome == 'success'
+        if: steps.fetch.outputs.exit_code == '0'
         uses: actions/upload-artifact@v4
         with:
           name: academic-briefing-${{ github.run_number }}
@@ -80,7 +87,7 @@ jobs:
           retention-days: 30
 
       - name: 保存已发送去重记录与期号
-        if: steps.fetch.outcome == 'success' && github.event.inputs.dry_run != 'true'
+        if: steps.fetch.outputs.exit_code == '0' && github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "academic-briefing-bot"
           git config user.email "actions@users.noreply.github.com"
