@@ -1615,6 +1615,7 @@ def build_gmail_html(C, out_gmail_html):
                 f"{esc(b['takeaway'])}</div>"
                 if b.get("takeaway") else ""
             )
+            tag_div = f"<div style='margin-top:5px;'>{tag_spans}</div>" if tag_spans else ""
             item_trs.append(
                 f"<tr><td style='padding:10px 12px;background-color:#f6efdc;border-bottom:1px dashed #c5b48e;'>"
                 f"<div style='font-size:15px;font-weight:700;line-height:1.4;font-family:{font_head};'>{title_link}</div>"
@@ -1622,7 +1623,7 @@ def build_gmail_html(C, out_gmail_html):
                 f"<div style='font-size:12px;color:#75654b;margin-top:2px;'>"
                 f"{esc(b.get('authors', ''))} ｜ <strong style='color:#4c3f2c;'>{esc(b.get('source', ''))}</strong></div>"
                 f"{take}"
-                f"{f'<div style=\"margin-top:5px;\">{tag_spans}</div>' if tag_spans else ''}"
+                f"{tag_div}"
                 f"</td></tr>"
             )
         brief_sections.append(
