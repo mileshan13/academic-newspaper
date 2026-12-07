@@ -1,0 +1,11 @@
+{
+  "delivery_mode": "individual",
+  "recipients": [
+    {
+      "email": "mileshan13@gmail.com",
+      "name": "Owner",
+      "enabled": true,
+      "added": "2026-12-05"
+    }
+  ]
+}

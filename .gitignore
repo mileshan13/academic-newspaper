@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+newspaper_today.png
+briefing_today.html
+email_gmail.html
+email_today.txt
+hero_inline.jpg
+chart_inline.png
+newspaper_content.json
+*.log
