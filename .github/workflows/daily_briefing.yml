@@ -2,8 +2,11 @@ name: 每日学术快讯自动推送
 
 on:
   schedule:
-    # 每天北京时间 08:00 = UTC 00:00
-    - cron: "0 0 * * *"
+    # 错峰非整点双保险（避开全球 UTC 00:00 拥堵高峰；当日已发则 08:17 自动幂等跳过）
+    # 每天北京时间 07:37 = UTC 23:37（主触发）
+    - cron: "37 23 * * *"
+    # 每天北京时间 08:17 = UTC 00:17（兜底补发）
+    - cron: "17 0 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -50,12 +53,19 @@ jobs:
         id: fetch
         run: |
           set +e
-          python fetch_and_summarize.py
+          EXTRA_ARGS=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --force"
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --dry-history"
+          fi
+          python fetch_and_summarize.py $EXTRA_ARGS
           rc=$?
           set -e
           echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
           if [ "$rc" -eq 10 ]; then
-            echo "今日无足够新增文献，跳过排版与发送。"
+            echo "今日已发送或无足够新增文献，自动跳过排版与发送。"
             exit 0
           fi
           exit "$rc"

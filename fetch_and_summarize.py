@@ -677,6 +677,7 @@ def sanitize_and_finalize(data, candidates, dt, issue_num):
 def main():
     ap = argparse.ArgumentParser(description="抓取最新经管文献并调用大模型生成 newspaper_content.json")
     ap.add_argument("--dry-history", action="store_true", help="不更新 sent_history.json（用于测试）")
+    ap.add_argument("--force", action="store_true", help="忽略当日已发送记录，强制重新生成一期（用于手动补发）")
     args = ap.parse_args()
 
     base_url = (os.environ.get("LLM_BASE_URL") or "").strip() or "https://dashscope.aliyuncs.com/compatible-mode/v1"
@@ -687,7 +688,13 @@ def main():
         raise SystemExit(2)
 
     dt = bj_now()
+    date_iso = dt.strftime("%Y-%m-%d")
     hist = load_history()
+
+    if not args.force and not args.dry_history and date_iso in (hist.get("sent_dates") or []):
+        print(f"ALREADY_SENT: 今日 ({date_iso}) 已完成云端推送，自动跳过重复发送。")
+        raise SystemExit(10)
+
     issue_num = int(hist.get("last_issue", 4)) + 1
 
     print(f"[1/3] 正在从 OpenAlex / NBER RSS / 中文顶刊官网抓取最新文献 ({dt.strftime('%Y-%m-%d')})...")
