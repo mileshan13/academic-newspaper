@@ -7,8 +7,6 @@ on:
     - cron: '37 23 * * *'
     # 每天北京时间 08:17 = UTC 00:17（兜底补发）
     - cron: '17 0 * * *'
-    # 临时实测探针（验证 GitHub schedule 触发，验证后立即移除；当日已发自动幂等跳过不重发邮件）
-    - cron: '47 2 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
