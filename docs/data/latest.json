@@ -1,0 +1,248 @@
+{
+  "date_g": "2026年12月8日",
+  "date_iso": "2026-12-08",
+  "weekday": "星期二 · 丙午年十月三十",
+  "issue": "第 005 期",
+  "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
+  "stats": {
+    "total": 17,
+    "journals_updated": 10,
+    "econ_fin": 6,
+    "mgmt": 4,
+    "cn_top": 4,
+    "working_papers": 3
+  },
+  "headline": "数字货币博弈、AI代理与分配新解",
+  "headline_sub": "聚焦AER连续处理DID、MS央行数字货币、NBER大模型结构宏观与CHIP中国收入差距",
+  "hero_img": "illus_hero.jpg",
+  "hero_caption": "图：货币权衡、算力星仪与城乡均衡（AI铜版画）",
+  "trend_title": "头版 · 跨刊趋势观察",
+  "trend_paras": [
+    {
+      "title": "公私数字货币竞合与审慎监管边界重构",
+      "body": "金融与管理顶刊形成罕见隔空对话：JF 中 Gorton 等实证揭示多数稳定币便利收益偏低甚至为负，私人造币须靠声誉、技术与美元需求方能立足；MS 同期则以结构模型证明，央行数字货币（CBDC）采纳与银行存款挤出的关键不在计息，而在与商业银行互联互通及线下网点，设适度持有上限即可大幅缓解存款分流。JF 另文亦警示，单纯提高高碳贷款风险权重可能反常挤出清洁企业信贷。"
+    },
+    {
+      "title": "大语言模型渗入结构宏模、司法文本与产品监管",
+      "body": "AI 研究正从效率测算跃迁至建模范式革新：NBER w36089 直接以冻结预训练大模型取代经典消费—储蓄结构模型中的理性预期，零调参即同步复现失业消费悬崖等五大消费之谜；NBER w36094 指出劳动者对 AI 替代的乐观偏差会拉低高敞口职业薪资；MS 与《中国工业经济》则分别探讨 AI 自适应产品上市后精简审查的反直觉激励，以及用大模型解析司法判决书检验数字司法创新。"
+    },
+    {
+      "title": "因果识别精进与收入分配的“预分配”转向",
+      "body": "AER 十二月号刊发 Callaway、Goodman-Bacon 与 Sant'Anna 的连续处理双重差分里程碑论文，直指常用 TWFE 估计量在连续剂量比较中的选择偏误。分配议题上，Chetty 等最新 NBER 论文将教育等“预分配”政策纳入最优税收理论，主张整体更累进、税转更平缓；《中国工业经济》基于 2018—2023 年 CHIP 微观数据亦印证，城乡差距收窄与城乡内部扩大并存，须靠高质量就业与财产性收入破局。"
+    }
+  ],
+  "chart": {
+    "title": "本期经管议题分布",
+    "caption": "口径：当日精选之10种顶刊与工作论文（共17篇）",
+    "bars": [
+      {"label": "数字货币与金融监管", "count": 5},
+      {"label": "AI建模与算法治理", "count": 5},
+      {"label": "方法前沿与组织生态", "count": 4},
+      {"label": "收入分配与宏观政策", "count": 3}
+    ]
+  },
+  "leads": [
+    {
+      "category": "英文·经济",
+      "title_zh": "连续处理双重差分法：识别边界与估计新解",
+      "title_en": "Difference-in-Differences with a Continuous Treatment",
+      "authors": "Brantly Callaway · Andrew Goodman-Bacon · Pedro H. C. Sant’Anna",
+      "source": "American Economic Review · 2026年12月",
+      "url": "https://doi.org/10.1257/aer.20240137",
+      "question": "政策干预强度呈连续变化时，传统双向固定效应（TWFE）与双重差分能否可靠识别剂量—反应因果效应",
+      "method": "建立连续处理剂量下的非参数因果识别框架，分解 TWFE 估计量的隐含权重结构，并提出规避选择偏误的稳健估计程序与实证演示",
+      "finding": "标准平行趋势仅能识别特定剂量的处理组平均效应，无法排除跨剂量比较中的选择偏误；常用 TWFE 估计量依底层因果构件产生多重扭曲解释，须引入更强平行趋势假设并改用新估计量。",
+      "implication": "为关税税率、环保标准、补贴强度等连续政策评估确立新计量规范，应用实证须重检剂量外生性与强平行趋势。",
+      "keywords": ["连续处理DID", "因果识别", "TWFE偏误"]
+    },
+    {
+      "category": "英文·管理",
+      "title_zh": "央行数字货币设计与家庭银行存款选择",
+      "title_en": "Central Bank Digital Currency and Banking Choices",
+      "authors": "Jiaqi Li · Andrew Usher · Yu Zhu",
+      "source": "Management Science · 2026年12月",
+      "url": "https://doi.org/10.1287/mnsc.2025.02581",
+      "question": "家庭如何在央行数字货币（CBDC）与商业银行存款间配置流动资产，非价格产品设计怎样左右存款挤出效应",
+      "method": "构建并估计家庭流动资产配置与银行选择结构模型，反事实模拟互联互通接口、网点覆盖、计息与持有上限的采纳与福利效应",
+      "finding": "与银行统一界面互联互通、线下服务网点覆盖两大非价格属性是采纳与存款分流的核心决定因素；网点覆盖更惠及农村家庭，计息偏向高收入群体；设定适度较高的持有上限可大幅压低存款挤出且仅微损储户福利。",
+      "implication": "CBDC 制度设计应优先布局“银行生态互联 + 合理持有上限”，在金融普惠与维护商业银行吸储稳定间取得帕累托平衡。",
+      "keywords": ["央行数字货币", "存款挤出", "结构模型"]
+    },
+    {
+      "category": "中文·经济",
+      "title_zh": "中国居民收入差距变动：2018—2023",
+      "title_en": "",
+      "authors": "罗楚亮 · 李实 · 陈基平",
+      "source": "《中国工业经济》· 2026年第10期",
+      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=123994",
+      "question": "2018—2023 年间中国居民总体收入差距、城乡收入格局及各分项收入来源的不均等贡献如何演化",
+      "method": "采用中国家庭收入调查项目（CHIP）2018 年与 2023 年两轮住户微观调查数据，开展城乡分组对比与分项收入基尼分解",
+      "finding": "居民总体收入差距保持相对稳定，但内部呈现显著对冲：农村中高收入群体增速高于城镇居民与流动人口，带动城乡差距明显下降，而城镇与农村各自内部不均等仍上升；工资、养老金与住房折算租金收敛差距，经营净收入与财产性收入推升不均等。",
+      "implication": "共同富裕政策须兼顾高质量充分就业、强化再分配调节与拓宽居民财产性收入渠道，精准化解城乡内部分化。",
+      "keywords": ["收入差距", "CHIP调查", "城乡收敛"]
+    }
+  ],
+  "briefs": [
+    {
+      "category": "econ_fin",
+      "title_zh": "私人“造币”何以立足：稳定币的便利收益之谜",
+      "title_en": "Making Money",
+      "authors": "Gary Gorton · Chase P. Ross · Sharon Y. Ross",
+      "source": "JF 2026.12",
+      "tags": ["稳定币", "便利收益"],
+      "takeaway": "多数稳定币便利收益偏低甚至为负，宏观环境、声誉、技术与美元需求决定其能否平价流通。",
+      "url": "https://doi.org/10.1111/jofi.70105"
+    },
+    {
+      "category": "econ_fin",
+      "title_zh": "绿色资本监管：审慎监管、信贷配置与气候政策",
+      "title_en": "Green Capital Requirements: Prudential Regulation, Credit Allocation, and Climate Policy",
+      "authors": "Martin Oehmke · Marcus M. Opp",
+      "source": "JF 2026.12",
+      "tags": ["绿色金融", "银行资本监管"],
+      "takeaway": "提高高碳企业风险权重反可能挤出清洁企业信贷，资本监管的核心价值在于增强气候政策可信度。",
+      "url": "https://doi.org/10.1111/jofi.70104"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "监管自适应AI新产品：适度减审会否激励更优研发",
+      "title_en": "Regulating Adaptive New Products: Can Less Oversight Lead to Better Development Practices?",
+      "authors": "Jiayi Lai · Liang Xu · Xin Fang · Tinglong Dai",
+      "source": "MS 2026.12",
+      "tags": ["AI产品监管", "博弈模型"],
+      "takeaway": "以FDA预设变更计划建两阶段博弈模型，阐明适度简化AI产品上市后复审何以反促优质开发。",
+      "url": "https://doi.org/10.1287/mnsc.2024.08402"
+    },
+    {
+      "category": "cn_top",
+      "title_zh": "网络连接条件与电子商务法律纠纷：兼论数字司法创新发展的影响",
+      "title_en": "",
+      "authors": "王欢欢 · 黄露斯 · 袁劲 · 郭文涛",
+      "source": "《中国工业经济》2026年第10期",
+      "tags": ["大语言模型", "数字司法"],
+      "takeaway": "用大模型结构化司法判决书，证实网络改善与互联网法院显著促进小额电商与知产纠纷制度化维权。",
+      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=123995"
+    },
+    {
+      "category": "working_papers",
+      "title_zh": "引入AI代理的结构宏观经济学：大模型拟合消费之谜",
+      "title_en": "Structural Macroeconomics with AI Agents",
+      "authors": "Antonio Coppola · Andreas Schaab",
+      "source": "NBER w36089",
+      "tags": ["AI代理", "结构宏观"],
+      "takeaway": "用冻结预训练大模型取代结构宏观中的理性预期，零调参即同步复现失业消费悬崖等五大消费之谜。",
+      "url": "https://www.nber.org/papers/w36089"
+    },
+    {
+      "category": "working_papers",
+      "title_zh": "机会均等与结果均等：最优“预分配”政策理论",
+      "title_en": "Equality of Opportunity vs Equality of Outcomes: A Theory of Optimal Predistribution",
+      "authors": "Raj Chetty · Henrik Kleven · Damián Vergara · Danny Yagan",
+      "source": "NBER w36090",
+      "tags": ["最优预分配", "机会均等"],
+      "takeaway": "拓展Mirrlees框架纳入教育等预分配政策，证实最优政策整体更累进但税收转移体系反更平缓。",
+      "url": "https://www.nber.org/papers/w36090"
+    },
+    {
+      "category": "econ_fin",
+      "title_zh": "通胀加速器：内生调价频率与菲利普斯曲线",
+      "title_en": "The Inflation Accelerator",
+      "authors": "Andrés Blanco · Corina Boar · Callum Jones · Virgiliu Midrigin",
+      "source": "AER 2026.12",
+      "tags": ["粘性价格", "通货膨胀"],
+      "takeaway": "多产品粘性价格模型揭示通胀与调价频率正反馈循环，高通胀期显著陡峭化菲利普斯曲线。",
+      "url": "https://doi.org/10.1257/aer.20250446"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "需求拉动型标准化：生态协同与互补者创新",
+      "title_en": "The image makers: Demand-led standardization for ecosystem alignment and innovation",
+      "authors": "Najoung Lim · Ram Ranganathan · Rajshree Agarwal",
+      "source": "SMJ 2026.12",
+      "tags": ["创新生态", "技术标准"],
+      "takeaway": "追溯DICOM医学影像标准史，揭示下游用户借混合治理凝聚诉求、倒逼供应商共建协同创新生态。",
+      "url": "https://doi.org/10.1002/smj.70146"
+    },
+    {
+      "category": "cn_top",
+      "title_zh": "AI直播vs.KOL直播：制造商直播模式选择研究",
+      "title_en": "",
+      "authors": "曹裕 · 邵童 · 易超群",
+      "source": "《管理科学学报》2026年第9期",
+      "tags": ["AI直播", "双渠道博弈"],
+      "takeaway": "消费者AI厌恶高时制造商反宜选AI直播且促零供共赢，KOL主播风险仅在低佣金时发挥作用。",
+      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20260903"
+    },
+    {
+      "category": "econ_fin",
+      "title_zh": "小微企业信贷的市场势力：二维聚束识别法",
+      "title_en": "Market power in small business lending: A two-dimensional bunching approach",
+      "authors": "Natalie Cox · Ernest Liu · Daniel Morrison · Sergio A. Cristovao Nascimento",
+      "source": "JFE 2026.12",
+      "tags": ["小微信贷", "二维聚束"],
+      "takeaway": "借SBA利率上限断点提出二维聚束法，高集中度市场统一收紧上限至1.25%可增借方剩余3.9%。",
+      "url": "https://doi.org/10.1016/j.jfineco.2026.104416"
+    },
+    {
+      "category": "working_papers",
+      "title_zh": "无畏而低薪：劳动者对AI替代预期分歧下的职业选择",
+      "title_en": "Unafraid and Underpaid: Occupational Choice When Workers Disagree About AI",
+      "authors": "Joshua S. Gans · Peter Landry",
+      "source": "NBER w36094",
+      "tags": ["AI冲击", "职业选择"],
+      "takeaway": "拓展明瑟模型证实：最乐观者涌入高AI敞口职业拉低均衡薪资，即便普遍焦虑市场仍反映乐观偏差。",
+      "url": "https://www.nber.org/papers/w36094"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "从关怀到伤害：使命型组织的“意义倒置”危机",
+      "title_en": "When Practices of Care Come to Signify Harm: Meaning Inversion and the Entanglement between Means and Ends in Child Welfare Organizations",
+      "authors": "Trevor Lyle Israelsen · Richard Gettys · Janet Mitchell · Ronald K. Mitchell",
+      "source": "AMJ 2026.12",
+      "tags": ["组织合法性", "意义倒置"],
+      "takeaway": "追踪跨世纪福利组织史提出“意义倒置”，揭示社会道德语境反转下旧有惯例如何反噬组织使命。",
+      "url": "https://doi.org/10.5465/amj.2024.1521"
+    },
+    {
+      "category": "cn_top",
+      "title_zh": "刑事司法改革与民营企业全要素生产率——来自企业合规改革的经验证据",
+      "title_en": "",
+      "authors": "林宁 · 韩尚杰 · 李青原",
+      "source": "《管理科学学报》2026年第9期",
+      "tags": ["企业合规", "民企TFP"],
+      "takeaway": "基于A股数据证实检察机关企业合规不起诉试点通过优化治理、缓融资约束与减税负显著提升民企TFP。",
+      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20260907"
+    },
+    {
+      "category": "econ_fin",
+      "title_zh": "本币债券市场发展：国债基准的互补与替代效应",
+      "title_en": "The Development of Domestic Bond Markets",
+      "authors": "Amanda Dos Santos",
+      "source": "RFS 2026.12",
+      "tags": ["本币债市", "定价基准"],
+      "takeaway": "巴西微观发债数据证实，早期国债充当定价基准降低不确定性并促企业发债，市场成熟后转向替代。",
+      "url": "https://doi.org/10.1093/rfs/hhag103"
+    }
+  ],
+  "footer_cols": [
+    {
+      "title": "方法与数据前沿",
+      "body": "AER 连续处理 DID 重塑剂量政策因果识别；JFE 二维聚束法精准拆解信贷市场势力；NBER 大模型 AI 代理与《中工经》大模型解析司法判决书拓宽了经管计算边界。"
+    },
+    {
+      "title": "中国议题焦点",
+      "body": "《中国工业经济》以 CHIP 2018—2023 数据刻画城乡收敛与内部分化，并检验互联网法院成效；《管理科学学报》从企业合规改革与 AI 直播揭示法治保护与渠道博弈。"
+    },
+    {
+      "title": "顶刊上新雷达",
+      "body": "本期上新卷期：AER 12月｜JF 12月｜JFE 12月｜RFS 12月｜MS 12月｜SMJ 12月｜AMJ 12月｜中国工业经济 第10期｜管理科学学报 第9期｜NBER w36089–w36094。"
+    },
+    {
+      "title": "编者案头记",
+      "body": "岁暮十月晦，微寒灯火清。由私人稳币至央行数币，由理性预期至大模型代理，经管之学恒在度量新工具与旧制度的张力。愿君展报片刻，常有新思。"
+    }
+  ],
+  "out_png": "newspaper_today.png",
+  "out_html": "briefing_today.html",
+  "out_txt": "email_today.txt"
+}

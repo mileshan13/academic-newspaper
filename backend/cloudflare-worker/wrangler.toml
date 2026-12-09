@@ -1,0 +1,17 @@
+name = "academic-newspaper-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# 每天北京时间 08:00（UTC 00:00）精准调用 GitHub workflow_dispatch，彻底杜绝 GitHub schedule 丢单
+[triggers]
+crons = ["0 0 * * *"]
+
+[vars]
+GITHUB_REPO = "mileshan13/academic-newspaper"
+GITHUB_WORKFLOW = "daily_briefing.yml"
+ALLOWED_ORIGIN = "*"
+
+# 在 Cloudflare 控制台或 `wrangler kv namespace create SUBSCRIBERS_KV` 后填入真实 id
+[[kv_namespaces]]
+binding = "SUBSCRIBERS_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

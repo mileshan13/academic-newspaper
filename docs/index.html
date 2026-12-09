@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>学术快报 · 每日经管顶刊复古早报免费订阅</title>
+<meta name="description" content="每天早上 8 点，把中英文经济与管理顶刊精粹装订成一封复古早报，免费送达你的邮箱。支持 QQ、163、Outlook、高校邮箱与 Gmail，随时一键退订。">
+<style>
+  :root {
+    --paper: #f1ead6;
+    --paper-deep: #e6dcc0;
+    --paper-card: #f8f3e4;
+    --paper-well: #eae0c4;
+    --ink: #221a11;
+    --ink-soft: #4c3e2c;
+    --ink-muted: #7a6a52;
+    --seal: #a82b22;
+    --seal-dark: #861e17;
+    --seal-soft: rgba(168, 43, 34, 0.09);
+    --line: #493b29;
+    --line-light: #c8b894;
+    --ok: #25643c;
+    --ok-bg: #e4f0e4;
+    --font-display: "STXingkai", "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC", "Songti SC", Georgia, serif;
+    --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, "Times New Roman", serif;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    --radius: 3px;
+    --shadow-paper: 0 14px 40px rgba(42, 31, 17, 0.10), 0 2px 6px rgba(42, 31, 17, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: #dfd4b6;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(255, 250, 236, 0.55) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(132, 108, 72, 0.14) 0%, transparent 55%),
+      repeating-linear-gradient(0deg, rgba(64, 48, 28, 0.018) 0px, rgba(64, 48, 28, 0.018) 1px, transparent 1px, transparent 4px);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding: 20px 14px 56px;
+  }
+
+  /* 纸质报版主容器 */
+  .sheet {
+    max-width: 1080px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid #b5a37e;
+    box-shadow: var(--shadow-paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 极细新闻纸纤维噪点层 */
+  .sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.24;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  }
+
+  .sheet-inner {
+    position: relative;
+    z-index: 1;
+    padding: 24px 36px 36px;
+  }
+
+  /* 顶部快捷条 */
+  .top-utility {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line-light);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    flex-wrap: wrap;
+  }
+  .top-utility .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink-soft);
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 3px rgba(37, 100, 60, 0.16);
+    display: inline-block;
+  }
+  .utility-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .utility-link {
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--ink-muted);
+    padding-bottom: 1px;
+    transition: color 0.18s, border-color 0.18s;
+  }
+  .utility-link:hover { color: var(--seal); border-color: var(--seal); }
+
+  /* 经典报头 */
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0 16px;
+    border-bottom: 4px double var(--line);
+  }
+  .mast-box {
+    border: 1px solid #968362;
+    background: var(--paper-well);
+    padding: 9px 14px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .mast-box strong {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--seal);
+    letter-spacing: 0.1em;
+    margin-bottom: 2px;
+  }
+  .mast-box.right { text-align: right; }
+
+  .mast-center {
+    text-align: center;
+    position: relative;
+    padding: 0 18px;
+  }
+  .mast-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .mast-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5.2vw, 56px);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    line-height: 1.05;
+    padding-left: 0.16em;
+  }
+  .seal-stamp {
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--seal);
+    background: var(--seal);
+    color: #fbf5e6;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.08;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-4deg);
+    box-shadow: 0 2px 5px rgba(168, 43, 34, 0.25);
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .mast-sub {
+    margin-top: 6px;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  .motto-bar {
+    text-align: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    color: var(--ink-soft);
+  }
+
+  /* 核心首屏：左侧极简订阅区 + 右侧真实样报预览 */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 32px;
+    padding: 32px 0 34px;
+    border-bottom: 2px solid var(--line);
+    align-items: start;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--seal);
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .hero-kicker::before {
+    content: "◆";
+    font-size: 10px;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 3.2vw, 36px);
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .hero-desc {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 22px;
+    max-width: 560px;
+  }
+
+  /* 面向零基础用户的订阅卡片 */
+  .sub-card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--line);
+    padding: 22px 24px 20px;
+    position: relative;
+    box-shadow: 4px 4px 0 rgba(73, 59, 41, 0.14);
+  }
+  .sub-card-tag {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: var(--seal);
+    color: #fcf7eb;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .step-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    margin-top: 6px;
+  }
+  .step-label span.hint {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .email-input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px;
+    font-size: 16px;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: #fffdf7;
+    border: 1.5px solid #9e8c6b;
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .email-input::placeholder { color: #a19279; }
+  .email-input:focus {
+    border-color: var(--seal);
+    box-shadow: 0 0 0 3px rgba(168, 43, 34, 0.14);
+  }
+
+  /* 常用邮箱一键补全胶囊（对小白极其友好） */
+  .suffix-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .suffix-chip {
+    border: 1px solid #c5b48e;
+    background: var(--paper-well);
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .suffix-chip:hover {
+    border-color: var(--seal);
+    color: var(--seal);
+    background: #fffaf0;
+  }
+
+  /* 智能拼写纠错提示 */
+  .typo-banner {
+    display: none;
+    margin-top: 9px;
+    padding: 8px 12px;
+    background: #fff6e4;
+    border: 1px solid #d7a64d;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: #6b470c;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .typo-banner.show { display: flex; }
+  .typo-fix-btn {
+    background: #6b470c;
+    color: #fff;
+    border: none;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* 偏好选项（默认已帮选好，小白可直接跳过） */
+  .pref-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+  }
+  .pref-option {
+    position: relative;
+    cursor: pointer;
+  }
+  .pref-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pref-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border: 1px solid var(--line-light);
+    background: #faf5e8;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink-soft);
+    border-radius: var(--radius);
+    transition: all 0.16s;
+  }
+  .pref-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid #968362;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .pref-option input:checked + .pref-box {
+    border-color: var(--seal);
+    background: #fff9f2;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .pref-option input:checked + .pref-box .pref-dot {
+    border-color: var(--seal);
+  }
+  .pref-option input:checked + .pref-box .pref-dot::after {
+    content: "";
+    position: absolute;
+    inset: 2.5px;
+    border-radius: 50%;
+    background: var(--seal);
+  }
+  .pref-badge {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--seal);
+    background: var(--seal-soft);
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+
+  /* 额外期刊点单（默认收起，不打扰小白） */
+  .custom-j-wrap {
+    margin-bottom: 16px;
+    border: 1px dashed #bfb08e;
+    background: #f6efe0;
+    border-radius: var(--radius);
+  }
+  .custom-j-toggle {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    text-align: left;
+  }
+  .custom-j-toggle:hover { color: var(--seal); }
+  .custom-j-toggle b { font-weight: 600; color: var(--ink); }
+  .custom-j-body {
+    display: none;
+    padding: 0 12px 12px;
+    border-top: 1px dashed #d6c8a8;
+  }
+  .custom-j-body.open { display: block; padding-top: 10px; }
+  .j-search-box { position: relative; }
+  .j-search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink);
+    background: #fffdf7;
+    border: 1px solid #a99774;
+    border-radius: var(--radius);
+    outline: none;
+  }
+  .j-search-input:focus { border-color: var(--seal); }
+  .j-dropdown {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 43px;
+    background: #fffdf8;
+    border: 1px solid #968362;
+    box-shadow: 0 10px 24px rgba(34, 26, 17, 0.16);
+    z-index: 30;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .j-dropdown.open { display: block; }
+  .j-drop-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #efe6d0;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .j-drop-item:last-child { border-bottom: none; }
+  .j-drop-item:hover { background: #f8efdc; }
+  .j-drop-meta { font-size: 11.5px; color: var(--ink-muted); }
+  .j-drop-add { color: var(--seal); font-weight: 600; font-size: 12px; white-space: nowrap; }
+  .selected-j-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .sel-j-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    background: var(--paper-card);
+    border: 1px solid var(--seal);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    border-radius: 999px;
+  }
+  .sel-j-tag button {
+    border: none;
+    background: none;
+    color: var(--seal);
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+  .j-quick-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .j-pick-chip {
+    border: 1px solid #cab994;
+    background: #fcf8ee;
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .j-pick-chip:hover { border-color: var(--seal); color: var(--seal); }
+
+  .submit-btn {
+    width: 100%;
+    height: 52px;
+    background: var(--seal);
+    color: #fdf8ec;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.12s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .submit-btn:hover { background: var(--seal-dark); }
+  .submit-btn:active { transform: translateY(1px); }
+  .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+  .error-msg {
+    display: none;
+    margin-top: 8px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--seal);
+  }
+  .error-msg.show { display: block; }
+
+  .trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-light);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .trust-strip span::before {
+    content: "✓ ";
+    color: var(--ok);
+    font-weight: 700;
+  }
+
+  /* 订阅成功回执卡片 */
+  .success-panel {
+    display: none;
+    padding: 6px 2px;
+    animation: fadeSlide 0.35s ease;
+  }
+  .success-panel.show { display: block; }
+  .success-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .success-seal {
+    width: 50px;
+    height: 50px;
+    border: 2.5px solid var(--seal);
+    color: var(--seal);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-7deg);
+    flex-shrink: 0;
+    background: rgba(168, 43, 34, 0.05);
+  }
+  .success-head h3 {
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .success-head p {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ok);
+  }
+  .receipt-box {
+    background: var(--paper-well);
+    border: 1px dashed #a89673;
+    padding: 12px 14px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .demo-note {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-muted);
+    background: #fff9ec;
+    border-left: 3px solid #c9973b;
+    padding: 7px 10px;
+    margin-bottom: 14px;
+  }
+  .success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-outline {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: all 0.16s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+  /* 右侧样报展示卡 */
+  .preview-frame {
+    background: var(--paper-well);
+    border: 1px solid #968362;
+    padding: 16px;
+    position: relative;
+  }
+  .preview-badge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding-bottom: 9px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .preview-badge strong { color: var(--seal); }
+
+  .engraving-box {
+    border: 2px solid var(--line);
+    padding: 4px;
+    background: var(--paper);
+    margin-bottom: 10px;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .engraving-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: sepia(0.18) contrast(1.03);
+    transition: transform 0.35s ease;
+  }
+  .engraving-box:hover img { transform: scale(1.02); }
+  .engraving-cap {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .sample-headline {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .sample-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .sample-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .stat-cell {
+    background: var(--paper-card);
+    border: 1px solid var(--line-light);
+    padding: 7px 4px;
+  }
+  .stat-cell b {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: var(--seal);
+    line-height: 1.15;
+  }
+  .stat-cell small {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .preview-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .preview-btn {
+    padding: 9px 10px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    background: var(--paper-card);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: all 0.16s;
+  }
+  .preview-btn:hover { background: var(--ink); color: var(--paper); }
+  .preview-btn.accent {
+    border-color: var(--seal);
+    color: var(--seal);
+  }
+  .preview-btn.accent:hover { background: var(--seal); color: #fff; }
+
+  /* 通用章节标题 */
+  .section {
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .section:last-of-type { border-bottom: none; padding-bottom: 12px; }
+  .sec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .sec-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title::before {
+    content: "";
+    width: 5px;
+    height: 20px;
+    background: var(--seal);
+    display: inline-block;
+  }
+  .sec-note {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  /* 三步看懂每天收到什么 */
+  .three-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .step-card {
+    background: var(--paper-card);
+    border: 1px solid var(--line-light);
+    padding: 18px 20px;
+    position: relative;
+  }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--seal);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .step-card h3 {
+    font-size: 16.5px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .step-card p {
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* 在线试读区域 */
+  .edition-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 7px 16px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: all 0.16s;
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .leads-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .lead-card {
+    background: var(--paper-card);
+    border: 1px solid #b5a37e;
+    border-top: 3px solid var(--seal);
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .lead-cat {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--seal);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .lead-title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .lead-en {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .lead-meta {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--line-light);
+  }
+  .lead-dim {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 7px;
+  }
+  .lead-dim strong { color: var(--ink); }
+  .lead-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .kw-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .kw {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    background: var(--paper-well);
+    border: 1px solid var(--line-light);
+    color: var(--ink-soft);
+    padding: 1px 7px;
+  }
+  .read-link {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--seal);
+    text-decoration: none;
+    border-bottom: 1px solid var(--seal);
+    white-space: nowrap;
+  }
+  .read-link:hover { color: var(--seal-dark); }
+
+  /* 速览筛选区 */
+  .briefs-panel { display: none; }
+  .briefs-panel.active { display: block; }
+  .leads-panel { display: none; }
+  .leads-panel.active { display: block; }
+
+  .filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .cat-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+  .cat-pill {
+    padding: 5px 12px;
+    border: 1px solid #b5a37e;
+    background: var(--paper-card);
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    cursor: pointer;
+    border-radius: 999px;
+  }
+  .cat-pill.active {
+    background: var(--seal);
+    border-color: var(--seal);
+    color: #fff;
+  }
+  .search-input {
+    height: 36px;
+    width: 240px;
+    max-width: 100%;
+    padding: 0 12px;
+    border: 1px solid #a99774;
+    background: #fffdf7;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink);
+    border-radius: var(--radius);
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--seal); }
+
+  .briefs-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .brief-item {
+    background: var(--paper-card);
+    border: 1px solid var(--line-light);
+    padding: 14px 16px;
+  }
+  .brief-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 4px;
+  }
+  .brief-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .brief-title:hover { color: var(--seal); }
+  .brief-src {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    color: var(--seal);
+    background: var(--seal-soft);
+    padding: 2px 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .brief-meta {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .brief-take {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* 顶刊名录墙 */
+  .journal-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .j-group {
+    background: var(--paper-well);
+    border: 1px solid var(--line-light);
+    padding: 14px 16px;
+  }
+  .j-group h4 {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--seal);
+    margin-bottom: 8px;
+    letter-spacing: 0.06em;
+  }
+  .j-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .j-tag {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: var(--paper-card);
+    border: 1px solid #cfc09f;
+    padding: 2px 8px;
+  }
+
+  /* 新读者 FAQ */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .faq-item {
+    background: var(--paper-card);
+    border: 1px solid var(--line-light);
+    padding: 14px 16px;
+  }
+  .faq-item h4 {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .faq-item p {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* 页脚 */
+  .footer {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 3px double var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px dotted var(--ink-muted); }
+  .footer a:hover { color: var(--seal); }
+
+  /* 弹窗（整图预览 / 一键退订） */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 18, 11, 0.72);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--paper);
+    border: 2px solid var(--line);
+    max-width: 460px;
+    width: 100%;
+    padding: 24px 24px 20px;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    animation: fadeSlide 0.22s ease;
+  }
+  .modal-box.wide {
+    max-width: 760px;
+    max-height: 92vh;
+    overflow: auto;
+    padding: 16px;
+  }
+  .modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line-light);
+    background: var(--paper-card);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .modal-close:hover { background: var(--seal); color: #fff; border-color: var(--seal); }
+  .modal-box h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .modal-box p.sub {
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  .modal-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line-light);
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 移动端 & 微信内置浏览器深度适配 */
+  @media (max-width: 860px) {
+    body { padding: 10px 8px 36px; }
+    .sheet-inner { padding: 16px 16px 24px; }
+    .masthead { grid-template-columns: 1fr; text-align: center; gap: 10px; padding: 14px 0; }
+    .mast-box, .mast-box.right { text-align: center; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 6px 10px; }
+    .mast-box strong { display: inline; margin: 0; }
+    .hero { grid-template-columns: 1fr; gap: 22px; padding: 20px 0 24px; }
+    .three-steps, .leads-grid, .briefs-list, .journal-groups, .faq-grid { grid-template-columns: 1fr; }
+    .pref-grid { grid-template-columns: 1fr; }
+    .sub-card { padding: 20px 16px 16px; }
+    .search-input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="sheet-inner">
+
+    <!-- 顶部轻状态栏 -->
+    <div class="top-utility">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>每日北京时间 <strong>08:00</strong> 自动投递 · 覆盖 28+ 中英文经管顶刊</span>
+      </div>
+      <div class="utility-actions">
+        <a class="utility-link" href="#sample-edition">先看今日样报</a>
+        <a class="utility-link" href="#faq">常见问题</a>
+        <button class="utility-link" type="button" id="openUnsubTop">取消 / 管理订阅</button>
+      </div>
+    </div>
+
+    <!-- 复古老报纸报头 -->
+    <header class="masthead">
+      <div class="mast-box">
+        <strong>本期报目</strong>
+        <span id="mastStats">收录 17 篇 · 覆刊 10 种<br>经金 6 ｜ 管理 4 ｜ 中文 4 ｜ WP 3</span>
+      </div>
+      <div class="mast-center">
+        <div class="mast-title-wrap">
+          <h1 class="mast-title">学术快报</h1>
+          <span class="seal-stamp" aria-hidden="true"><span>快</span><span>报</span></span>
+        </div>
+        <div class="mast-sub">The Academic Chronicle &middot; Econ &amp; Mgmt</div>
+      </div>
+      <div class="mast-box right">
+        <strong id="mastDate">2026年12月8日</strong>
+        <span id="mastIssue">星期二 · 丙午年十月三十<br>第 005 期 · 免费订阅</span>
+      </div>
+    </header>
+    <div class="motto-bar">格物致知 &middot; 经世济民 &middot; 每日经管顶刊精粹</div>
+
+    <!-- 首屏：零门槛订阅 + 真实样报预览 -->
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">面向学者、硕博生与商业研究者的免费早报</div>
+        <h2 class="hero-title">每天早上 8 点，把经管顶刊精粹装订成一封老报纸，送到你的邮箱</h2>
+        <p class="hero-desc">
+          不用记几十个期刊网址，也不用啃晦涩的长篇英文原文。每天打开常用邮箱，3 分钟看懂跨刊趋势、3 篇四维核心精读与中文速览，感兴趣点一下直达原文。
+        </p>
+
+        <!-- 小白友好型订阅卡片 -->
+        <div class="sub-card" id="subscribeBox">
+          <div class="sub-card-tag">3 秒免费订阅</div>
+
+          <form id="subForm" novalidate>
+            <div class="step-label">
+              <span>第一步：输入您的常用邮箱</span>
+              <span class="hint">支持 QQ / 163 / 学校邮箱 / Gmail</span>
+            </div>
+            <div class="input-row">
+              <input
+                type="email"
+                id="emailInput"
+                class="email-input"
+                placeholder="例如：123456@qq.com"
+                autocomplete="email"
+                inputmode="email"
+                required
+              >
+            </div>
+
+            <!-- 一键补全邮箱后缀 -->
+            <div class="suffix-bar" aria-label="快捷补全常用邮箱后缀">
+              <span>点一下补全：</span>
+              <button type="button" class="suffix-chip" data-suffix="@qq.com">@qq.com</button>
+              <button type="button" class="suffix-chip" data-suffix="@163.com">@163.com</button>
+              <button type="button" class="suffix-chip" data-suffix="@gmail.com">@gmail.com</button>
+              <button type="button" class="suffix-chip" data-suffix="@outlook.com">@outlook.com</button>
+              <button type="button" class="suffix-chip" data-suffix="@126.com">@126.com</button>
+            </div>
+
+            <!-- 错别字贴心纠错 -->
+            <div class="typo-banner" id="typoBanner">
+              <span id="typoText"></span>
+              <button type="button" class="typo-fix-btn" id="typoFixBtn">一键修正</button>
+            </div>
+
+            <div class="step-label" style="margin-top:16px;">
+              <span>第二步：选择偏好的内容（默认已帮您选好）</span>
+            </div>
+            <div class="pref-grid">
+              <label class="pref-option">
+                <input type="radio" name="pref" value="all" checked>
+                <span class="pref-box">
+                  <span class="pref-dot"></span>
+                  <span>全经管均衡</span>
+                  <span class="pref-badge">推荐</span>
+                </span>
+              </label>
+              <label class="pref-option">
+                <input type="radio" name="pref" value="econ_fin">
+                <span class="pref-box">
+                  <span class="pref-dot"></span>
+                  <span>偏经济与金融</span>
+                </span>
+              </label>
+              <label class="pref-option">
+                <input type="radio" name="pref" value="mgmt">
+                <span class="pref-box">
+                  <span class="pref-dot"></span>
+                  <span>偏管理与组织</span>
+                </span>
+              </label>
+              <label class="pref-option">
+                <input type="radio" name="pref" value="cn_top">
+                <span class="pref-box">
+                  <span class="pref-dot"></span>
+                  <span>中文顶刊优先</span>
+                </span>
+              </label>
+            </div>
+
+            <!-- 可选折叠：额外追踪期刊点单（小白默认不展开，有需求的学者可一键搜索添加） -->
+            <div class="custom-j-wrap">
+              <button type="button" class="custom-j-toggle" id="customJToggle" aria-expanded="false">
+                <span><b>＋ 想额外追踪其他期刊？</b>（选填 · 最多 5 本，发信自动置顶）</span>
+                <span id="customJArrow">展开 ▾</span>
+              </button>
+              <div class="custom-j-body" id="customJBody">
+                <div class="j-search-box">
+                  <input
+                    type="text"
+                    id="journalSearchInput"
+                    class="j-search-input"
+                    placeholder="输入中英文刊名搜索，如 Accounting / MIS Quarterly / Nature"
+                    autocomplete="off"
+                  >
+                  <div class="j-dropdown" id="journalDropdown"></div>
+                </div>
+                <div class="j-quick-picks">
+                  <span>热门加追：</span>
+                  <button type="button" class="j-pick-chip" data-name="Journal of Accounting Research" data-issn="0021-8456">+ JAR (会计)</button>
+                  <button type="button" class="j-pick-chip" data-name="MIS Quarterly" data-issn="0276-7783">+ MISQ (信息系统)</button>
+                  <button type="button" class="j-pick-chip" data-name="Journal of Marketing" data-issn="0022-2429">+ JM (营销)</button>
+                  <button type="button" class="j-pick-chip" data-name="Journal of Public Economics" data-issn="0047-2727">+ JPubE (公共经济)</button>
+                  <button type="button" class="j-pick-chip" data-name="Nature" data-issn="0028-0836">+ Nature</button>
+                </div>
+                <div class="selected-j-tags" id="selectedJournalTags"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <span>免费订阅每日早报</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <div class="error-msg" id="errorMsg" role="alert"></div>
+
+            <div class="trust-strip">
+              <span>永久免费，绝无广告</span>
+              <span>每天仅发 1 封早报</span>
+              <span>邮箱严格保密，随时一键退订</span>
+            </div>
+          </form>
+
+          <!-- 订阅成功回执 -->
+          <div class="success-panel" id="successPanel">
+            <div class="success-head">
+              <div class="success-seal"><span>订阅</span><span>成功</span></div>
+              <div>
+                <h3>欢迎成为《学术快报》读者！</h3>
+                <p>✓ 已为您登记成功，明早 08:00 起准时送达</p>
+              </div>
+            </div>
+            <div class="receipt-box" id="receiptDetail"></div>
+            <div class="demo-note" id="demoNotice" style="display:none;">
+              当前为<strong>前端交互体验版</strong>（尚未绑定线上订阅接口）。接入后端后，您的邮箱将自动加密入库并立即收到一封今日欢迎样报。
+            </div>
+            <div class="success-actions">
+              <a class="btn-outline" href="#sample-edition">先浏览今日样报 ↓</a>
+              <button type="button" class="btn-outline" id="subAnotherBtn">帮另一位朋友订阅</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：真实头版样报卡 -->
+      <aside class="preview-frame">
+        <div class="preview-badge">
+          <strong>最新一期实拍预览</strong>
+          <span id="previewMeta">第 005 期 · 2026-12-08</span>
+        </div>
+        <div class="engraving-box" id="openPosterFromHero" title="点击放大查看今日完整老报纸头版图">
+          <img src="assets/hero.jpg" alt="1930s 复古铜版学术社论插画">
+        </div>
+        <div class="engraving-cap" id="previewCaption">图：货币权衡、算力星仪与城乡均衡（复古铜版画）</div>
+        <div class="sample-headline" id="previewHeadline">数字货币博弈、AI代理与分配新解</div>
+        <div class="sample-sub" id="previewSub">聚焦AER连续处理DID、MS央行数字货币、NBER大模型结构宏观与CHIP中国收入差距</div>
+
+        <div class="sample-stats">
+          <div class="stat-cell"><b id="stTotal">17</b><small>本期篇数</small></div>
+          <div class="stat-cell"><b id="stJournals">10</b><small>覆盖顶刊</small></div>
+          <div class="stat-cell"><b>3</b><small>四维精读</small></div>
+          <div class="stat-cell"><b>08:00</b><small>每日送达</small></div>
+        </div>
+
+        <div class="preview-btn-row">
+          <button type="button" class="preview-btn accent" id="openPosterBtn">查看完整头版图</button>
+          <a class="preview-btn" href="#sample-edition">在线试读全文 ↓</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 三步看懂每天收到什么 -->
+    <section class="section">
+      <div class="sec-header">
+        <h2 class="sec-title">每天早上，您会在邮箱里收到什么？</h2>
+        <span class="sec-note">不挑设备，手机微信邮箱、电脑浏览器打开即看</span>
+      </div>
+      <div class="three-steps">
+        <div class="step-card">
+          <div class="step-num">壹</div>
+          <h3>点开即看图文老报纸</h3>
+          <p>邮件正文直接铺开复古报纸排版与铜版插画，不用下载任何软件或附件；同时附带整版高清头版图，方便收藏转发给课题组。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">贰</div>
+          <h3>3 分钟吃透 3 篇重磅精读</h3>
+          <p>均衡精选英文经济金融、英文管理学与中文顶刊，每篇拆成「研究问题、数据方法、核心发现、边际启示」四段大白话中文。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">叁</div>
+          <h3>每篇附真实直达链接</h3>
+          <p>所有文献均从官方学术数据库实时抓取，附带 DOI 与期刊官方直达按钮，看到感兴趣的研究，点一下就能跳去原论文页面。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 今日样报在线试读 -->
+    <section class="section" id="sample-edition">
+      <div class="sec-header">
+        <h2 class="sec-title">今日样报 · 在线试读</h2>
+        <div class="edition-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="leads">重点四维精读（3 篇）</button>
+          <button type="button" class="tab-btn" data-tab="briefs">全量文献速览（可筛选）</button>
+        </div>
+      </div>
+
+      <div class="leads-panel active" id="leadsPanel">
+        <div class="leads-grid" id="leadsGrid"></div>
+      </div>
+
+      <div class="briefs-panel" id="briefsPanel">
+        <div class="filter-bar">
+          <div class="cat-pills" id="catPills">
+            <button type="button" class="cat-pill active" data-cat="all">全部文献</button>
+            <button type="button" class="cat-pill" data-cat="econ_fin">英文·经济金融</button>
+            <button type="button" class="cat-pill" data-cat="mgmt">英文·管理学</button>
+            <button type="button" class="cat-pill" data-cat="cn_top">中文·经管顶刊</button>
+            <button type="button" class="cat-pill" data-cat="working_papers">NBER 工作论文</button>
+          </div>
+          <input type="search" id="briefSearch" class="search-input" placeholder="输入关键词搜索论文（如 AI、货币、供应链）">
+        </div>
+        <div class="briefs-list" id="briefsList"></div>
+      </div>
+    </section>
+
+    <!-- 涵盖期刊名录墙 -->
+    <section class="section">
+      <div class="sec-header">
+        <h2 class="sec-title">长期追踪的权威期刊与数据源</h2>
+        <span class="sec-note">每日自动巡检最新录用与 Online First，跨日去重绝不重复推送</span>
+      </div>
+      <div class="journal-groups">
+        <div class="j-group">
+          <h4>英文 · 经济学与金融顶刊（8 种）</h4>
+          <div class="j-tags">
+            <span class="j-tag">AER</span><span class="j-tag">Econometrica</span><span class="j-tag">JPE</span>
+            <span class="j-tag">QJE</span><span class="j-tag">REStud</span><span class="j-tag">Journal of Finance</span>
+            <span class="j-tag">JFE</span><span class="j-tag">RFS</span>
+          </div>
+        </div>
+        <div class="j-group">
+          <h4>英文 · 管理学与商科顶刊（10 种）</h4>
+          <div class="j-tags">
+            <span class="j-tag">Management Science</span><span class="j-tag">Organization Science</span>
+            <span class="j-tag">ASQ</span><span class="j-tag">AMJ</span><span class="j-tag">AMR</span>
+            <span class="j-tag">SMJ</span><span class="j-tag">Journal of Management</span>
+            <span class="j-tag">Operations Research</span><span class="j-tag">Marketing Science</span><span class="j-tag">JCR</span>
+          </div>
+        </div>
+        <div class="j-group">
+          <h4>中文经管顶刊 &amp; 工作论文</h4>
+          <div class="j-tags">
+            <span class="j-tag">经济研究</span><span class="j-tag">管理世界</span><span class="j-tag">中国工业经济</span>
+            <span class="j-tag">管理科学学报</span><span class="j-tag">金融研究</span><span class="j-tag">经济学（季刊）</span>
+            <span class="j-tag">NBER Working Papers</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 给新读者的贴心问答 -->
+    <section class="section" id="faq">
+      <div class="sec-header">
+        <h2 class="sec-title">新读者常见问题</h2>
+        <span class="sec-note">有任何疑问，一分钟看明白</span>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>1. 完全免费吗？需要注册账号或下载 App 吗？</h4>
+          <p>完全免费，也不需要注册任何账号或下载软件。您只需要在上方填一次邮箱，之后每天早上打开您本来就在用的邮箱就能看。</p>
+        </div>
+        <div class="faq-item">
+          <h4>2. 支持 QQ 邮箱、网易 163、校园邮箱或在微信里看吗？</h4>
+          <p>全部支持！无论是 QQ 邮箱、网易 163/126、学校 <code>.edu.cn</code> 邮箱、Outlook 还是 Gmail，以及手机微信自带的 QQ 邮箱提醒，都可以正常图文浏览。</p>
+        </div>
+        <div class="faq-item">
+          <h4>3. 填了邮箱会不会被泄露，或者被别人看到？</h4>
+          <p>不会。每封早报都是单独一对一投递，其他读者完全看不到您的邮箱地址；您的邮箱仅用于发送每日学术早报，绝不公开展示，也不会发送任何商业广告。</p>
+        </div>
+        <div class="faq-item">
+          <h4>4. 以后不想看了，怎么取消订阅？</h4>
+          <p>每封早报的最底部都有「一键退订」按钮，点一下立刻停止发送；您也可以现在就点击 <button type="button" class="utility-link" id="openUnsubFaq">管理 / 取消订阅</button> 随时自助退订。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>学术快报 &middot; The Academic Chronicle &middot; 每日北京时间 08:00 自动排印投递</div>
+      <div>
+        <a href="https://github.com/mileshan13/academic-newspaper" target="_blank" rel="noopener">开源项目主页 (GitHub)</a>
+        &nbsp;&middot;&nbsp;
+        <button type="button" class="utility-link" id="openUnsubFoot">一键退订</button>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- 弹窗 1：完整头版 PNG 放大预览 -->
+<div class="modal-backdrop" id="posterModal" role="dialog" aria-modal="true" aria-label="今日完整老报纸头版图">
+  <div class="modal-box wide">
+    <button type="button" class="modal-close" data-close="posterModal" aria-label="关闭">&times;</button>
+    <h3 style="margin-bottom:10px;font-size:16px;">今日完整复古头版图（每封邮件均附带此高清图，方便收藏转发）</h3>
+    <img src="assets/newspaper_sample.png" alt="学术快报完整老报纸头版" class="modal-img">
+  </div>
+</div>
+
+<!-- 弹窗 2：极简一键退订 -->
+<div class="modal-backdrop" id="unsubModal" role="dialog" aria-modal="true" aria-label="管理或取消订阅">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close="unsubModal" aria-label="关闭">&times;</button>
+    <h3>取消订阅《学术快报》</h3>
+    <p class="sub">输入您之前订阅时填写的邮箱，点一下按钮即可立即停止接收，后续随时欢迎重新订阅。</p>
+    <form id="unsubForm" novalidate>
+      <input type="email" id="unsubInput" class="email-input" style="width:100%;margin-bottom:12px;" placeholder="请输入需要退订的邮箱" required>
+      <button type="submit" class="submit-btn" style="height:46px;font-size:15px;">确认立即退订</button>
+      <div class="error-msg" id="unsubMsg"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 后端接入配置（二次迭代第二步接上阿里云 FC / Cloudflare Workers 网址即可秒级生效）
+// 留空时自动进入「前端完整交互体验模式」，所有交互、校验、回执与退订均可真实点按演示
+// =========================================================================
+const API_CONFIG = {
+  subscribeUrl: "",   // 例如: "https://your-api.example.com/api/subscribe"
+  unsubscribeUrl: "", // 例如: "https://your-api.example.com/api/unsubscribe"
+};
+
+const PREF_LABELS = {
+  all: "全经管均衡（推荐）",
+  econ_fin: "偏经济与金融",
+  mgmt: "偏管理与组织",
+  cn_top: "中文顶刊优先",
+};
+
+const CAT_NAMES = {
+  econ_fin: "英文·经济金融",
+  mgmt: "英文·管理学",
+  cn_top: "中文·经管顶刊",
+  working_papers: "NBER 工作论文",
+};
+
+// 常见邮箱拼写纠错表（专为非技术用户防手误）
+const DOMAIN_TYPOS = {
+  "qq.con": "qq.com", "qq.cm": "qq.com", "qq.om": "qq.com", "qq.co": "qq.com", "q.com": "qq.com",
+  "163.con": "163.com", "163.cm": "163.com", "126.con": "126.com",
+  "gmial.com": "gmail.com", "gamil.com": "gmail.com", "gmail.con": "gmail.com", "gmai.com": "gmail.com",
+  "outlok.com": "outlook.com", "outlook.con": "outlook.com",
+};
+
+const EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
+
+// 内置真实样报数据兜底（确保离线或任意环境打开均有完整真实内容）
+const FALLBACK_EDITION = {
+  date_g: "2026年12月8日",
+  date_iso: "2026-12-08",
+  weekday: "星期二 · 丙午年十月三十",
+  issue: "第 005 期",
+  stats: { total: 17, journals_updated: 10, econ_fin: 6, mgmt: 4, cn_top: 4, working_papers: 3 },
+  headline: "数字货币博弈、AI代理与分配新解",
+  headline_sub: "聚焦AER连续处理DID、MS央行数字货币、NBER大模型结构宏观与CHIP中国收入差距",
+  hero_caption: "图：货币权衡、算力星仪与城乡均衡（复古铜版画）",
+  leads: [
+    {
+      category: "英文·经济",
+      title_zh: "连续处理双重差分法：识别边界与估计新解",
+      title_en: "Difference-in-Differences with a Continuous Treatment",
+      authors: "Brantly Callaway · Andrew Goodman-Bacon · Pedro H. C. Sant’Anna",
+      source: "American Economic Review · 2026年12月",
+      url: "https://doi.org/10.1257/aer.20240137",
+      question: "政策干预强度呈连续变化时，传统双向固定效应（TWFE）与双重差分能否可靠识别剂量—反应因果效应",
+      method: "建立连续处理剂量下的非参数因果识别框架，分解 TWFE 估计量的隐含权重结构并提出稳健估计程序",
+      finding: "标准平行趋势无法排除跨剂量比较中的选择偏误；常用 TWFE 估计量会产生多重扭曲解释，须引入强平行趋势假设并改用新估计量。",
+      implication: "为关税税率、环保标准、补贴强度等连续政策评估确立新计量规范。",
+      keywords: ["连续处理DID", "因果识别", "TWFE偏误"]
+    },
+    {
+      category: "英文·管理",
+      title_zh: "央行数字货币设计与家庭银行存款选择",
+      title_en: "Central Bank Digital Currency and Banking Choices",
+      authors: "Jiaqi Li · Andrew Usher · Yu Zhu",
+      source: "Management Science · 2026年12月",
+      url: "https://doi.org/10.1287/mnsc.2025.02581",
+      question: "家庭如何在央行数字货币（CBDC）与商业银行存款间配置流动资产，非价格设计怎样左右存款挤出",
+      method: "构建并估计家庭流动资产配置与银行选择结构模型，反事实模拟互联接口、网点覆盖、计息与持有上限效应",
+      finding: "与银行统一界面互联和线下网点覆盖是采纳核心；设定适度持有上限可大幅压低存款挤出且仅微损储户福利。",
+      implication: "CBDC 制度设计应优先布局“银行生态互联 + 合理持有上限”，兼顾普惠与金融稳定。",
+      keywords: ["央行数字货币", "存款挤出", "结构模型"]
+    },
+    {
+      category: "中文·经济",
+      title_zh: "中国居民收入差距变动：2018—2023",
+      title_en: "",
+      authors: "罗楚亮 · 李实 · 陈基平",
+      source: "《中国工业经济》· 2026年第10期",
+      url: "https://ciejournal.ajcass.com/Magazine/Show?id=123994",
+      question: "2018—2023 年间中国居民总体收入差距、城乡收入格局及各分项来源的不均等贡献如何演化",
+      method: "采用中国家庭收入调查项目（CHIP）2018 与 2023 年两轮住户微观数据开展城乡对比与基尼分解",
+      finding: "总体收入差距保持稳定但内部对冲明显：城乡差距显著收窄，城镇与农村各自内部不均等仍上升，工资与养老金收敛差距。",
+      implication: "共同富裕政策须兼顾高质量充分就业、再分配调节与拓宽居民财产性收入渠道。",
+      keywords: ["收入差距", "CHIP调查", "城乡收敛"]
+    }
+  ],
+  briefs: [
+    { category: "econ_fin", title_zh: "私人“造币”何以立足：稳定币的便利收益之谜", title_en: "Making Money", authors: "Gary Gorton · Chase P. Ross · Sharon Y. Ross", source: "JF 2026.12", tags: ["稳定币", "便利收益"], takeaway: "多数稳定币便利收益偏低甚至为负，宏观环境、声誉、技术与美元需求决定其能否平价流通。", url: "https://doi.org/10.1111/jofi.70105" },
+    { category: "econ_fin", title_zh: "绿色资本监管：审慎监管、信贷配置与气候政策", title_en: "Green Capital Requirements", authors: "Martin Oehmke · Marcus M. Opp", source: "JF 2026.12", tags: ["绿色金融", "资本监管"], takeaway: "提高高碳企业风险权重反可能挤出清洁企业信贷，资本监管的核心价值在于增强气候政策可信度。", url: "https://doi.org/10.1111/jofi.70104" },
+    { category: "mgmt", title_zh: "监管自适应AI新产品：适度减审会否激励更优研发", title_en: "Regulating Adaptive New Products", authors: "Jiayi Lai · Liang Xu · Xin Fang · Tinglong Dai", source: "MS 2026.12", tags: ["AI监管", "博弈模型"], takeaway: "以FDA预设变更计划建两阶段博弈模型，阐明适度简化AI产品上市后复审何以反促优质开发。", url: "https://doi.org/10.1287/mnsc.2024.08402" },
+    { category: "cn_top", title_zh: "网络连接条件与电子商务法律纠纷：兼论数字司法创新发展", title_en: "", authors: "王欢欢 · 黄露斯 · 袁劲 · 郭文涛", source: "《中国工业经济》2026年第10期", tags: ["大模型", "数字司法"], takeaway: "用大模型结构化司法判决书，证实网络改善与互联网法院显著促进小额电商与知产纠纷制度化维权。", url: "https://ciejournal.ajcass.com/Magazine/Show?id=123995" },
+    { category: "working_papers", title_zh: "引入AI代理的结构宏观经济学：大模型拟合消费之谜", title_en: "Structural Macroeconomics with AI Agents", authors: "Antonio Coppola · Andreas Schaab", source: "NBER w36089", tags: ["AI代理", "结构宏观"], takeaway: "用冻结预训练大模型取代结构宏观中的理性预期，零调参即同步复现失业消费悬崖等五大消费之谜。", url: "https://www.nber.org/papers/w36089" },
+    { category: "working_papers", title_zh: "机会均等与结果均等：最优“预分配”政策理论", title_en: "Equality of Opportunity vs Equality of Outcomes", authors: "Raj Chetty · Henrik Kleven · Damián Vergara · Danny Yagan", source: "NBER w36090", tags: ["最优预分配", "机会均等"], takeaway: "拓展Mirrlees框架纳入教育等预分配政策，证实最优政策整体更累进但税收转移体系反更平缓。", url: "https://www.nber.org/papers/w36090" },
+    { category: "mgmt", title_zh: "需求拉动型标准化：生态协同与互补者创新", title_en: "The image makers: Demand-led standardization", authors: "Najoung Lim · Ram Ranganathan · Rajshree Agarwal", source: "SMJ 2026.12", tags: ["创新生态", "技术标准"], takeaway: "追溯DICOM医学影像标准史，揭示下游用户借混合治理凝聚诉求、倒逼供应商共建协同创新生态。", url: "https://doi.org/10.1002/smj.70146" },
+    { category: "cn_top", title_zh: "AI直播vs.KOL直播：制造商直播模式选择研究", title_en: "", authors: "曹裕 · 邵童 · 易超群", source: "《管理科学学报》2026年第9期", tags: ["AI直播", "双渠道博弈"], takeaway: "消费者AI厌恶高时制造商反宜选AI直播且促零供共赢，KOL主播风险仅在低佣金时发挥作用。", url: "https://jmsc.tju.edu.cn/jmsc/article/abstract/20260903" },
+    { category: "econ_fin", title_zh: "本币债券市场发展：国债基准的互补与替代效应", title_en: "The Development of Domestic Bond Markets", authors: "Amanda Dos Santos", source: "RFS 2026.12", tags: ["本币债市", "定价基准"], takeaway: "巴西微观发债数据证实，早期国债充当定价基准降低不确定性并促企业发债，市场成熟后转向替代。", url: "https://doi.org/10.1093/rfs/hhag103" },
+    { category: "cn_top", title_zh: "刑事司法改革与民营企业全要素生产率", title_en: "", authors: "林宁 · 韩尚杰 · 李青原", source: "《管理科学学报》2026年第9期", tags: ["企业合规", "民企TFP"], takeaway: "基于A股数据证实检察机关企业合规不起诉试点通过优化治理、缓融资约束与减税负显著提升民企TFP。", url: "https://jmsc.tju.edu.cn/jmsc/article/abstract/20260907" }
+  ]
+};
+
+let currentEdition = FALLBACK_EDITION;
+let activeCat = "all";
+let searchTerm = "";
+
+function esc(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderEdition(ed) {
+  currentEdition = ed;
+  const st = ed.stats || {};
+  document.getElementById("mastStats").innerHTML =
+    `收录 ${st.total || 16} 篇 · 覆刊 ${st.journals_updated || 10} 种<br>` +
+    `经金 ${st.econ_fin || 0} ｜ 管理 ${st.mgmt || 0} ｜ 中文 ${st.cn_top || 0} ｜ WP ${st.working_papers || 0}`;
+  document.getElementById("mastDate").textContent = ed.date_g || "";
+  document.getElementById("mastIssue").innerHTML = `${esc(ed.weekday || "")}<br>${esc(ed.issue || "")} · 免费订阅`;
+  document.getElementById("previewMeta").textContent = `${ed.issue || ""} · ${ed.date_iso || ""}`;
+  document.getElementById("previewHeadline").textContent = ed.headline || "";
+  document.getElementById("previewSub").textContent = ed.headline_sub || "";
+  if (ed.hero_caption) document.getElementById("previewCaption").textContent = ed.hero_caption;
+  document.getElementById("stTotal").textContent = st.total || (ed.leads.length + ed.briefs.length);
+  document.getElementById("stJournals").textContent = st.journals_updated || 10;
+
+  // 渲染 3 篇重点精读
+  const leadsGrid = document.getElementById("leadsGrid");
+  leadsGrid.innerHTML = (ed.leads || []).map(ld => `
+    <article class="lead-card">
+      <div class="lead-cat">【${esc(ld.category)}】</div>
+      <h3 class="lead-title">${esc(ld.title_zh)}</h3>
+      ${ld.title_en ? `<div class="lead-en">${esc(ld.title_en)}</div>` : ""}
+      <div class="lead-meta">${esc(ld.authors)} ｜ <strong>${esc(ld.source)}</strong></div>
+      <div class="lead-dim"><strong>研究问题：</strong>${esc(ld.question)}</div>
+      <div class="lead-dim"><strong>数据方法：</strong>${esc(ld.method)}</div>
+      <div class="lead-dim"><strong>核心发现：</strong>${esc(ld.finding)}</div>
+      <div class="lead-dim"><strong>边际启示：</strong>${esc(ld.implication)}</div>
+      <div class="lead-foot">
+        <div class="kw-list">${(ld.keywords || []).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</div>
+        ${ld.url ? `<a class="read-link" href="${esc(ld.url)}" target="_blank" rel="noopener">直达原文 ↗</a>` : ""}
+      </div>
+    </article>
+  `).join("");
+
+  renderBriefs();
+}
+
+function renderBriefs() {
+  const list = document.getElementById("briefsList");
+  const q = searchTerm.trim().toLowerCase();
+  const rows = (currentEdition.briefs || []).filter(b => {
+    if (activeCat !== "all" && b.category !== activeCat) return false;
+    if (!q) return true;
+    const hay = [b.title_zh, b.title_en, b.authors, b.source, b.takeaway, ...(b.tags || [])].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (!rows.length) {
+    list.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--ink-muted);font-family:var(--font-sans);">未找到包含“${esc(searchTerm)}”的文献，换个关键词试试看。</div>`;
+    return;
+  }
+
+  list.innerHTML = rows.map(b => `
+    <article class="brief-item">
+      <div class="brief-top">
+        <a class="brief-title" href="${esc(b.url || '#')}" target="_blank" rel="noopener">${esc(b.title_zh)} ↗</a>
+        <span class="brief-src">${esc(b.source)}</span>
+      </div>
+      <div class="brief-meta">${esc(b.authors)}${b.title_en ? ` · <em>${esc(b.title_en)}</em>` : ""}</div>
+      <div class="brief-take">${esc(b.takeaway)}</div>
+    </article>
+  `).join("");
+}
+
+// 尝试加载最新动态 JSON（部署到 GitHub Pages 后每日自动刷新），失败时无缝回退内置真实样报
+fetch("data/latest.json")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(data => renderEdition(data))
+  .catch(() => renderEdition(FALLBACK_EDITION));
+
+// 邮箱快捷补全交互
+const emailInput = document.getElementById("emailInput");
+const typoBanner = document.getElementById("typoBanner");
+const typoText = document.getElementById("typoText");
+const typoFixBtn = document.getElementById("typoFixBtn");
+const errorMsg = document.getElementById("errorMsg");
+let suggestedEmail = "";
+
+document.querySelectorAll(".suffix-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const suffix = btn.dataset.suffix;
+    const raw = emailInput.value.trim();
+    const localPart = raw.includes("@") ? raw.split("@")[0] : raw;
+    if (!localPart) {
+      emailInput.focus();
+      emailInput.placeholder = `请先输入邮箱前缀，例如 yourname${suffix}`;
+      return;
+    }
+    emailInput.value = localPart + suffix;
+    checkTypo();
+    errorMsg.classList.remove("show");
+    emailInput.focus();
+  });
+});
+
+function checkTypo() {
+  const val = emailInput.value.trim();
+  const parts = val.split("@");
+  if (parts.length === 2 && DOMAIN_TYPOS[parts[1].toLowerCase()]) {
+    suggestedEmail = parts[0] + "@" + DOMAIN_TYPOS[parts[1].toLowerCase()];
+    typoText.textContent = `您是不是想输入 ${suggestedEmail}？`;
+    typoBanner.classList.add("show");
+  } else {
+    suggestedEmail = "";
+    typoBanner.classList.remove("show");
+  }
+}
+
+emailInput.addEventListener("input", () => {
+  errorMsg.classList.remove("show");
+  checkTypo();
+});
+
+typoFixBtn.addEventListener("click", () => {
+  if (suggestedEmail) {
+    emailInput.value = suggestedEmail;
+    typoBanner.classList.remove("show");
+  }
+});
+
+// 额外期刊点单交互（接入 OpenAlex 公开 CORS 搜刊接口，自动获取官方 ISSN）
+const customJToggle = document.getElementById("customJToggle");
+const customJBody = document.getElementById("customJBody");
+const customJArrow = document.getElementById("customJArrow");
+const journalSearchInput = document.getElementById("journalSearchInput");
+const journalDropdown = document.getElementById("journalDropdown");
+const selectedJournalTags = document.getElementById("selectedJournalTags");
+let selectedJournals = [];
+let journalSearchTimer = null;
+
+customJToggle.addEventListener("click", () => {
+  const open = customJBody.classList.toggle("open");
+  customJToggle.setAttribute("aria-expanded", String(open));
+  customJArrow.textContent = open ? "收起 ▴" : "展开 ▾";
+  if (open) journalSearchInput.focus();
+});
+
+function addCustomJournal(name, issn) {
+  const cleanName = String(name || "").trim();
+  const cleanIssn = String(issn || "").trim();
+  if (!cleanName) return;
+  if (selectedJournals.length >= 5) {
+    errorMsg.textContent = "每位读者最多可额外加追 5 本期刊，如需更换请先删掉已选标签。";
+    errorMsg.classList.add("show");
+    return;
+  }
+  const exists = selectedJournals.some(j =>
+    (cleanIssn && j.issn === cleanIssn) || j.name.toLowerCase() === cleanName.toLowerCase()
+  );
+  if (!exists) {
+    selectedJournals.push({ name: cleanName, issn: cleanIssn });
+    renderSelectedJournals();
+  }
+  journalSearchInput.value = "";
+  journalDropdown.classList.remove("open");
+  errorMsg.classList.remove("show");
+}
+
+function renderSelectedJournals() {
+  selectedJournalTags.innerHTML = selectedJournals.map((j, idx) => `
+    <span class="sel-j-tag">
+      <span>${esc(j.name)}${j.issn ? ` <small style="color:var(--ink-muted)">(${esc(j.issn)})</small>` : " <small style='color:var(--ink-muted)'>(心愿单)</small>"}</span>
+      <button type="button" data-rm-j="${idx}" aria-label="移除 ${esc(j.name)}">&times;</button>
+    </span>
+  `).join("");
+  selectedJournalTags.querySelectorAll("[data-rm-j]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedJournals.splice(Number(btn.dataset.rmJ), 1);
+      renderSelectedJournals();
+    });
+  });
+}
+
+document.querySelectorAll(".j-pick-chip").forEach(btn => {
+  btn.addEventListener("click", () => addCustomJournal(btn.dataset.name, btn.dataset.issn));
+});
+
+journalSearchInput.addEventListener("input", () => {
+  const q = journalSearchInput.value.trim();
+  clearTimeout(journalSearchTimer);
+  if (q.length < 2) {
+    journalDropdown.classList.remove("open");
+    return;
+  }
+  journalDropdown.innerHTML = `<div class="j-drop-item"><span class="j-drop-meta">正在匹配学术期刊库…</span></div>`;
+  journalDropdown.classList.add("open");
+  journalSearchTimer = setTimeout(async () => {
+    try {
+      const resp = await fetch(`https://api.openalex.org/sources?search=${encodeURIComponent(q)}&filter=type:journal&per-page=6`);
+      const data = await resp.json();
+      const hits = (data.results || []).filter(s => s.display_name);
+      const rows = hits.map(s => {
+        const issn = s.issn_l || (s.issn && s.issn[0]) || "";
+        const pub = s.host_organization_name || "国际学术期刊";
+        return `
+          <div class="j-drop-item" data-pick-name="${esc(s.display_name)}" data-pick-issn="${esc(issn)}">
+            <div>
+              <div><strong>${esc(s.display_name)}</strong></div>
+              <div class="j-drop-meta">${esc(pub)}${issn ? ` · ISSN ${esc(issn)}` : ""}</div>
+            </div>
+            <span class="j-drop-add">+ 加追</span>
+          </div>`;
+      });
+      rows.push(`
+        <div class="j-drop-item" data-pick-name="${esc(q)}" data-pick-issn="">
+          <div>
+            <div>找不到？直接提交心愿刊名：<strong>${esc(q)}</strong></div>
+            <div class="j-drop-meta">适合中文核心期刊或小众工作论文系列</div>
+          </div>
+          <span class="j-drop-add">+ 登记</span>
+        </div>`);
+      journalDropdown.innerHTML = rows.join("");
+      journalDropdown.querySelectorAll("[data-pick-name]").forEach(el => {
+        el.addEventListener("click", () => addCustomJournal(el.dataset.pickName, el.dataset.pickIssn));
+      });
+    } catch {
+      journalDropdown.innerHTML = `
+        <div class="j-drop-item" data-pick-name="${esc(q)}" data-pick-issn="">
+          <div>直接登记期刊心愿：<strong>${esc(q)}</strong></div>
+          <span class="j-drop-add">+ 登记</span>
+        </div>`;
+      journalDropdown.querySelector("[data-pick-name]").addEventListener("click", () => addCustomJournal(q, ""));
+    }
+  }, 320);
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".j-search-box")) journalDropdown.classList.remove("open");
+});
+
+// 订阅提交
+const subForm = document.getElementById("subForm");
+const submitBtn = document.getElementById("submitBtn");
+const successPanel = document.getElementById("successPanel");
+const receiptDetail = document.getElementById("receiptDetail");
+const demoNotice = document.getElementById("demoNotice");
+
+subForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = emailInput.value.trim();
+  const pref = (subForm.querySelector('input[name="pref"]:checked') || { value: "all" }).value;
+
+  if (!email) {
+    errorMsg.textContent = "请先输入您的邮箱地址（例如 123456@qq.com）。";
+    errorMsg.classList.add("show");
+    emailInput.focus();
+    return;
+  }
+  if (!EMAIL_RE.test(email)) {
+    errorMsg.textContent = "邮箱格式似乎不太对，请检查是否包含 @ 和后缀（如 @qq.com / @163.com）。";
+    errorMsg.classList.add("show");
+    emailInput.focus();
+    return;
+  }
+
+  errorMsg.classList.remove("show");
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = "<span>正在为您登记订阅…</span>";
+
+  try {
+    let isDemo = false;
+    if (API_CONFIG.subscribeUrl) {
+      const resp = await fetch(API_CONFIG.subscribeUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, preference: pref, custom_journals: selectedJournals }),
+      });
+      const res = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(res.message || "提交失败，请稍后重试。");
+    } else {
+      // 交互演示模式：存入 localStorage 便于测试订阅与退订闭环
+      await new Promise(r => setTimeout(r, 420));
+      isDemo = true;
+      const saved = JSON.parse(localStorage.getItem("academic_demo_subs") || "[]");
+      const filtered = saved.filter(x => (typeof x === "string" ? x : x.email) !== email.toLowerCase());
+      filtered.push({ email: email.toLowerCase(), preference: pref, custom_journals: selectedJournals });
+      localStorage.setItem("academic_demo_subs", JSON.stringify(filtered));
+    }
+
+    const customLine = selectedJournals.length
+      ? `<div><strong>额外加追：</strong>${selectedJournals.map(j => esc(j.name)).join("、")}（有更新将在邮件顶部置顶展示）</div>`
+      : "";
+    receiptDetail.innerHTML =
+      `<div><strong>订阅邮箱：</strong>${esc(email)}</div>` +
+      `<div><strong>阅读偏好：</strong>${esc(PREF_LABELS[pref] || PREF_LABELS.all)}</div>` +
+      customLine +
+      `<div><strong>送达时间：</strong>每天早上 08:00（北京时间），每天仅 1 封</div>`;
+    demoNotice.style.display = isDemo ? "block" : "none";
+    subForm.style.display = "none";
+    successPanel.classList.add("show");
+  } catch (err) {
+    errorMsg.textContent = err.message || "网络开小差了，请稍后再试。";
+    errorMsg.classList.add("show");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<span>免费订阅每日早报</span><span aria-hidden="true">→</span>';
+  }
+});
+
+document.getElementById("subAnotherBtn").addEventListener("click", () => {
+  successPanel.classList.remove("show");
+  subForm.style.display = "block";
+  emailInput.value = "";
+  selectedJournals = [];
+  renderSelectedJournals();
+  typoBanner.classList.remove("show");
+  emailInput.focus();
+});
+
+// 试读标签切换 & 筛选
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.dataset.tab;
+    document.getElementById("leadsPanel").classList.toggle("active", target === "leads");
+    document.getElementById("briefsPanel").classList.toggle("active", target === "briefs");
+  });
+});
+
+document.querySelectorAll(".cat-pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    activeCat = pill.dataset.cat;
+    renderBriefs();
+  });
+});
+
+document.getElementById("briefSearch").addEventListener("input", (e) => {
+  searchTerm = e.target.value;
+  renderBriefs();
+});
+
+// 弹窗控制
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+document.getElementById("openPosterBtn").addEventListener("click", () => openModal("posterModal"));
+document.getElementById("openPosterFromHero").addEventListener("click", () => openModal("posterModal"));
+["openUnsubTop", "openUnsubFaq", "openUnsubFoot"].forEach(id => {
+  document.getElementById(id).addEventListener("click", () => {
+    document.getElementById("unsubMsg").classList.remove("show");
+    openModal("unsubModal");
+    setTimeout(() => document.getElementById("unsubInput").focus(), 60);
+  });
+});
+
+document.querySelectorAll("[data-close]").forEach(btn => {
+  btn.addEventListener("click", () => closeModal(btn.dataset.close));
+});
+document.querySelectorAll(".modal-backdrop").forEach(bg => {
+  bg.addEventListener("click", (e) => {
+    if (e.target === bg) bg.classList.remove("open");
+  });
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+  }
+});
+
+// 一键退订交互
+document.getElementById("unsubForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = document.getElementById("unsubInput");
+  const msg = document.getElementById("unsubMsg");
+  const email = input.value.trim();
+  if (!EMAIL_RE.test(email)) {
+    msg.style.color = "var(--seal)";
+    msg.textContent = "请输入格式正确的邮箱地址。";
+    msg.classList.add("show");
+    return;
+  }
+  if (API_CONFIG.unsubscribeUrl) {
+    try {
+      const resp = await fetch(API_CONFIG.unsubscribeUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (!resp.ok) throw new Error("退订请求失败，请稍后再试。");
+    } catch (err) {
+      msg.style.color = "var(--seal)";
+      msg.textContent = err.message;
+      msg.classList.add("show");
+      return;
+    }
+  } else {
+    const saved = JSON.parse(localStorage.getItem("academic_demo_subs") || "[]").filter(x => x !== email.toLowerCase());
+    localStorage.setItem("academic_demo_subs", JSON.stringify(saved));
+  }
+  msg.style.color = "var(--ok)";
+  msg.textContent = `✓ 已为您取消 ${email} 的订阅，明日起将不再发送。随时欢迎回来！`;
+  msg.classList.add("show");
+  input.value = "";
+});
+</script>
+</body>
+</html>

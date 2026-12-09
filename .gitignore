@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 .env
 .env.*
+active_subscribers.json
+recipients.json
 newspaper_today.png
 briefing_today.html
 email_gmail.html

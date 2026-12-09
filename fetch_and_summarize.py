@@ -23,10 +23,11 @@ import xml.etree.ElementTree as ET
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 HISTORY_PATH = os.path.join(BASE, "sent_history.json")
+SUBSCRIBERS_CACHE_PATH = os.path.join(BASE, "active_subscribers.json")
 OUT_JSON = os.path.join(BASE, "newspaper_content.json")
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
-OA_MAILTO = "mileshan13@gmail.com"
+OA_MAILTO = (os.environ.get("GMAIL_ADDRESS") or "").strip() or "academic-briefing@users.noreply.github.com"
 
 # 英文经济学/金融 8 大顶刊（OpenAlex 批量 ISSN）
 ECON_FIN_ISSN_MAP = {
@@ -147,9 +148,11 @@ def fetch_openalex_batch(issn_map, category, per_page=35):
             src_issns = src.get("issn") or ([src.get("issn_l")] if src.get("issn_l") else [])
             j_name = src.get("display_name") or ""
             j_abbr = j_name
+            matched_issn = (src.get("issn_l") or (src_issns[0] if src_issns else "") or "").upper()
             for s_issn in src_issns:
                 if s_issn in issn_map:
                     j_name, j_abbr = issn_map[s_issn]
+                    matched_issn = s_issn.upper()
                     break
             doi_url = (w.get("doi") or "").strip()
             landing = ((w.get("primary_location") or {}).get("landing_page_url") or "").strip()
@@ -164,6 +167,7 @@ def fetch_openalex_batch(issn_map, category, per_page=35):
                     "category": category,
                     "journal": j_name,
                     "journal_abbr": j_abbr,
+                    "journal_issn": matched_issn,
                     "source_label": f"{j_abbr} {ym}",
                     "title": title,
                     "authors": " · ".join(authors[:4]) + (" 等" if len(authors) > 4 else ""),
@@ -366,8 +370,39 @@ def item_dedup_key(item):
     return re.sub(r"\W+", "", (item.get("title") or "").lower())[:60]
 
 
-def fetch_all_candidates(sent_keys):
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+def pull_remote_subscribers():
+    """模式 A：从云端订阅 API 拉取活跃读者与去重后的自定义期刊池（未配置时优雅跳过）。"""
+    api_base = (os.environ.get("SUBSCRIBER_API_URL") or "").strip().rstrip("/")
+    api_token = (os.environ.get("SUBSCRIBER_API_TOKEN") or "").strip()
+    if not api_base or not api_token:
+        return [], {}
+    url = f"{api_base}/api/internal/subscribers"
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={"Authorization": f"Bearer {api_token}", "User-Agent": USER_AGENT, "Accept": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        subs = data.get("subscribers") or []
+        custom_map = {}
+        default_issns = set(ECON_FIN_ISSN_MAP.keys()) | set(MGMT_ISSN_MAP.keys())
+        for item in data.get("custom_journal_pool") or []:
+            issn = (item.get("issn") or "").strip().upper()
+            name = (item.get("name") or "").strip()
+            if issn and name and issn not in default_issns:
+                custom_map[issn] = (name, name[:18])
+        with open(SUBSCRIBERS_CACHE_PATH, "w", encoding="utf-8") as fh:
+            json.dump({"api_base": api_base, "subscribers": subs}, fh, ensure_ascii=False, indent=2)
+        print(f"      已同步云端订阅名单：{len(subs)} 位读者，额外加追期刊 {len(custom_map)} 种")
+        return subs, custom_map
+    except Exception as exc:
+        print(f"[WARN] 拉取云端订阅名单失败（将回退本地/Secret 配置）: {exc}", file=sys.stderr)
+        return [], {}
+
+
+def fetch_all_candidates(sent_keys, custom_issn_map=None):
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         futs = [
             pool.submit(fetch_openalex_batch, ECON_FIN_ISSN_MAP, "econ_fin", 35),
             pool.submit(fetch_openalex_batch, MGMT_ISSN_MAP, "mgmt", 35),
@@ -375,6 +410,9 @@ def fetch_all_candidates(sent_keys):
             pool.submit(fetch_cie_cn, 8),
             pool.submit(fetch_jmsc_cn, 8),
         ]
+        if custom_issn_map:
+            # 模式 A 公共期刊池扩容：把所有订阅者加追的额外期刊一次性批量拉回
+            futs.append(pool.submit(fetch_openalex_batch, custom_issn_map, "mgmt", 20))
         all_items = []
         for fut in concurrent.futures.as_completed(futs):
             try:
@@ -392,14 +430,19 @@ def fetch_all_candidates(sent_keys):
         local_seen.add(k)
         dedup.append(it)
 
+    custom_issns = set((custom_issn_map or {}).keys())
     by_cat = {"econ_fin": [], "mgmt": [], "cn_top": [], "working_papers": []}
     for it in dedup:
         by_cat.setdefault(it["category"], []).append(it)
     for cat in by_cat:
-        by_cat[cat].sort(key=lambda x: (x.get("date") or "", bool(x.get("abstract"))), reverse=True)
+        # 优先保留用户自定义加追的期刊，其次按日期和摘要完整性倒序
+        by_cat[cat].sort(
+            key=lambda x: ((x.get("journal_issn") or "") in custom_issns, x.get("date") or "", bool(x.get("abstract"))),
+            reverse=True,
+        )
 
     selected_pool = []
-    for cat, cap in [("econ_fin", 12), ("mgmt", 12), ("cn_top", 10), ("working_papers", 10)]:
+    for cat, cap in [("econ_fin", 12), ("mgmt", 14), ("cn_top", 10), ("working_papers", 10)]:
         per_j = {}
         for it in by_cat[cat]:
             j = it["journal_abbr"]
@@ -576,15 +619,24 @@ def sanitize_and_finalize(data, candidates, dt, issue_num):
     leads = (data.get("leads") or [])[:3]
     briefs = (data.get("briefs") or [])[:14]
 
+    cand_by_url = {c["url"]: c for c in candidates if c.get("url")}
     for ld in leads:
         ld["url"] = fix_url(ld)
         ld["keywords"] = (ld.get("keywords") or ["经管前沿"])[:3]
+        src_c = cand_by_url.get(ld["url"])
+        if src_c:
+            ld["journal_issn"] = src_c.get("journal_issn", "")
+            ld["journal_name"] = src_c.get("journal", "")
 
     for br in briefs:
         br["url"] = fix_url(br)
         if br.get("category") not in ("econ_fin", "mgmt", "cn_top", "working_papers"):
             br["category"] = "econ_fin"
         br["tags"] = (br.get("tags") or ["实证研究"])[:2]
+        src_c = cand_by_url.get(br["url"])
+        if src_c:
+            br["journal_issn"] = src_c.get("journal_issn", "")
+            br["journal_name"] = src_c.get("journal", "")
 
     counts = {"econ_fin": 0, "mgmt": 0, "cn_top": 0, "working_papers": 0}
     journals = set()
@@ -698,7 +750,8 @@ def main():
     issue_num = int(hist.get("last_issue", 4)) + 1
 
     print(f"[1/3] 正在从 OpenAlex / NBER RSS / 中文顶刊官网抓取最新文献 ({dt.strftime('%Y-%m-%d')})...")
-    candidates = fetch_all_candidates(hist.get("sent_keys"))
+    _, custom_issn_map = pull_remote_subscribers()
+    candidates = fetch_all_candidates(hist.get("sent_keys"), custom_issn_map=custom_issn_map)
     cat_counts = {}
     for c in candidates:
         cat_counts[c["category"]] = cat_counts.get(c["category"], 0) + 1

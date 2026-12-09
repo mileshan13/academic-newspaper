@@ -1,0 +1,15 @@
+{
+  "delivery_mode": "individual",
+  "recipients": [
+    {
+      "email": "reader@example.com",
+      "name": "Example Reader",
+      "preference": "all",
+      "custom_journals": [
+        { "name": "Journal of Accounting Research", "issn": "0021-8456" }
+      ],
+      "enabled": true,
+      "added": "2026-12-09"
+    }
+  ]
+}

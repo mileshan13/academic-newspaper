@@ -7,6 +7,7 @@
 - 发件凭证只从环境变量 GMAIL_APP_PASSWORD（及 Windows 用户环境变量）读取，不硬编码也不写入记忆文件
 """
 import argparse
+import html as html_lib
 import json
 import os
 import re
@@ -23,8 +24,10 @@ from email.utils import formataddr, formatdate, make_msgid
 from urllib.parse import urlparse
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_SENDER = "mileshan13@gmail.com"
 DEFAULT_RECIPIENTS_FILE = os.path.join(BASE, "recipients.json")
+ACTIVE_SUBSCRIBERS_FILE = os.path.join(BASE, "active_subscribers.json")
+CONTENT_JSON_FILE = os.path.join(BASE, "newspaper_content.json")
+PORTAL_URL = "https://mileshan13.github.io/academic-newspaper/"
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
 
 
@@ -126,46 +129,182 @@ def open_gmail_smtp(sender, app_pwd):
     return smtp, route
 
 
-def load_recipients(to_args, recipients_file):
-    """解析最终收件人列表：优先命令行 --to；其次环境变量 RECIPIENTS_OVERRIDE；否则读取 recipients.json。"""
-    raw = []
-    env_override = os.environ.get("RECIPIENTS_OVERRIDE", "").strip()
+def load_subscriber_profiles(to_args, recipients_file, fallback_sender):
+    """解析最终收件人列表（含模式 A 个人偏好与自定义期刊配置）。"""
+    profiles = []
+    api_base = (os.environ.get("SUBSCRIBER_API_URL") or "").strip().rstrip("/")
+
     if to_args:
         for item in to_args:
             for part in re.split(r"[,;\s]+", item.strip()):
                 if part:
-                    raw.append(part)
-    elif env_override:
-        for part in re.split(r"[,;\s]+", env_override):
-            if part:
-                raw.append(part)
-    elif os.path.exists(recipients_file):
-        with open(recipients_file, encoding="utf-8") as fh:
-            data = json.load(fh)
-        for entry in data.get("recipients", []):
-            if isinstance(entry, str):
-                raw.append(entry.strip())
-            elif isinstance(entry, dict) and entry.get("enabled", True):
-                em = (entry.get("email") or "").strip()
-                if em:
-                    raw.append(em)
+                    profiles.append({"email": part, "preference": "all", "custom_journals": [], "unsub_token": ""})
     else:
-        raw.append(DEFAULT_SENDER)
+        # 1) 模式 A 云端订阅名单缓存（由 fetch_and_summarize.py 拉取）
+        if os.path.exists(ACTIVE_SUBSCRIBERS_FILE):
+            try:
+                with open(ACTIVE_SUBSCRIBERS_FILE, encoding="utf-8") as fh:
+                    cached = json.load(fh)
+                api_base = api_base or (cached.get("api_base") or "").strip().rstrip("/")
+                for sub in cached.get("subscribers") or []:
+                    if isinstance(sub, dict) and sub.get("email"):
+                        profiles.append(
+                            {
+                                "email": str(sub["email"]).strip(),
+                                "preference": sub.get("preference") or "all",
+                                "custom_journals": sub.get("custom_journals") or [],
+                                "unsub_token": sub.get("unsub_token") or "",
+                            }
+                        )
+            except Exception:
+                pass
 
-    # 去重并校验格式
+        # 2) GitHub Secret RECIPIENTS_OVERRIDE（逗号/换行分隔，不写入公开仓库）
+        env_override = os.environ.get("RECIPIENTS_OVERRIDE", "").strip()
+        if env_override:
+            for part in re.split(r"[,;\s]+", env_override):
+                if part:
+                    profiles.append({"email": part, "preference": "all", "custom_journals": [], "unsub_token": ""})
+
+        # 3) 本地 recipients.json（用于本地运行或私有配置）
+        if not profiles and os.path.exists(recipients_file):
+            with open(recipients_file, encoding="utf-8") as fh:
+                data = json.load(fh)
+            for entry in data.get("recipients", []):
+                if isinstance(entry, str):
+                    profiles.append({"email": entry.strip(), "preference": "all", "custom_journals": [], "unsub_token": ""})
+                elif isinstance(entry, dict) and entry.get("enabled", True):
+                    em = (entry.get("email") or "").strip()
+                    if em:
+                        profiles.append(
+                            {
+                                "email": em,
+                                "preference": entry.get("preference") or "all",
+                                "custom_journals": entry.get("custom_journals") or [],
+                                "unsub_token": "",
+                            }
+                        )
+
+        # 4) 最终安全回退：至少发给发件人本人（GMAIL_ADDRESS），确保公开仓库脱敏后不断更
+        if not profiles and fallback_sender:
+            profiles.append({"email": fallback_sender, "preference": "all", "custom_journals": [], "unsub_token": ""})
+
+    # 去重并校验邮箱格式（优先保留包含自定义配置的云端档案）
     seen = set()
     valid = []
     invalid = []
-    for em in raw:
+    for p in profiles:
+        em = (p.get("email") or "").strip()
+        if not em:
+            continue
         key = em.lower()
         if key in seen:
             continue
         seen.add(key)
         if EMAIL_RE.match(em):
-            valid.append(em)
+            p["email"] = em
+            valid.append(p)
         else:
             invalid.append(em)
-    return valid, invalid
+    return valid, invalid, api_base
+
+
+def personalize_html_for_subscriber(html_body, profile, edition_data, api_base):
+    """模式 A 零额外大模型成本个性化：按订阅者的自定义期刊/方向置顶「为您特别追踪」，并注入专属退订链接。"""
+    out = html_body
+    pref = (profile.get("preference") or "all").strip()
+    custom_js = profile.get("custom_journals") or []
+
+    # 1) 匹配专属置顶论文
+    if edition_data and (custom_js or pref in ("econ_fin", "mgmt", "cn_top")):
+        wanted_issns = {(c.get("issn") or "").strip().upper() for c in custom_js if c.get("issn")}
+        wanted_names = [(c.get("name") or "").strip().lower() for c in custom_js if c.get("name")]
+
+        all_papers = []
+        for ld in edition_data.get("leads") or []:
+            cat_txt = ld.get("category") or ""
+            cat_key = "mgmt" if ("管理" in cat_txt and "中文" not in cat_txt) else ("cn_top" if "中文" in cat_txt else "econ_fin")
+            all_papers.append(
+                {
+                    "title": ld.get("title_zh") or "",
+                    "source": ld.get("source") or "",
+                    "summary": ld.get("finding") or "",
+                    "url": ld.get("url") or "",
+                    "cat": cat_key,
+                    "issn": (ld.get("journal_issn") or "").upper(),
+                    "jname": (ld.get("journal_name") or "").lower(),
+                }
+            )
+        for br in edition_data.get("briefs") or []:
+            all_papers.append(
+                {
+                    "title": br.get("title_zh") or "",
+                    "source": br.get("source") or "",
+                    "summary": br.get("takeaway") or "",
+                    "url": br.get("url") or "",
+                    "cat": br.get("category") or "",
+                    "issn": (br.get("journal_issn") or "").upper(),
+                    "jname": (br.get("journal_name") or "").lower(),
+                }
+            )
+
+        pinned = []
+        for p in all_papers:
+            by_custom = (p["issn"] and p["issn"] in wanted_issns) or any(
+                wn and (wn in p["jname"] or wn in p["source"].lower()) for wn in wanted_names
+            )
+            by_pref = pref in ("econ_fin", "mgmt", "cn_top") and p["cat"] == pref
+            if by_custom:
+                pinned.insert(0, (p, "自定义加追"))
+            elif by_pref and len(pinned) < 4:
+                pinned.append((p, "偏好方向"))
+
+        if pinned:
+            rows_html = []
+            for p, reason in pinned[:4]:
+                t_esc = html_lib.escape(p["title"])
+                s_esc = html_lib.escape(p["source"])
+                d_esc = html_lib.escape(p["summary"])
+                u_esc = html_lib.escape(p["url"])
+                link = (
+                    f"<a href='{u_esc}' target='_blank' style='color:#281f14;text-decoration:none;border-bottom:1px solid #a22e24;'>"
+                    f"<strong>{t_esc}</strong> <span style='color:#a22e24;font-size:12px;'>&nearr;</span></a>"
+                    if u_esc
+                    else f"<strong>{t_esc}</strong>"
+                )
+                rows_html.append(
+                    f"<tr><td style='padding:8px 10px;border-bottom:1px dashed #d3c29c;'>"
+                    f"<div style='font-size:14px;line-height:1.45;'>"
+                    f"<span style='display:inline-block;padding:1px 6px;margin-right:6px;font-size:11px;color:#fff;background-color:#a22e24;'>{reason}</span>"
+                    f"{link} <span style='font-size:12px;color:#75654b;'>｜ {s_esc}</span></div>"
+                    f"<div style='font-size:12.5px;color:#4c3f2c;line-height:1.6;margin-top:3px;'>{d_esc}</div>"
+                    f"</td></tr>"
+                )
+            pin_block = (
+                "<div style='margin:14px 0 16px 0;border:1.5px solid #a22e24;background-color:#fdf7e7;'>"
+                "<div style='padding:7px 12px;background-color:#a22e24;color:#fdf8ec;font-size:13.5px;font-weight:700;letter-spacing:1px;'>"
+                "&#9733; 为您特别追踪 · 专属置顶</div>"
+                "<table width='100%' cellpadding='0' cellspacing='0' border='0'>"
+                f"{''.join(rows_html)}</table></div>"
+            )
+            anchor = "<!-- 重点精读"
+            if anchor in out:
+                out = out.replace(anchor, pin_block + "\n  " + anchor, 1)
+
+    # 2) 在页脚追加一键退订与官网链接
+    token = (profile.get("unsub_token") or "").strip()
+    unsub_url = f"{api_base}/api/unsubscribe?token={token}" if (api_base and token) else f"{PORTAL_URL}#faq"
+    unsub_note = (
+        f"<div style='margin-top:6px;font-size:11.5px;color:#8a7a5e;'>"
+        f"<a href='{PORTAL_URL}' target='_blank' style='color:#75654b;text-decoration:underline;'>在线阅报与分享给朋友</a>"
+        f" &nbsp;&middot;&nbsp; "
+        f"<a href='{html_lib.escape(unsub_url)}' target='_blank' style='color:#75654b;text-decoration:underline;'>一键退订 / 管理偏好</a>"
+        f"</div>"
+    )
+    footer_anchor = "附件同时收录整版老报纸头版 PNG（便于收藏转发）与离线交互检索 HTML 版"
+    if footer_anchor in out:
+        out = out.replace(footer_anchor, footer_anchor + unsub_note, 1)
+    return out
 
 
 def load_payload_assets(plain_path, html_path, cid_specs, attachment_paths):
@@ -244,15 +383,25 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="仅构建并校验 MIME 报文，不真正发送")
     args = ap.parse_args()
 
-    sender = get_env_with_registry_fallback("GMAIL_ADDRESS") or DEFAULT_SENDER
+    sender = get_env_with_registry_fallback("GMAIL_ADDRESS")
     app_pwd = get_env_with_registry_fallback("GMAIL_APP_PASSWORD").replace(" ", "")
 
-    recipients, invalid = load_recipients(args.to, args.recipients_file)
+    profiles, invalid, api_base = load_subscriber_profiles(args.to, args.recipients_file, sender)
     if invalid:
         print(f"WARN: 跳过无效邮箱格式: {', '.join(invalid)}", file=sys.stderr)
-    if not recipients:
-        print("ERROR: 没有有效的收件人邮箱。请先用 manage_recipients.py add <email> 添加。", file=sys.stderr)
+    if not profiles:
+        print("ERROR: 没有有效的收件人邮箱。请配置 SUBSCRIBER_API_URL / RECIPIENTS / GMAIL_ADDRESS 或 recipients.json。", file=sys.stderr)
         raise SystemExit(1)
+    if not sender:
+        sender = profiles[0]["email"]
+
+    edition_data = None
+    if os.path.exists(CONTENT_JSON_FILE):
+        try:
+            with open(CONTENT_JSON_FILE, encoding="utf-8") as fh:
+                edition_data = json.load(fh)
+        except Exception:
+            pass
 
     cid_specs = [
         ("hero_illus", args.hero, "jpeg"),
@@ -263,13 +412,13 @@ def main():
         args.plain, args.html, cid_specs, att_paths
     )
 
+    sample_html = personalize_html_for_subscriber(html_body, profiles[0], edition_data, api_base)
     sample_raw = build_mime_message(
-        sender, recipients[0], args.subject, plain_body, html_body, cid_blobs, att_blobs
+        sender, profiles[0]["email"], args.subject, plain_body, sample_html, cid_blobs, att_blobs
     ).as_bytes()
     print(
         f"MIME ready: {len(sample_raw):,} bytes/msg | From={sender} | "
-        f"Recipients={len(recipients)} ({', '.join(recipients)}) | "
-        f"CIDs=hero_illus,topic_chart | Attachments={len(att_blobs)}"
+        f"Recipients={len(profiles)} | CIDs=hero_illus,topic_chart | Attachments={len(att_blobs)}"
     )
 
     if args.dry_run:
@@ -278,10 +427,7 @@ def main():
 
     if not app_pwd:
         print(
-            "ERROR: 未检测到环境变量 GMAIL_APP_PASSWORD。\n"
-            "请在 PowerShell 运行：\n"
-            '  [Environment]::SetEnvironmentVariable("GMAIL_APP_PASSWORD", "你的16位应用专用密码", "User")\n'
-            "然后重试。",
+            "ERROR: 未检测到环境变量 GMAIL_APP_PASSWORD。",
             file=sys.stderr,
         )
         raise SystemExit(2)
@@ -290,10 +436,12 @@ def main():
     failed = []
     smtp, route = open_gmail_smtp(sender, app_pwd)
     try:
-        for rcpt in recipients:
+        for prof in profiles:
+            rcpt = prof["email"]
             try:
+                rcpt_html = personalize_html_for_subscriber(html_body, prof, edition_data, api_base)
                 raw = build_mime_message(
-                    sender, rcpt, args.subject, plain_body, html_body, cid_blobs, att_blobs
+                    sender, rcpt, args.subject, plain_body, rcpt_html, cid_blobs, att_blobs
                 ).as_bytes()
                 smtp.sendmail(sender, [rcpt], raw)
                 sent.append(rcpt)
@@ -308,7 +456,7 @@ def main():
             pass
 
     print(
-        f"DELIVERY SUMMARY via {route}: {len(sent)}/{len(recipients)} sent"
+        f"DELIVERY SUMMARY via {route}: {len(sent)}/{len(profiles)} sent"
         + (f", {len(failed)} failed" if failed else "")
         + f" | Subject={args.subject}"
     )
