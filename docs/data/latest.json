@@ -1,112 +1,112 @@
 {
-  "date_g": "2026年12月12日",
-  "date_iso": "2026-12-12",
-  "weekday": "星期六 · 丙午年仲冬",
-  "issue": "第 009 期",
+  "date_g": "2026年12月13日",
+  "date_iso": "2026-12-13",
+  "weekday": "星期日 · 丙午年仲冬",
+  "issue": "第 010 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 16,
-    "journals_updated": 9,
-    "econ_fin": 4,
-    "mgmt": 11,
+    "total": 9,
+    "journals_updated": 7,
+    "econ_fin": 1,
+    "mgmt": 7,
     "cn_top": 1,
     "working_papers": 0
   },
-  "headline": "金融开放重塑中美估值差",
-  "headline_sub": "从资本账户到组织身份，顶刊共探制度、信念与行为的深层联动",
+  "headline": "风险定价与组织健康新解",
+  "headline_sub": "从期权需求到职场干预，顶刊共探风险与治理的深层逻辑",
   "hero_img": "illustrations/finance_capital.jpg",
-  "hero_caption": "图：沪港双城估值天平与资本航路（复古铜版画）",
+  "hero_caption": "图：期权曲线与职场图景交映（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "价格信号背后的制度门槛",
-      "body": "本期金融研究将收益率差放回制度与信念之中。中美股票估值差的关键不在行业构成或增长预期，而在金融开放与所有权结构；货币超额收益则随美国政策冲击暴露而变化。庞氏骗局研究进一步显示，虚幻财富会扭曲劳动供给，并在崩溃后转化为财务压力。三篇论文共同提示，价格并非孤立数字，而是开放程度、政策传导与家庭认知共同写成的结果。"
+      "title": "风险研究转向需求与尾部",
+      "body": "本期金融与运筹研究共同把视线投向风险的生成条件。期权市场论文以公众投资者净买卖解释定价核形态、期权预期收益与方差风险溢价；机会约束研究则借助大偏差和极值理论，考察不利事件须保持稀有时最优值如何变化。前者突出市场参与者暴露，后者刻画尾部约束下的尺度规律，显示风险分析正由单一价格结果走向需求结构与极限机制。"
     },
     {
-      "title": "组织善意须经受行为检验",
-      "body": "管理研究不再把表达、授权与修复自动视为善举。自我反思型职位称谓可能带来过早的身份完成，亲社会领导者也会受声誉顾虑牵制；企业投入道德修复，受害者却仍可能不满。跨单元实践交流的随机试验与码头工人七十年追踪，则从学习机制和职业价值两端说明，组织安排能否生效，取决于真实行为、历史经验与权力关系，而非制度名称本身。"
+      "title": "组织研究深入过程与关系",
+      "body": "管理学论文不再只问干预是否有效，也追问意义由谁界定、过程如何展开。职业健康综述以内容、情境、过程、结果框架弥补重结果轻实施的不足，帮助区分理论失败与实施失败；意义工作研究则从非西方情境中的多重自我他者关系出发，揭示同一工作为何会被赋予不同意义。二者共同推动组织研究从静态评价转向关系构成与执行机制。"
     },
     {
-      "title": "从长期实验到模型边界",
-      "body": "方法进展呈现两条相互映照的路径。加纳奖学金以随机分配和十五年追踪，把中学毕业、技能形成与高等教育衔接为长期证据；离散选择研究则给出随机系数模型逼近非参数随机效用的充要条件。分位数时序差分的有限时分析、无嫉妒分配与概率服务定价，也分别在采样、估值和收费机制上拓展边界。可信识别与可证适用条件，正成为经验研究和模型设计共同的语言。"
+      "title": "信息与历史拓展识别边界",
+      "body": "从秘密军事通信到消费者属性学习，本期研究以不同材料处理因果与决策问题。三十年战争论文利用计划部队调动识别驻军对财政军事能力和议会的影响；多属性广告模型则分析企业如何用信息促使消费者购买或继续搜索。重要抽样框架进一步分别调整潜在过程与可观测结果，呈现历史证据、信息设计和模拟方法在复杂机制研究中的互补价值。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "金融与教育",
-        "count": 6
+        "label": "金融风险",
+        "count": 1
       },
       {
-        "label": "组织与身份",
-        "count": 5
-      },
-      {
-        "label": "运营与算法",
+        "label": "组织与消费",
         "count": 4
       },
       {
-        "label": "健康与照护",
+        "label": "运筹与广告",
+        "count": 3
+      },
+      {
+        "label": "历史制度",
         "count": 1
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之9种顶刊与工作论文（共16篇）"
+    "caption": "口径：当日精选之7种顶刊与工作论文（共9篇）"
   },
   "leads": [
     {
       "category": "英文·金融",
-      "title_zh": "金融开放与中美股票估值鸿沟",
-      "title_en": "The China-U.S. Equity Valuation Gap",
-      "authors": "Geert Bekaert · Shuojia Ke · Xue Wang · Xiaoyan Zhang",
-      "source": "Review of Financial Studies · 2026年12月",
-      "url": "https://doi.org/10.1093/rfs/hhag108",
-      "question": "中美股票估值差为何由负转正，行业构成与增长预期能否解释其长期演变？",
-      "method": "比较中美盈余收益率差的总量与行业截面变化，检验金融开放及所有权结构的解释力。",
-      "finding": "中国相对美国的盈余收益率差约在二〇〇九年前后由负转正，且行业间差异显著；行业构成与增长预期并非关键，金融开放和所有权结构的截面及时序变化才是主要贡献因素。",
-      "implication": "将国际估值比较从增长叙事推进至制度约束，提示开放进程与产权安排共同塑造风险定价。",
+      "title_zh": "期权市场需求与定价核形态之谜",
+      "title_en": "Demand in the Option Market and the Pricing Kernel",
+      "authors": "Caio Ibsen Rodrigues De Almeida · Gustavo Freire",
+      "source": "Journal of Finance · 2026年12月",
+      "url": "https://doi.org/10.1111/jofi.70101",
+      "question": "标普五百期权市场的净需求如何解释定价核形状及相关经验谜题？",
+      "method": "区分公众投资者与做市商，考察净卖出与净买入期权下的方差风险暴露及定价核。",
+      "finding": "公众投资者净卖出期权并承担方差风险时，定价核呈U形，期权预期收益较低，方差风险溢价较高；净买入期权获得保护时，定价核随市场收益递减。",
+      "implication": "将投资者净需求置于定价核解释核心，为期权收益与方差风险溢价谜题提供统一的需求视角。",
       "keywords": [
-        "中美估值",
-        "金融开放",
-        "所有权结构"
+        "期权需求",
+        "定价核",
+        "方差风险"
       ],
-      "journal_issn": "0893-9454",
-      "journal_name": "Review of Financial Studies"
+      "journal_issn": "0022-1082",
+      "journal_name": "Journal of Finance"
     },
     {
       "category": "英文·管理",
-      "title_zh": "自我称谓何以阻碍领导涌现",
-      "title_en": "When Public Identity Expression Prompts Premature Identity Completion: Self-Reflective Job Titles, Race, and Leadership Emergence",
-      "authors": "Tyree Mitchell · Bryan Acton · Patrick Coyle · G. James Lemoine",
+      "title_zh": "组织健康干预的内容情境与过程",
+      "title_en": "Organizational-Level Occupational Health Interventions: A Systematic Review Using the Content-Context-Process-Outcome Framework",
+      "authors": "Lixin Jiang · Xiaohong Violet Xu · Michael T. Ford · Maree Roche 等",
       "source": "Journal of Management · 2026年12月",
-      "url": "https://doi.org/10.1177/01492063261501921",
-      "question": "公开表达自我反思型职位称谓，为何会改变员工行为并影响团队中的领导涌现？",
-      "method": "以自我完成理论统摄公开身份表达，联结自我反思型称谓、种族与团队领导涌现展开研究。",
-      "finding": "自我反思型职位称谓通常用于表达个性化角色认知并增强合法性与影响力，既往研究强调其积极心理结果；本文则提出，公开表达此类称谓可能通过过早完成身份认同，损害行为结果并影响领导涌现。",
-      "implication": "区分身份表达的心理收益与行为代价，为团队领导识别及种族情境下的称谓实践提供新解。",
+      "url": "https://doi.org/10.1177/01492063261505776",
+      "question": "组织层职业健康干预如何结合内容、情境、过程与结果加以系统评估？",
+      "method": "系统回顾组织层职业健康干预研究，以内容—情境—过程—结果框架整合实施与效果证据。",
+      "finding": "既有综述偏重结果评价而忽视实施过程，难以区分理论失败与实施失败；对单一压力源干预与多类压力源干预的考察亦较狭窄，新框架据此拓展评估视野。",
+      "implication": "把实施过程纳入干预评估，有助于识别失效环节，并推动职业健康研究由效果检验转向机制解释。",
       "keywords": [
-        "身份表达",
-        "职位称谓",
-        "领导涌现"
+        "职业健康",
+        "系统综述",
+        "实施过程"
       ],
       "journal_issn": "0149-2063",
       "journal_name": "Journal of Management"
     },
     {
       "category": "中文·经济",
-      "title_zh": "加纳中学补贴的长期人力资本回报",
-      "title_en": "The Impact of Secondary School Subsidies on Skills, Education, and Labor Market Outcomes: Experimental Evidence from Ghana",
-      "authors": "Esther Duflo · Pascaline Dupas · Michael R. Kremer",
+      "title_zh": "危机战争与绝对主义兴起",
+      "title_en": "",
+      "authors": "Luis Bosshart · Matthias Weigand",
       "source": "Quarterly Journal of Economics · 2026年12月",
-      "url": "https://doi.org/10.1093/qje/qjag063",
-      "question": "面向贫困青年的中学奖学金，能否在十五年间持续改善教育、技能与劳动力市场表现？",
-      "method": "将约二千名合格加纳青年随机分组，向三分之一发放奖学金，并追踪十五年教育与就业结果。",
-      "finding": "奖学金使中学毕业概率由百分之四十五升至百分之七十三，增加一点三年受教育年限，改善知识与技能，并将高等教育入学概率由百分之十八提高至百分之二十五，显示教育补贴具有长期人力资本效应。",
-      "implication": "以长周期随机证据连接教育可负担性与技能形成，为发展中国家中学阶段公共投入提供依据。",
+      "url": "https://doi.org/10.1093/qje/qjag064",
+      "question": "三十年战争中的军队驻扎如何推动统治者财政军事能力扩张与议会解体？",
+      "method": "利用秘密军事通信中的计划部队调动，识别城镇层面驻军对财政军事能力与议会的影响。",
+      "finding": "战争期间，军队驻扎提高了将资源动员委托给统治者的价值；战后，统治者运用由此形成的能力，研究据此考察危机与绝对主义兴起之间的联系。",
+      "implication": "以设计导向的历史识别连接战争、资源动员与制度变迁，为国家能力形成提供新的微观证据。",
       "keywords": [
-        "教育补贴",
-        "随机实验",
-        "人力资本"
+        "国家能力",
+        "战争危机",
+        "历史识别"
       ],
       "journal_issn": "0033-5533",
       "journal_name": "Quarterly Journal of Economics"
@@ -114,197 +114,92 @@
   ],
   "briefs": [
     {
-      "category": "econ_fin",
-      "title_zh": "庞氏骗局受害者的虚幻财富代价",
-      "title_en": "Household Responses to Phantom Riches",
-      "authors": "Samuli Knüpfer · Ville Rantala 等",
-      "source": "Review of Financial Studies · 2026年12月",
-      "tags": [
-        "行政数据",
-        "事件研究"
-      ],
-      "takeaway": "受害投资者劳动收入年均损失百分之六；入局时收入先降，骗局崩溃后再降，并伴随负债上升。",
-      "url": "https://doi.org/10.1093/rfs/hhag110",
-      "journal_issn": "0893-9454",
-      "journal_name": "Review of Financial Studies"
-    },
-    {
-      "category": "econ_fin",
-      "title_zh": "美国利率意外与货币超额收益",
-      "title_en": "U.S. Interest Rate Surprises and Currency Returns",
-      "authors": "Juan Antolín-Díaz · Gino Cenedese 等",
-      "source": "Review of Financial Studies · 2026年12月",
-      "tags": [
-        "符号约束",
-        "货币政策"
-      ],
-      "takeaway": "对美国货币政策暴露更高的货币具有正平均超额收益，货币特征可解释暴露的跨币种与时序差异。",
-      "url": "https://doi.org/10.1093/rfs/hhag109",
-      "journal_issn": "0893-9454",
-      "journal_name": "Review of Financial Studies"
-    },
-    {
-      "category": "econ_fin",
-      "title_zh": "策略性一厢情愿与预测偏差",
-      "title_en": "Strategic Wishful Thinking: Implications for Forecasts",
-      "authors": "Snehal Banerjee · Jesse Davis · Naveen R. Gondhi",
-      "source": "Journal of Political Economy · 2026年12月",
-      "tags": [
-        "策略信念",
-        "经济预测"
-      ],
-      "takeaway": "研究将策略性一厢情愿引入预测议题，考察愿望、策略动机与信息判断之间的理论联系。",
-      "url": "https://doi.org/10.1086/743916",
-      "journal_issn": "0022-3808",
-      "journal_name": "Journal of Political Economy"
-    },
-    {
       "category": "mgmt",
-      "title_zh": "超越可加估值的无嫉妒分配",
-      "title_en": "On the Existence of Envy-Free Allocations Beyond Additive Valuations",
-      "authors": "Gerdus Benadè · Daniel Halpern 等",
-      "source": "Operations Research · 2026年12月",
-      "tags": [
-        "公平分配",
-        "随机估值"
-      ],
-      "takeaway": "研究不可分物品的无嫉妒分配，在可加偏好随机模型已有高概率存在结论上，进一步考察更广估值。",
-      "url": "https://doi.org/10.1287/opre.2025.1759",
-      "journal_issn": "0030-364X",
-      "journal_name": "Operations Research"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "概率服务的两类定价机制",
-      "title_en": "Pricing Probabilistic Services: Allocation-Dependent versus Fixed Pricing",
-      "authors": "Kaili Li · Pengfei Guo · Yulan Wang · Jintao Ke",
-      "source": "Operations Research · 2026年12月",
-      "tags": [
-        "服务定价",
-        "机制比较"
-      ],
-      "takeaway": "比较按最终服务分配付费与固定付费，分析异质顾客多选专属及概率服务时的企业最优定价。",
-      "url": "https://doi.org/10.1287/opre.2024.1330",
-      "journal_issn": "0030-364X",
-      "journal_name": "Operations Research"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "分位数时序差分的有限时分析",
-      "title_en": "A Finite Time Analysis of Quantile Temporal Difference Algorithm for Distributional Reinforcement Learning",
-      "authors": "Lan Wang",
-      "source": "Operations Research · 2026年12月",
-      "tags": [
-        "强化学习",
-        "随机逼近"
-      ],
-      "takeaway": "将分位数时序差分表述为非线性随机逼近，覆盖生成模型同步采样与单条马尔可夫轨迹异步采样。",
-      "url": "https://doi.org/10.1287/opre.2025.2572",
-      "journal_issn": "0030-364X",
-      "journal_name": "Operations Research"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "道德修复中的认知支配与权力",
-      "title_en": "From Harm to Harmony? Epistemic Dominance and the Uneven Landscape of Moral Repair",
-      "authors": "Wim Van Lent · Jordi Vives Gabriel 等",
+      "title_zh": "意义工作中的自我他者张力",
+      "title_en": "The Ambiguity of Meaningful Work: Exploring Multiple Self–Other Dynamics in a Non-Western Context",
+      "authors": "Mai Chi Vu · Ziyun Fan",
       "source": "Journal of Management · 2026年12月",
       "tags": [
-        "道德修复",
-        "利益相关者"
+        "关系视角",
+        "质性研究"
       ],
-      "takeaway": "整合系统性权力与组织修复策略，解释企业投入道德修复后，受害者仍常感不满的关系修复难题。",
-      "url": "https://doi.org/10.1177/01492063261503491",
+      "takeaway": "同一工作保留意义依据，却在并存的自我他者关系中被不同解读，形成经验评价多元性。",
+      "url": "https://doi.org/10.1177/01492063261507999",
       "journal_issn": "0149-2063",
       "journal_name": "Journal of Management"
     },
     {
       "category": "mgmt",
-      "title_zh": "亲社会领导者的授权两难",
-      "title_en": "The Double Bind of Empowering Leadership: When Prosocially Motivated Leaders Worry About Their Reputation",
-      "authors": "Martin Buss · Eric Kearney",
-      "source": "Journal of Management · 2026年12月",
+      "title_zh": "管理学如何推举最佳新思想",
+      "title_en": "Championing the Best New Ideas in Management",
+      "authors": "Jill E. Perry-Smith · Aseem Kaul",
+      "source": "Academy of Management Review · 2026年12月",
       "tags": [
-        "授权领导",
-        "声誉顾虑"
+        "理论建设",
+        "学术创新"
       ],
-      "takeaway": "亲社会领导者可借授权促进追随者成长与绩效，但个人声誉顾虑使认知收益未必转化为一致行动。",
-      "url": "https://doi.org/10.1177/01492063261508011",
-      "journal_issn": "0149-2063",
-      "journal_name": "Journal of Management"
+      "takeaway": "文章围绕管理学最佳新思想的推举展开，聚焦新观念如何获得关注、评价与学术支持。",
+      "url": "https://doi.org/10.5465/amr.2026.1420",
+      "journal_issn": "0363-7425",
+      "journal_name": "Academy of Management Review"
     },
     {
       "category": "mgmt",
-      "title_zh": "离散选择模型逼近选择数据",
-      "title_en": "Approximating Choice Data by Discrete Choice Models",
-      "authors": "Haoge Chang · Yusuke Narita · Kota Saito",
+      "title_zh": "马尔可夫随机游走的重抽样框架",
+      "title_en": "A General Framework for Importance Sampling with Markov Random Walks",
+      "authors": "Cheng–Der Fuh · Yanwei Jia · Steven Kou",
+      "source": "Operations Research · 2026年12月",
+      "tags": [
+        "重要抽样",
+        "稀有事件"
+      ],
+      "takeaway": "双指数倾斜通过灵活链接函数分别调整潜在马尔可夫过程与可观测结果，拓展稀有事件模拟。",
+      "url": "https://doi.org/10.1287/opre.2024.1034",
+      "journal_issn": "0030-364X",
+      "journal_name": "Operations Research"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "意外死亡意义的消费转化",
+      "title_en": "Stewards of Sacrifice: Transforming the Meanings of Bad Death",
+      "authors": "Rebecca Scott · Tonya Williams Bradford",
+      "source": "Journal of Consumer Research · 2026年12月",
+      "tags": [
+        "纪念仪式",
+        "死亡意义"
+      ],
+      "takeaway": "研究由预期死亡转向意外死亡，考察死亡情境如何影响家庭赋予悲剧与丧失的意义。",
+      "url": "https://doi.org/10.1093/jcr/ucag044",
+      "journal_issn": "0093-5301",
+      "journal_name": "Journal of Consumer Research"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "稀有事件下机会约束优化",
+      "title_en": "Optimization Under Rare Events: Scaling Laws for Linear Chance-Constrained Programs",
+      "authors": "José Blanchet · Joost Jorritsma · Bert Zwart",
+      "source": "Operations Research · 2026年12月",
+      "tags": [
+        "大偏差",
+        "机会约束"
+      ],
+      "takeaway": "借助大偏差与极值理论刻画违约概率界趋小时最优值尺度，并揭示极限凸规划的形成。",
+      "url": "https://doi.org/10.1287/opre.2024.1192",
+      "journal_issn": "0030-364X",
+      "journal_name": "Operations Research"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "搜索还是购买的多属性广告",
+      "title_en": "Invitation to Search or Purchase? Optimal Multiattribute Advertising",
+      "authors": "anon Yao",
       "source": "Management Science · 2026年12月",
       "tags": [
-        "混合Logit",
-        "非参数逼近"
+        "广告内容",
+        "信息搜索"
       ],
-      "takeaway": "给出随机系数离散选择模型任意逼近非参数随机效用模型的充要条件，即选择数据的仿射独立性。",
-      "url": "https://doi.org/10.1287/mnsc.2025.01286",
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "情感极化时代的组织研究",
-      "title_en": "Organizational Studies in an Age of Affective Polarization",
-      "authors": "Joel Adam Cobb · Timothy Werner 等",
-      "source": "Organization Science · 2026年12月",
-      "tags": [
-        "情感极化",
-        "组织政治"
-      ],
-      "takeaway": "情感极化挑战政治偏好稳定、连贯且由信念驱动的假设，促使组织研究重审企业与职场政治行为。",
-      "url": "https://doi.org/10.1287/orsc.2025.20235",
-      "journal_issn": "1047-7039",
-      "journal_name": "Organization Science"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "跨单元交流激活替代性学习",
-      "title_en": "How Experiential Variety Fuels Coactive Vicarious Learning: An RCT with Across-Unit Practice Exchanges Among Kitchen Planning Employees",
-      "authors": "Fabian J. Sting · Matthias Heinz 等",
-      "source": "Organization Science · 2026年12月",
-      "tags": [
-        "随机试验",
-        "组织学习"
-      ],
-      "takeaway": "在大型厨具制造商将二百八十三名知识员工编入二十九单元，随机开展跨单元实践交流以考察绩效。",
-      "url": "https://doi.org/10.1287/orsc.2024.19962",
-      "journal_issn": "1047-7039",
-      "journal_name": "Organization Science"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "污名消退后有害实践何以延续",
-      "title_en": "Anchored in Stigma: The Endurance of Harmful Stigmatized Practices in Longshore Work",
-      "authors": "Lucas Dufour · Meena Andiappan",
-      "source": "Academy of Management Journal · 2026年12月",
-      "tags": [
-        "职业污名",
-        "纵向研究"
-      ],
-      "takeaway": "以七十年资料研究码头工人，揭示职业价值在污名回应中形成，并在相关污名减弱后维系旧实践。",
-      "url": "https://doi.org/10.5465/amj.2024.0499",
-      "journal_issn": "0001-4273",
-      "journal_name": "Academy of Management Journal"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "远程医疗能否促进包容性照护",
-      "title_en": "Telemedicine for Inclusive Care: Remedy for Socioeconomic Health Disparities?",
-      "authors": "Nur Sunar · Bradley R. Staats",
-      "source": "Management Science · 2026年12月",
-      "tags": [
-        "远程医疗",
-        "健康差异"
-      ],
-      "takeaway": "面对疫情期监管弹性陆续到期，研究远程医疗保留决策，并聚焦其对社会经济健康差异的意义。",
-      "url": "https://doi.org/10.1287/mnsc.2023.04262",
+      "takeaway": "面对有成本的属性学习，企业以广告信息引导消费者购买、继续搜索而非放弃，并优化内容。",
+      "url": "https://doi.org/10.1287/mnsc.2024.07404",
       "journal_issn": "0025-1909",
       "journal_name": "Management Science"
     }
@@ -312,19 +207,19 @@
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "加纳奖学金以随机分配和十五年追踪见长期之效，跨单元交流亦用现场试验检验组织学习；离散选择与分位数算法则把模型逼近及有限时性质写得更清楚。"
+      "body": "秘密军通信中的计划调动、双指数倾斜与大偏差极值理论同日亮相，分别服务历史识别、稀有事件模拟和机会约束优化，材料虽异，皆重机制。"
     },
     {
       "title": "中国议题焦点",
-      "body": "中美估值研究把目光从增长预期移向金融开放与所有权结构，并揭示行业间显著差异。读中国资产价格，既要看盈余，也要看资本流动与制度门槛。"
+      "body": "本期未见中文经管顶刊候选，中国议题不作虚设；非西方情境中的意义工作研究，仍可为理解本土职场关系与评价差异保留参照。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "本期金融研究覆盖估值、汇率与诈骗受害，管理刊则集中于身份、授权、道德修复和污名。运营研究兼收公平分配、服务定价与分布式强化学习。"
+      "body": "金融、管理、消费者研究、管理科学与运筹诸刊齐至，题材由定价核延展至广告、纪念仪式和健康干预，宜留意跨领域的问题意识。"
     },
     {
       "title": "编者案头记",
-      "body": "今日诸文最耐读处，在于不轻信表面善意与单一价格：称谓有行为代价，授权受声誉牵制，估值受制度塑形。学问之温厚，恰在替复杂人事留一层追问。"
+      "body": "候选仅九篇，故全数采录，不添未供之文献。头条依金融、管理各一编排；中文栏暂以英文原题论文译介，并如实标注其来源。"
     }
   ],
   "out_png": "newspaper_today.png",
