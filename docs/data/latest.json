@@ -1,225 +1,180 @@
 {
-  "date_g": "2026年12月13日",
-  "date_iso": "2026-12-13",
-  "weekday": "星期日 · 丙午年仲冬",
-  "issue": "第 010 期",
+  "date_g": "2026年12月14日",
+  "date_iso": "2026-12-14",
+  "weekday": "星期一 · 丙午年仲冬",
+  "issue": "第 011 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 9,
-    "journals_updated": 7,
-    "econ_fin": 1,
-    "mgmt": 7,
-    "cn_top": 1,
+    "total": 6,
+    "journals_updated": 2,
+    "econ_fin": 0,
+    "mgmt": 1,
+    "cn_top": 5,
     "working_papers": 0
   },
-  "headline": "风险定价与组织健康新解",
-  "headline_sub": "从期权需求到职场干预，顶刊共探风险与治理的深层逻辑",
-  "hero_img": "illustrations/finance_capital.jpg",
-  "hero_caption": "图：期权曲线与职场图景交映（复古铜版画）",
+  "headline": "组织韧性重构与风险治理",
+  "headline_sub": "从集体能动到协同共生，从绿氢布局到破产审判改革",
+  "hero_img": "illustrations/org_strategy.jpg",
+  "hero_caption": "图：组织共生与制度变革图景（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "风险研究转向需求与尾部",
-      "body": "本期金融与运筹研究共同把视线投向风险的生成条件。期权市场论文以公众投资者净买卖解释定价核形态、期权预期收益与方差风险溢价；机会约束研究则借助大偏差和极值理论，考察不利事件须保持稀有时最优值如何变化。前者突出市场参与者暴露，后者刻画尾部约束下的尺度规律，显示风险分析正由单一价格结果走向需求结构与极限机制。"
+      "title": "组织理论转向协同与共生",
+      "body": "印度农村女性合作社的十余年追踪，与数字化企业管理模型研究形成呼应：前者从边缘群体的协作抵抗解释集体赋权，后者从组织行为要素与内外场景解释协同共生。两者共同提示，组织韧性并非单纯依靠内部控制，而是在关系重构、价值协同与持续行动中生成。"
     },
     {
-      "title": "组织研究深入过程与关系",
-      "body": "管理学论文不再只问干预是否有效，也追问意义由谁界定、过程如何展开。职业健康综述以内容、情境、过程、结果框架弥补重结果轻实施的不足，帮助区分理论失败与实施失败；意义工作研究则从非西方情境中的多重自我他者关系出发，揭示同一工作为何会被赋予不同意义。二者共同推动组织研究从静态评价转向关系构成与执行机制。"
+      "title": "外部冲击重塑创新资源配置",
+      "body": "实体清单研究显示，技术封锁可通过自主创新意愿、知识产权保护意识与资源获取改善创新质量，并产生行业和城市外溢。破产审判改革研究则从成本粘性切入，揭示抑制行政干预、促进市场化交易的配置效应。外部压力与制度改革由此共同指向创新韧性和要素重配。"
     },
     {
-      "title": "信息与历史拓展识别边界",
-      "body": "从秘密军事通信到消费者属性学习，本期研究以不同材料处理因果与决策问题。三十年战争论文利用计划部队调动识别驻军对财政军事能力和议会的影响；多属性广告模型则分析企业如何用信息促使消费者购买或继续搜索。重要抽样框架进一步分别调整潜在过程与可观测结果，呈现历史证据、信息设计和模拟方法在复杂机制研究中的互补价值。"
+      "title": "系统优化连接技术与风险治理",
+      "body": "绿氢研究将制、输、储、用纳入机会约束随机多目标优化，呈现需求不确定下布局、技术、成本和水资源的系统权衡；医联网研究则将数字化风险推进到分类、识别、量化评估与敏捷监管。两项研究说明，技术应用的评价边界正从单项效率扩展至全链条安全与治理。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "金融风险",
+        "label": "组织与战略",
+        "count": 2
+      },
+      {
+        "label": "创新与制度",
+        "count": 2
+      },
+      {
+        "label": "能源与优化",
         "count": 1
       },
       {
-        "label": "组织与消费",
-        "count": 4
-      },
-      {
-        "label": "运筹与广告",
-        "count": 3
-      },
-      {
-        "label": "历史制度",
+        "label": "数字风险治理",
         "count": 1
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之7种顶刊与工作论文（共9篇）"
+    "caption": "口径：当日精选之2种顶刊与工作论文（共6篇）"
   },
   "leads": [
     {
-      "category": "英文·金融",
-      "title_zh": "期权市场需求与定价核形态之谜",
-      "title_en": "Demand in the Option Market and the Pricing Kernel",
-      "authors": "Caio Ibsen Rodrigues De Almeida · Gustavo Freire",
-      "source": "Journal of Finance · 2026年12月",
-      "url": "https://doi.org/10.1111/jofi.70101",
-      "question": "标普五百期权市场的净需求如何解释定价核形状及相关经验谜题？",
-      "method": "区分公众投资者与做市商，考察净卖出与净买入期权下的方差风险暴露及定价核。",
-      "finding": "公众投资者净卖出期权并承担方差风险时，定价核呈U形，期权预期收益较低，方差风险溢价较高；净买入期权获得保护时，定价核随市场收益递减。",
-      "implication": "将投资者净需求置于定价核解释核心，为期权收益与方差风险溢价谜题提供统一的需求视角。",
-      "keywords": [
-        "期权需求",
-        "定价核",
-        "方差风险"
-      ],
-      "journal_issn": "0022-1082",
-      "journal_name": "Journal of Finance"
-    },
-    {
       "category": "英文·管理",
-      "title_zh": "组织健康干预的内容情境与过程",
-      "title_en": "Organizational-Level Occupational Health Interventions: A Systematic Review Using the Content-Context-Process-Outcome Framework",
-      "authors": "Lixin Jiang · Xiaohong Violet Xu · Michael T. Ford · Maree Roche 等",
+      "title_zh": "协同建设性抵抗与边缘女性集体赋权",
+      "title_en": "Coactive Constructive Resistance: Women’s Collective Agency and Empowerment in Marginalized Contexts",
+      "authors": "Babita Bhatt · Israr Qureshi",
       "source": "Journal of Management · 2026年12月",
-      "url": "https://doi.org/10.1177/01492063261505776",
-      "question": "组织层职业健康干预如何结合内容、情境、过程与结果加以系统评估？",
-      "method": "系统回顾组织层职业健康干预研究，以内容—情境—过程—结果框架整合实施与效果证据。",
-      "finding": "既有综述偏重结果评价而忽视实施过程，难以区分理论失败与实施失败；对单一压力源干预与多类压力源干预的考察亦较狭窄，新框架据此拓展评估视野。",
-      "implication": "把实施过程纳入干预评估，有助于识别失效环节，并推动职业健康研究由效果检验转向机制解释。",
+      "url": "https://doi.org/10.1177/01492063261503493",
+      "question": "女性主导的集体企业如何在资源匮乏与等级森严情境中对抗支配关系并实现持久赋权",
+      "method": "依托社会主义批判女性主义理论，对印度农村女性合作社WCoop开展十余年质性研究",
+      "finding": "研究提出协同建设性抵抗这一变革性组织方式，揭示边缘女性与盟友通过协作开展抵抗、生成集体能动性与赋权的组织过程",
+      "implication": "将抵抗理解为协作性建设过程，拓展边缘情境下集体组织、女性能动性与持久赋权的理论解释",
       "keywords": [
-        "职业健康",
-        "系统综述",
-        "实施过程"
+        "集体能动性",
+        "建设性抵抗",
+        "女性赋权"
       ],
       "journal_issn": "0149-2063",
       "journal_name": "Journal of Management"
     },
     {
-      "category": "中文·经济",
-      "title_zh": "危机战争与绝对主义兴起",
+      "category": "中文·管理",
+      "title_zh": "数字时代协同共生管理模型构建",
       "title_en": "",
-      "authors": "Luis Bosshart · Matthias Weigand",
-      "source": "Quarterly Journal of Economics · 2026年12月",
-      "url": "https://doi.org/10.1093/qje/qjag064",
-      "question": "三十年战争中的军队驻扎如何推动统治者财政军事能力扩张与议会解体？",
-      "method": "利用秘密军事通信中的计划部队调动，识别城镇层面驻军对财政军事能力与议会的影响。",
-      "finding": "战争期间，军队驻扎提高了将资源动员委托给统治者的价值；战后，统治者运用由此形成的能力，研究据此考察危机与绝对主义兴起之间的联系。",
-      "implication": "以设计导向的历史识别连接战争、资源动员与制度变迁，为国家能力形成提供新的微观证据。",
+      "authors": "《管理科学学报》作者",
+      "source": "《管理科学学报》 · 2026年第10期",
+      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261001",
+      "question": "数字化时代企业如何以组织行为关键要素联结内外场景并形成协同共生的新管理模型",
+      "method": "借鉴行为主义与新行为主义模式，比较既有管理模型并剖析协同价值增值要素与管理过程",
+      "finding": "研究提出协同共生模型，整合数字技术下组织内外两类场景，进一步形成协同共生管理综合模型，为理解协同网络与数智共生双驱动进化提供方法论",
+      "implication": "以可区分且关联组织内外场景的框架，补充企业数字化生存与转型实践的管理理论工具",
       "keywords": [
-        "国家能力",
-        "战争危机",
-        "历史识别"
+        "协同共生",
+        "组织行为",
+        "数字化转型"
       ],
-      "journal_issn": "0033-5533",
-      "journal_name": "Quarterly Journal of Economics"
+      "journal_issn": "",
+      "journal_name": "《管理科学学报》"
+    },
+    {
+      "category": "中文·管理",
+      "title_zh": "技术封锁倒逼企业创新质量提升",
+      "title_en": "",
+      "authors": "《管理科学学报》作者",
+      "source": "《管理科学学报》 · 2026年第10期",
+      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261003",
+      "question": "海外技术封锁能否提升中国企业创新质量，其作用机制、异质性与外溢效应如何呈现",
+      "method": "以美国实体清单为背景，基于2004至2021年数据手工识别受封锁影响的中国上市公司",
+      "finding": "被列入实体清单显著提升企业创新质量，主要通过增强自主创新意愿、提升知识产权保护意识和改善资源获取实现；效应存在差异、近似U型门槛特征及行业和城市外溢",
+      "implication": "提供实体清单经济效应的微观证据，为关键技术攻关、知识产权保护与创新资源配置提供启示",
+      "keywords": [
+        "技术封锁",
+        "创新质量",
+        "实体清单"
+      ],
+      "journal_issn": "",
+      "journal_name": "《管理科学学报》"
     }
   ],
   "briefs": [
     {
-      "category": "mgmt",
-      "title_zh": "意义工作中的自我他者张力",
-      "title_en": "The Ambiguity of Meaningful Work: Exploring Multiple Self–Other Dynamics in a Non-Western Context",
-      "authors": "Mai Chi Vu · Ziyun Fan",
-      "source": "Journal of Management · 2026年12月",
+      "category": "cn_top",
+      "title_zh": "省域绿氢全链条布局与技术选择",
+      "title_en": "",
+      "authors": "《管理科学学报》作者",
+      "source": "《管理科学学报》 · 2026年10期",
       "tags": [
-        "关系视角",
-        "质性研究"
+        "随机多目标优化",
+        "绿氢布局"
       ],
-      "takeaway": "同一工作保留意义依据，却在并存的自我他者关系中被不同解读，形成经验评价多元性。",
-      "url": "https://doi.org/10.1177/01492063261507999",
-      "journal_issn": "0149-2063",
-      "journal_name": "Journal of Management"
+      "takeaway": "机会约束模型统筹制输储用全链条，揭示省域布局、技术演进及成本与水资源权衡",
+      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261002",
+      "journal_issn": "",
+      "journal_name": "《管理科学学报》"
     },
     {
-      "category": "mgmt",
-      "title_zh": "管理学如何推举最佳新思想",
-      "title_en": "Championing the Best New Ideas in Management",
-      "authors": "Jill E. Perry-Smith · Aseem Kaul",
-      "source": "Academy of Management Review · 2026年12月",
+      "category": "cn_top",
+      "title_zh": "医联网医源性风险的分类与治理",
+      "title_en": "",
+      "authors": "《管理科学学报》作者",
+      "source": "《管理科学学报》 · 2026年10期",
       "tags": [
-        "理论建设",
-        "学术创新"
+        "风险分类",
+        "敏捷治理"
       ],
-      "takeaway": "文章围绕管理学最佳新思想的推举展开，聚焦新观念如何获得关注、评价与学术支持。",
-      "url": "https://doi.org/10.5465/amr.2026.1420",
-      "journal_issn": "0363-7425",
-      "journal_name": "Academy of Management Review"
+      "takeaway": "首次系统提出医联网医源性风险分类及成因，并明确机理、评估、决策、标准与监管方向",
+      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261004",
+      "journal_issn": "",
+      "journal_name": "《管理科学学报》"
     },
     {
-      "category": "mgmt",
-      "title_zh": "马尔可夫随机游走的重抽样框架",
-      "title_en": "A General Framework for Importance Sampling with Markov Random Walks",
-      "authors": "Cheng–Der Fuh · Yanwei Jia · Steven Kou",
-      "source": "Operations Research · 2026年12月",
+      "category": "cn_top",
+      "title_zh": "破产审判改革缓解企业成本粘性",
+      "title_en": "",
+      "authors": "《管理科学学报》作者",
+      "source": "《管理科学学报》 · 2026年10期",
       "tags": [
-        "重要抽样",
-        "稀有事件"
+        "准自然实验",
+        "资源配置"
       ],
-      "takeaway": "双指数倾斜通过灵活链接函数分别调整潜在马尔可夫过程与可观测结果，拓展稀有事件模拟。",
-      "url": "https://doi.org/10.1287/opre.2024.1034",
-      "journal_issn": "0030-364X",
-      "journal_name": "Operations Research"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "意外死亡意义的消费转化",
-      "title_en": "Stewards of Sacrifice: Transforming the Meanings of Bad Death",
-      "authors": "Rebecca Scott · Tonya Williams Bradford",
-      "source": "Journal of Consumer Research · 2026年12月",
-      "tags": [
-        "纪念仪式",
-        "死亡意义"
-      ],
-      "takeaway": "研究由预期死亡转向意外死亡，考察死亡情境如何影响家庭赋予悲剧与丧失的意义。",
-      "url": "https://doi.org/10.1093/jcr/ucag044",
-      "journal_issn": "0093-5301",
-      "journal_name": "Journal of Consumer Research"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "稀有事件下机会约束优化",
-      "title_en": "Optimization Under Rare Events: Scaling Laws for Linear Chance-Constrained Programs",
-      "authors": "José Blanchet · Joost Jorritsma · Bert Zwart",
-      "source": "Operations Research · 2026年12月",
-      "tags": [
-        "大偏差",
-        "机会约束"
-      ],
-      "takeaway": "借助大偏差与极值理论刻画违约概率界趋小时最优值尺度，并揭示极限凸规划的形成。",
-      "url": "https://doi.org/10.1287/opre.2024.1192",
-      "journal_issn": "0030-364X",
-      "journal_name": "Operations Research"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "搜索还是购买的多属性广告",
-      "title_en": "Invitation to Search or Purchase? Optimal Multiattribute Advertising",
-      "authors": "anon Yao",
-      "source": "Management Science · 2026年12月",
-      "tags": [
-        "广告内容",
-        "信息搜索"
-      ],
-      "takeaway": "面对有成本的属性学习，企业以广告信息引导消费者购买、继续搜索而非放弃，并优化内容。",
-      "url": "https://doi.org/10.1287/mnsc.2024.07404",
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
+      "takeaway": "清算与破产审判庭试点显著缓解成本粘性，机制在于抑制行政干预并促进市场化交易",
+      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261005",
+      "journal_issn": "",
+      "journal_name": "《管理科学学报》"
     }
   ],
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "秘密军通信中的计划调动、双指数倾斜与大偏差极值理论同日亮相，分别服务历史识别、稀有事件模拟和机会约束优化，材料虽异，皆重机制。"
+      "body": "今日方法谱系兼收并蓄：十余年合作性质性研究深描组织过程，机会约束随机多目标优化处理氢能需求不确定性，破产审判庭分批试点则提供准自然实验识别。"
     },
     {
       "title": "中国议题焦点",
-      "body": "本期未见中文经管顶刊候选，中国议题不作虚设；非西方情境中的意义工作研究，仍可为理解本土职场关系与评价差异保留参照。"
+      "body": "实体清单下的创新质量、省域绿氢的制输储用布局，以及破产审判改革中的成本粘性，共同落到科技自立、能源转型与要素配置效率三项中国实践命题。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "金融、管理、消费者研究、管理科学与运筹诸刊齐至，题材由定价核延展至广告、纪念仪式和健康干预，宜留意跨领域的问题意识。"
+      "body": "《管理科学学报》新期集中呈现协同共生、绿氢优化、技术封锁、医联网风险与破产审判五题；JOM则以女性合作社研究推进集体能动性与赋权理论。"
     },
     {
       "title": "编者案头记",
-      "body": "候选仅九篇，故全数采录，不添未供之文献。头条依金融、管理各一编排；中文栏暂以英文原题论文译介，并如实标注其来源。"
+      "body": "编罢此页，最可留意者是韧性并非静态承受：女性在协作中赋权，企业在封锁中改善创新，制度在审判改革中疏通配置，技术亦须与风险治理同行。"
     }
   ],
   "out_png": "newspaper_today.png",

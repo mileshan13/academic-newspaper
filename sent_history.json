@@ -1,5 +1,5 @@
 {
-  "last_issue": 10,
+  "last_issue": 11,
   "sent_keys": [
     "10.1093/rfs/hhag067",
     "10.1093/rfs/hhaf094",
@@ -101,7 +101,13 @@
     "10.1287/opre.2024.1034",
     "10.1093/jcr/ucag044",
     "10.1287/opre.2024.1192",
-    "10.1287/mnsc.2024.07404"
+    "10.1287/mnsc.2024.07404",
+    "10.1177/01492063261503493",
+    "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261001",
+    "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261002",
+    "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261003",
+    "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261004",
+    "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261005"
   ],
   "sent_dates": [
     "2026-12-06",
@@ -110,6 +116,7 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
   ]
 }
