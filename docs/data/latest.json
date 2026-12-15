@@ -1,160 +1,295 @@
 {
-  "date_g": "2026年12月14日",
-  "date_iso": "2026-12-14",
-  "weekday": "星期一 · 丙午年仲冬",
-  "issue": "第 011 期",
+  "date_g": "2026年12月16日",
+  "date_iso": "2026-12-16",
+  "weekday": "星期三 · 丙午年仲冬",
+  "issue": "第 012 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 6,
-    "journals_updated": 2,
-    "econ_fin": 0,
-    "mgmt": 1,
-    "cn_top": 5,
+    "total": 15,
+    "journals_updated": 8,
+    "econ_fin": 1,
+    "mgmt": 6,
+    "cn_top": 8,
     "working_papers": 0
   },
-  "headline": "组织韧性重构与风险治理",
-  "headline_sub": "从集体能动到协同共生，从绿氢布局到破产审判改革",
-  "hero_img": "illustrations/org_strategy.jpg",
-  "hero_caption": "图：组织共生与制度变革图景（复古铜版画）",
+  "headline": "智能技术重塑劳动与组织边界",
+  "headline_sub": "从词元经济到招聘协作，从人工智能广告到平台治理，新刊共同追问技术如何转化为真实生产力。",
+  "hero_img": "illustrations/ai_tech.jpg",
+  "hero_caption": "图：词元流转间，智能融入百业（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "组织理论转向协同与共生",
-      "body": "印度农村女性合作社的十余年追踪，与数字化企业管理模型研究形成呼应：前者从边缘群体的协作抵抗解释集体赋权，后者从组织行为要素与内外场景解释协同共生。两者共同提示，组织韧性并非单纯依靠内部控制，而是在关系重构、价值协同与持续行动中生成。"
+      "title": "智能技术走向价值实现深处",
+      "body": "词元经济研究从产业链与价值链解释智能能力如何被调用、计量和交易；招聘数据研究则显示，人工智能可降低任务复杂度、弱化专业壁垒。跨境电商平台的人工智能翻译进一步表明，技术能够经由信息成本、合规意识与市场开拓稳定出口。三篇中文论文相互映照，将讨论由技术供给推进到劳动机会、组织协作与外贸经营的真实场景。"
     },
     {
-      "title": "外部冲击重塑创新资源配置",
-      "body": "实体清单研究显示，技术封锁可通过自主创新意愿、知识产权保护意识与资源获取改善创新质量，并产生行业和城市外溢。破产审判改革研究则从成本粘性切入，揭示抑制行政干预、促进市场化交易的配置效应。外部压力与制度改革由此共同指向创新韧性和要素重配。"
+      "title": "平台治理由禁令转向生态权衡",
+      "body": "问答平台研究提醒，生成式人工智能会经多重渠道改变平台活动，简单限制生成内容的生态后果仍需系统辨析。付费会员定价研究则把用户留存、用户获取、服务质量与竞争结构放入同一框架，主张治理不能只看价格高低。两者共同指向平台规则的组合效应：技术边界与商业激励须放在消费者福利和竞争秩序中审视。"
     },
     {
-      "title": "系统优化连接技术与风险治理",
-      "body": "绿氢研究将制、输、储、用纳入机会约束随机多目标优化，呈现需求不确定下布局、技术、成本和水资源的系统权衡；医联网研究则将数字化风险推进到分类、识别、量化评估与敏捷监管。两项研究说明，技术应用的评价边界正从单项效率扩展至全链条安全与治理。"
+      "title": "组织韧性依赖激励与关系细节",
+      "body": "国资在线监管系统上线为准自然实验，显示数字监管可通过信息流动和权力约束改善薪酬契约；团队民族志则追踪心理安全感生成及其幻象。创业团队研究揭示友谊加快决策却削弱全面性的双刃剑效应，气候风险研究又强调组织韧性与财务柔性。新刊由此把数字化治理、团队过程和外部冲击连接到同一条组织适应主线。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "组织与战略",
+        "label": "智能技术与平台",
+        "count": 6
+      },
+      {
+        "label": "劳动与资本配置",
         "count": 2
       },
       {
-        "label": "创新与制度",
-        "count": 2
+        "label": "组织治理与团队",
+        "count": 4
       },
       {
-        "label": "能源与优化",
-        "count": 1
-      },
-      {
-        "label": "数字风险治理",
-        "count": 1
+        "label": "绿色贸易与运营",
+        "count": 3
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之2种顶刊与工作论文（共6篇）"
+    "caption": "口径：当日精选之8种顶刊与工作论文（共15篇）"
   },
   "leads": [
     {
+      "category": "英文·经济",
+      "title_zh": "加价率如何重绘劳动收入版图",
+      "title_en": "Markups, Labor Market Inequality and the Nature of Work",
+      "authors": "Greg Kaplan · Piotr Żoch",
+      "source": "Review of Economic Studies · 2026年12月",
+      "url": "https://doi.org/10.1093/restud/rdag135",
+      "question": "企业加价率上升，如何在生产性与扩张性劳动之间重新分配劳动收入？",
+      "method": "区分生产与扩张性劳动，结合职业收入份额及加价率引致劳动份额变动的共同变动展开分析。",
+      "finding": "加价率上升使收入由生产性劳动转向扩张性劳动，并改变劳动市场不平等；其对总体劳动份额的影响并不确定，取决于两类活动在经济中的相对比重。",
+      "implication": "将工作性质纳入加价率与收入分配分析，提示劳动份额变化背后存在职业结构重组。",
+      "keywords": [
+        "加价率",
+        "劳动收入",
+        "职业结构"
+      ],
+      "journal_issn": "0034-6527",
+      "journal_name": "Review of Economic Studies"
+    },
+    {
       "category": "英文·管理",
-      "title_zh": "协同建设性抵抗与边缘女性集体赋权",
-      "title_en": "Coactive Constructive Resistance: Women’s Collective Agency and Empowerment in Marginalized Contexts",
-      "authors": "Babita Bhatt · Israr Qureshi",
-      "source": "Journal of Management · 2026年12月",
-      "url": "https://doi.org/10.1177/01492063261503493",
-      "question": "女性主导的集体企业如何在资源匮乏与等级森严情境中对抗支配关系并实现持久赋权",
-      "method": "依托社会主义批判女性主义理论，对印度农村女性合作社WCoop开展十余年质性研究",
-      "finding": "研究提出协同建设性抵抗这一变革性组织方式，揭示边缘女性与盟友通过协作开展抵抗、生成集体能动性与赋权的组织过程",
-      "implication": "将抵抗理解为协作性建设过程，拓展边缘情境下集体组织、女性能动性与持久赋权的理论解释",
+      "title_zh": "消费者用脚步回应企业ESG",
+      "title_en": "Consumers’ Reactions to Corporate ESG Performance: Evidence from Store Visits",
+      "authors": "Tinghua Duan · Frank Weikai Li · Roni Michaely",
+      "source": "Management Science · 2026年12月",
+      "url": "https://doi.org/10.1287/mnsc.2024.04803",
+      "question": "终端消费者是否在意企业ESG表现，其行为能否反向影响企业ESG政策？",
+      "method": "利用微观门店到访数据考察ESG事件后的消费反应，并比较不同地区消费者的差异。",
+      "finding": "消费者关注企业ESG行为，其行动能够影响企业态度；ESG事件后门店到访下降，在民主党县及受教育程度较高、年轻居民较多的县等ESG意识较强人群中更明显。",
+      "implication": "把消费端行为纳入ESG治理链条，说明市场需求可成为企业责任实践的外部约束。",
       "keywords": [
-        "集体能动性",
-        "建设性抵抗",
-        "女性赋权"
+        "ESG",
+        "门店到访",
+        "消费者反应"
       ],
-      "journal_issn": "0149-2063",
-      "journal_name": "Journal of Management"
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
     },
     {
-      "category": "中文·管理",
-      "title_zh": "数字时代协同共生管理模型构建",
+      "category": "中文·经济",
+      "title_zh": "词元经济开启智能价值新章",
       "title_en": "",
-      "authors": "《管理科学学报》作者",
-      "source": "《管理科学学报》 · 2026年第10期",
-      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261001",
-      "question": "数字化时代企业如何以组织行为关键要素联结内外场景并形成协同共生的新管理模型",
-      "method": "借鉴行为主义与新行为主义模式，比较既有管理模型并剖析协同价值增值要素与管理过程",
-      "finding": "研究提出协同共生模型，整合数字技术下组织内外两类场景，进一步形成协同共生管理综合模型，为理解协同网络与数智共生双驱动进化提供方法论",
-      "implication": "以可区分且关联组织内外场景的框架，补充企业数字化生存与转型实践的管理理论工具",
+      "authors": "《中国工业经济》作者",
+      "source": "《中国工业经济》 · 2026年",
+      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124076",
+      "question": "以词元调用和计量为基础的新经济形态，如何推动智能能力市场化配置？",
+      "method": "构建智能服务产业链与智能技术价值实现链双链框架，辨析词元经济运行机制及约束。",
+      "finding": "词元调用促进智能能力按需获取与跨主体协同，词元计量拓展智能经济过程测度，词元化知识处理改变知识生产与扩散；其发展仍受计量规范、场景开放、要素配置、产业协同及治理机制制约。",
+      "implication": "为理解智能技术转化为现实生产力提供双链框架，并提出计量、场景与治理协同路径。",
       "keywords": [
-        "协同共生",
-        "组织行为",
-        "数字化转型"
+        "词元经济",
+        "智能能力",
+        "双链框架"
       ],
       "journal_issn": "",
-      "journal_name": "《管理科学学报》"
-    },
-    {
-      "category": "中文·管理",
-      "title_zh": "技术封锁倒逼企业创新质量提升",
-      "title_en": "",
-      "authors": "《管理科学学报》作者",
-      "source": "《管理科学学报》 · 2026年第10期",
-      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261003",
-      "question": "海外技术封锁能否提升中国企业创新质量，其作用机制、异质性与外溢效应如何呈现",
-      "method": "以美国实体清单为背景，基于2004至2021年数据手工识别受封锁影响的中国上市公司",
-      "finding": "被列入实体清单显著提升企业创新质量，主要通过增强自主创新意愿、提升知识产权保护意识和改善资源获取实现；效应存在差异、近似U型门槛特征及行业和城市外溢",
-      "implication": "提供实体清单经济效应的微观证据，为关键技术攻关、知识产权保护与创新资源配置提供启示",
-      "keywords": [
-        "技术封锁",
-        "创新质量",
-        "实体清单"
-      ],
-      "journal_issn": "",
-      "journal_name": "《管理科学学报》"
+      "journal_name": "《中国工业经济》"
     }
   ],
   "briefs": [
     {
-      "category": "cn_top",
-      "title_zh": "省域绿氢全链条布局与技术选择",
-      "title_en": "",
-      "authors": "《管理科学学报》作者",
-      "source": "《管理科学学报》 · 2026年10期",
+      "category": "mgmt",
+      "title_zh": "禁用生成内容能否挽救问答平台",
+      "title_en": "Can Banning AI-Generated Content Save User-Generated Q&A Platforms?",
+      "authors": "Xiaoxiao Wang · Jinyang Zheng",
+      "source": "Management Science · 2026年12月",
       "tags": [
-        "随机多目标优化",
-        "绿氢布局"
+        "生成式人工智能",
+        "平台治理"
       ],
-      "takeaway": "机会约束模型统筹制输储用全链条，揭示省域布局、技术演进及成本与水资源权衡",
-      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261002",
-      "journal_issn": "",
-      "journal_name": "《管理科学学报》"
+      "takeaway": "研究生成式人工智能通过多重渠道改变问答平台活动，辨析限制生成内容的生态后果。",
+      "url": "https://doi.org/10.1287/mnsc.2024.05263",
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "代理选择与谈判信念极化",
+      "title_en": "Agent Selection and Belief Polarization in Distributive Bargaining",
+      "authors": "David Hagmann · Daniel C. Feiler",
+      "source": "Management Science · 2026年12月",
+      "tags": [
+        "预注册实验",
+        "分配谈判"
+      ],
+      "takeaway": "四项预注册实验显示，委托人会系统性选择随后提出过度激进报价的谈判代理人。",
+      "url": "https://doi.org/10.1287/mnsc.2024.05539",
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "疫苗有限时越早接种越好吗",
+      "title_en": "The Sooner, the Better? Optimal Vaccination Policy with Limited Vaccine Supply",
+      "authors": "Miao Bai · Qi Chen · Cuihong Li",
+      "source": "Operations Research · 2026年12月",
+      "tags": [
+        "疫苗配置",
+        "接种时机"
+      ],
+      "takeaway": "当疫苗仅提供部分且渗漏性保护且供给稀缺时，延迟接种可能减少总感染。",
+      "url": "https://doi.org/10.1287/opre.2025.1758",
+      "journal_issn": "0030-364X",
+      "journal_name": "Operations Research"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "人工智能广告的大规模实战检验",
+      "title_en": "Practice Paper: AI in Disguise—Quasi-Experimental Analysis of a Large-Scale Deployment of AI-Generated Ads",
+      "authors": "Yannick Exner · Jochen Hartmann · Ziqian Ding · Shunyuan Zhang 等",
+      "source": "Marketing Science · 2026年12月",
+      "tags": [
+        "准实验",
+        "生成式广告"
+      ],
+      "takeaway": "与Taboola合作比较同一广告主在相同 campaign 设置下推出的人工智能与人工图像姊妹广告。",
+      "url": "https://doi.org/10.1287/mksc.2025.0547",
+      "journal_issn": "0732-2399",
+      "journal_name": "Marketing Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "心理安全感的生成与幻象",
+      "title_en": "The Emergence of Psychological Safety or Its Mirage",
+      "authors": "Patricia Satterstrom · Michaela June Kerrissey",
+      "source": "Organization Science · 2026年12月",
+      "tags": [
+        "扎根理论",
+        "团队民族志"
+      ],
+      "takeaway": "以两支团队两年配对案例、会议逐字稿与访谈，揭示心理安全感形成或未形成的微观过程。",
+      "url": "https://doi.org/10.1287/orsc.2024.19549",
+      "journal_issn": "1047-7039",
+      "journal_name": "Organization Science"
     },
     {
       "category": "cn_top",
-      "title_zh": "医联网医源性风险的分类与治理",
+      "title_zh": "人工智能拓宽就业机会可及性",
       "title_en": "",
-      "authors": "《管理科学学报》作者",
-      "source": "《管理科学学报》 · 2026年10期",
+      "authors": "《中国工业经济》作者",
+      "source": "《中国工业经济》 · 2026年",
       "tags": [
-        "风险分类",
-        "敏捷治理"
+        "招聘数据",
+        "就业协作"
       ],
-      "takeaway": "首次系统提出医联网医源性风险分类及成因，并明确机理、评估、决策、标准与监管方向",
-      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261004",
+      "takeaway": "人工智能降低任务复杂度并弱化专业壁垒，拓展职业边界，促进不同教育背景劳动者融合协作。",
+      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124078",
       "journal_issn": "",
-      "journal_name": "《管理科学学报》"
+      "journal_name": "《中国工业经济》"
     },
     {
       "category": "cn_top",
-      "title_zh": "破产审判改革缓解企业成本粘性",
+      "title_zh": "大气治理推动城乡产业升级",
       "title_en": "",
-      "authors": "《管理科学学报》作者",
-      "source": "《管理科学学报》 · 2026年10期",
+      "authors": "《中国工业经济》作者",
+      "source": "《中国工业经济》 · 2026年",
       "tags": [
         "准自然实验",
-        "资源配置"
+        "城乡协同"
       ],
-      "takeaway": "清算与破产审判庭试点显著缓解成本粘性，机制在于抑制行政干预并促进市场化交易",
-      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261005",
+      "takeaway": "大气跨区治理通过企业进入退出推动双重结构升级，并产生缩小城乡发展差距的协同效应。",
+      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124080",
+      "journal_issn": "",
+      "journal_name": "《中国工业经济》"
+    },
+    {
+      "category": "cn_top",
+      "title_zh": "智能翻译增强跨境出口稳定性",
+      "title_en": "",
+      "authors": "《中国工业经济》作者",
+      "source": "《中国工业经济》 · 2026年",
+      "tags": [
+        "跨境电商",
+        "出口稳定性"
+      ],
+      "takeaway": "人工智能实时翻译经由信息成本、合规意识与市场开拓提升出口稳定性，兼具能力互补与普惠赋能。",
+      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124082",
+      "journal_issn": "",
+      "journal_name": "《中国工业经济》"
+    },
+    {
+      "category": "cn_top",
+      "title_zh": "平台付费会员定价的竞争与福利",
+      "title_en": "",
+      "authors": "《中国工业经济》作者",
+      "source": "《中国工业经济》 · 2026年",
+      "tags": [
+        "双寡头博弈",
+        "会员定价"
+      ],
+      "takeaway": "会员定价兼具留存与获客功能，治理应兼察补贴规则、服务质量及市场竞争结构。",
+      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124083",
+      "journal_issn": "",
+      "journal_name": "《中国工业经济》"
+    },
+    {
+      "category": "cn_top",
+      "title_zh": "国资数字监管改善薪酬契约",
+      "title_en": "",
+      "authors": "《管理科学学报》作者",
+      "source": "《管理科学学报》 · 2026年第10期",
+      "tags": [
+        "准自然实验",
+        "高管激励"
+      ],
+      "takeaway": "在线监管系统上线提升薪酬业绩敏感性，信息流动与约束管理层不当权力是重要路径。",
+      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261006",
+      "journal_issn": "",
+      "journal_name": "《管理科学学报》"
+    },
+    {
+      "category": "cn_top",
+      "title_zh": "气候风险加剧企业投资波动",
+      "title_en": "",
+      "authors": "《管理科学学报》作者",
+      "source": "《管理科学学报》 · 2026年第10期",
+      "tags": [
+        "气候风险",
+        "组织韧性"
+      ],
+      "takeaway": "气候风险经由收益不可预期、现金流不确定与融资约束加剧投资波动，适应措施可缓解冲击。",
+      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261007",
+      "journal_issn": "",
+      "journal_name": "《管理科学学报》"
+    },
+    {
+      "category": "cn_top",
+      "title_zh": "先前友谊塑造创业绩效双刃剑",
+      "title_en": "",
+      "authors": "《管理科学学报》作者",
+      "source": "《管理科学学报》 · 2026年第10期",
+      "tags": [
+        "注意力基础观",
+        "创业团队"
+      ],
+      "takeaway": "先前友谊加快战略决策速度却降低决策全面性，由此对创业绩效产生方向相反的影响。",
+      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261008",
       "journal_issn": "",
       "journal_name": "《管理科学学报》"
     }
@@ -162,19 +297,19 @@
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "今日方法谱系兼收并蓄：十余年合作性质性研究深描组织过程，机会约束随机多目标优化处理氢能需求不确定性，破产审判庭分批试点则提供准自然实验识别。"
+      "body": "今日证据路径颇为丰富：谈判研究依托预注册实验，广告研究构造姊妹广告准实验，中文论文则善用在线监管上线、大气十条与平台翻译功能等冲击，另有团队民族志细察微观过程。"
     },
     {
       "title": "中国议题焦点",
-      "body": "实体清单下的创新质量、省域绿氢的制输储用布局，以及破产审判改革中的成本粘性，共同落到科技自立、能源转型与要素配置效率三项中国实践命题。"
+      "body": "中文新刊从词元经济、就业可及性与智能翻译切入智能时代，又以大气治理、国资监管和气候风险回应城乡协同、国企激励与投资稳定，技术转型和治理能力在纸页间彼此呼应。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "《管理科学学报》新期集中呈现协同共生、绿氢优化、技术封锁、医联网风险与破产审判五题；JOM则以女性合作社研究推进集体能动性与赋权理论。"
+      "body": "英文新刊兼顾劳动收入、消费责任与平台生态：加价率研究重审工作性质，门店到访数据追踪ESG反应，问答平台、人工智能广告、疫苗时机与心理安全感研究亦各具问题意识。"
     },
     {
       "title": "编者案头记",
-      "body": "编罢此页，最可留意者是韧性并非静态承受：女性在协作中赋权，企业在封锁中改善创新，制度在审判改革中疏通配置，技术亦须与风险治理同行。"
+      "body": "合上新刊，最耐寻味的是技术并未自动带来秩序与福祉。词元需要计量规范，平台需要生态权衡，团队需要真实安全感，企业需要韧性；制度细节与人的判断，仍是进步的沉静底色。"
     }
   ],
   "out_png": "newspaper_today.png",
