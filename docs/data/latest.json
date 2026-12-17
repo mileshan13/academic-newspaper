@@ -1,112 +1,112 @@
 {
-  "date_g": "2026年12月16日",
-  "date_iso": "2026-12-16",
-  "weekday": "星期三 · 丙午年仲冬",
-  "issue": "第 012 期",
+  "date_g": "2026年12月17日",
+  "date_iso": "2026-12-17",
+  "weekday": "星期四 · 丙午年仲冬",
+  "issue": "第 013 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 15,
-    "journals_updated": 8,
-    "econ_fin": 1,
+    "total": 11,
+    "journals_updated": 7,
+    "econ_fin": 2,
     "mgmt": 6,
-    "cn_top": 8,
+    "cn_top": 3,
     "working_papers": 0
   },
-  "headline": "智能技术重塑劳动与组织边界",
-  "headline_sub": "从词元经济到招聘协作，从人工智能广告到平台治理，新刊共同追问技术如何转化为真实生产力。",
+  "headline": "算力筑基与专利出海",
+  "headline_sub": "智算中心与数据规则重塑创新生态，国际专利池见证中国技术出海",
   "hero_img": "illustrations/ai_tech.jpg",
-  "hero_caption": "图：词元流转间，智能融入百业（复古铜版画）",
+  "hero_caption": "图：算力枢纽与专利航船共启新程（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "智能技术走向价值实现深处",
-      "body": "词元经济研究从产业链与价值链解释智能能力如何被调用、计量和交易；招聘数据研究则显示，人工智能可降低任务复杂度、弱化专业壁垒。跨境电商平台的人工智能翻译进一步表明，技术能够经由信息成本、合规意识与市场开拓稳定出口。三篇中文论文相互映照，将讨论由技术供给推进到劳动机会、组织协作与外贸经营的真实场景。"
+      "title": "数字底座转向创新分工",
+      "body": "三篇中国工业经济论文构成由基础设施到规则再到知识产权治理的链条。智算中心以降低成本和提升算法效率吸引数据企业，统一数据标准则减少研发外包的信息摩擦与知识适配成本，专利池进一步打通跨主体、跨区域、跨领域扩散。算力、规则与许可不再只是技术条件，而成为组织创新分工和参与全球治理的制度底座。"
     },
     {
-      "title": "平台治理由禁令转向生态权衡",
-      "body": "问答平台研究提醒，生成式人工智能会经多重渠道改变平台活动，简单限制生成内容的生态后果仍需系统辨析。付费会员定价研究则把用户留存、用户获取、服务质量与竞争结构放入同一框架，主张治理不能只看价格高低。两者共同指向平台规则的组合效应：技术边界与商业激励须放在消费者福利和竞争秩序中审视。"
+      "title": "组织资源决定经验成色",
+      "body": "组织研究把目光从制度承诺移向资源如何真正抵达行动者。多事业部企业的既有经验受所在单元制约，并非天然可供新市场进入调用；非精英的身份转型也需要组织以资源管理阈限，避免其困于过渡状态。非洲油气田的透明倡议则提醒，披露本身不自动产生公共收益，企业自我规制仍须置于社区与正式监管环境中检验。"
     },
     {
-      "title": "组织韧性依赖激励与关系细节",
-      "body": "国资在线监管系统上线为准自然实验，显示数字监管可通过信息流动和权力约束改善薪酬契约；团队民族志则追踪心理安全感生成及其幻象。创业团队研究揭示友谊加快决策却削弱全面性的双刃剑效应，气候风险研究又强调组织韧性与财务柔性。新刊由此把数字化治理、团队过程和外部冲击连接到同一条组织适应主线。"
+      "title": "政策评估兼顾效率分配",
+      "body": "本期政策研究共同追问工具落地后的行为与质量后果。新加坡养老补助显示低收入老人较高消费反应，并牵连预防性储蓄和遗赠动机；顶端税率研究尝试以消费数据充实最优税收依据；交叉销售银行拓展货币政策传导视角；仿制药审评提速则引出药品质量之问。效率、分配与风险须在同一张评估表中衡量。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "智能技术与平台",
-        "count": 6
-      },
-      {
-        "label": "劳动与资本配置",
-        "count": 2
-      },
-      {
-        "label": "组织治理与团队",
-        "count": 4
-      },
-      {
-        "label": "绿色贸易与运营",
+        "label": "数字创新治理",
         "count": 3
+      },
+      {
+        "label": "组织战略行为",
+        "count": 3
+      },
+      {
+        "label": "公共政策评估",
+        "count": 3
+      },
+      {
+        "label": "金融税收前沿",
+        "count": 2
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之8种顶刊与工作论文（共15篇）"
+    "caption": "口径：当日精选之7种顶刊与工作论文（共11篇）"
   },
   "leads": [
     {
-      "category": "英文·经济",
-      "title_zh": "加价率如何重绘劳动收入版图",
-      "title_en": "Markups, Labor Market Inequality and the Nature of Work",
-      "authors": "Greg Kaplan · Piotr Żoch",
-      "source": "Review of Economic Studies · 2026年12月",
-      "url": "https://doi.org/10.1093/restud/rdag135",
-      "question": "企业加价率上升，如何在生产性与扩张性劳动之间重新分配劳动收入？",
-      "method": "区分生产与扩张性劳动，结合职业收入份额及加价率引致劳动份额变动的共同变动展开分析。",
-      "finding": "加价率上升使收入由生产性劳动转向扩张性劳动，并改变劳动市场不平等；其对总体劳动份额的影响并不确定，取决于两类活动在经济中的相对比重。",
-      "implication": "将工作性质纳入加价率与收入分配分析，提示劳动份额变化背后存在职业结构重组。",
+      "category": "英文·金融",
+      "title_zh": "交叉销售银行的货币政策传导",
+      "title_en": "Monetary policy transmission through cross-selling banks",
+      "authors": "Christoph Basten · Ragnar Juelsrud",
+      "source": "Journal of Financial Economics · 2026年12月",
+      "url": "https://doi.org/10.1016/j.jfineco.2026.104418",
+      "question": "兼具多类业务的交叉销售银行，如何改变货币政策向实体经济的传导路径？",
+      "method": "立足金融中介与银行交叉销售视角，围绕银行多元业务结构辨析货币政策传导机制。",
+      "finding": "研究将交叉销售纳入货币政策银行传导讨论，提示政策效果不仅取决于单一信贷业务，也与银行跨产品经营及客户关系配置相联。",
+      "implication": "为理解复合经营银行的政策反应提供新切口，亦提示货币当局关注银行业务组合差异。",
       "keywords": [
-        "加价率",
-        "劳动收入",
-        "职业结构"
+        "货币政策",
+        "交叉销售",
+        "银行传导"
       ],
-      "journal_issn": "0034-6527",
-      "journal_name": "Review of Economic Studies"
+      "journal_issn": "0304-405X",
+      "journal_name": "Journal of Financial Economics"
     },
     {
       "category": "英文·管理",
-      "title_zh": "消费者用脚步回应企业ESG",
-      "title_en": "Consumers’ Reactions to Corporate ESG Performance: Evidence from Store Visits",
-      "authors": "Tinghua Duan · Frank Weikai Li · Roni Michaely",
+      "title_zh": "养老补助如何改变晚年生活",
+      "title_en": "Supporting Seniors: How Low-Income Elderly Individuals Respond to a Retirement Support Program",
+      "authors": "Sumit D. Agarwal · Wenlan Qian · Tianyue Ruan · Bernard Yin Yeung",
       "source": "Management Science · 2026年12月",
-      "url": "https://doi.org/10.1287/mnsc.2024.04803",
-      "question": "终端消费者是否在意企业ESG表现，其行为能否反向影响企业ESG政策？",
-      "method": "利用微观门店到访数据考察ESG事件后的消费反应，并比较不同地区消费者的差异。",
-      "finding": "消费者关注企业ESG行为，其行动能够影响企业态度；ESG事件后门店到访下降，在民主党县及受教育程度较高、年轻居民较多的县等ESG意识较强人群中更明显。",
-      "implication": "把消费端行为纳入ESG治理链条，说明市场需求可成为企业责任实践的外部约束。",
+      "url": "https://doi.org/10.1287/mnsc.2024.05067",
+      "question": "面向低收入老年人的退休支持计划，如何影响其消费、收入与住房选择？",
+      "method": "利用新加坡政府补助计划与高频综合交易数据，估计永久收入增加引致的老年家庭反应。",
+      "finding": "低收入老年人对永久收入增加的边际消费倾向为0.7，研究将这一反应与预防性储蓄及遗赠动机相联系，并同时考察收入与住房调整。",
+      "implication": "以交易级证据拓展退休支持评估，提示养老政策须兼顾消费平滑与储蓄遗赠动机。",
       "keywords": [
-        "ESG",
-        "门店到访",
-        "消费者反应"
+        "养老补助",
+        "边际消费倾向",
+        "预防性储蓄"
       ],
       "journal_issn": "0025-1909",
       "journal_name": "Management Science"
     },
     {
       "category": "中文·经济",
-      "title_zh": "词元经济开启智能价值新章",
+      "title_zh": "智算基础设施引来数据企业",
       "title_en": "",
       "authors": "《中国工业经济》作者",
-      "source": "《中国工业经济》 · 2026年",
-      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124076",
-      "question": "以词元调用和计量为基础的新经济形态，如何推动智能能力市场化配置？",
-      "method": "构建智能服务产业链与智能技术价值实现链双链框架，辨析词元经济运行机制及约束。",
-      "finding": "词元调用促进智能能力按需获取与跨主体协同，词元计量拓展智能经济过程测度，词元化知识处理改变知识生产与扩散；其发展仍受计量规范、场景开放、要素配置、产业协同及治理机制制约。",
-      "implication": "为理解智能技术转化为现实生产力提供双链框架，并提出计量、场景与治理协同路径。",
+      "source": "《中国工业经济》 · 2026年12月",
+      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124085",
+      "question": "公共智算中心投运能否促进数据企业进入，并呈现何种结构性普惠特征？",
+      "method": "基于2009—2023年工商注册数据，以大语言模型识别数据企业，结合理论模型评估智算建设。",
+      "finding": "智算基础设施建设促进数据技术、服务与基础设施企业进入，机制在于降低算力及数据供给成本、提升算法开发效率；效应在商业化算力不足、电价较低、金融支持薄弱地区及私营、合伙、小注册资本企业中更显著。",
+      "implication": "揭示公共算力的结构性普惠价值，为算力、算法与数据协同供给提供经验依据。",
       "keywords": [
-        "词元经济",
-        "智能能力",
-        "双链框架"
+        "智能算力",
+        "企业进入",
+        "数据要素"
       ],
       "journal_issn": "",
       "journal_name": "《中国工业经济》"
@@ -114,202 +114,142 @@
   ],
   "briefs": [
     {
-      "category": "mgmt",
-      "title_zh": "禁用生成内容能否挽救问答平台",
-      "title_en": "Can Banning AI-Generated Content Save User-Generated Q&A Platforms?",
-      "authors": "Xiaoxiao Wang · Jinyang Zheng",
-      "source": "Management Science · 2026年12月",
+      "category": "econ_fin",
+      "title_zh": "以消费数据推导最优顶端税率",
+      "title_en": "Using Consumption Data to Derive Optimal Top Income and Capital Tax Rates",
+      "authors": "Christian Hellwig · Nicolas Werquin",
+      "source": "Journal of Political Economy · 2026年12月",
       "tags": [
-        "生成式人工智能",
-        "平台治理"
+        "最优税收",
+        "消费数据"
       ],
-      "takeaway": "研究生成式人工智能通过多重渠道改变问答平台活动，辨析限制生成内容的生态后果。",
-      "url": "https://doi.org/10.1287/mnsc.2024.05263",
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
+      "takeaway": "将消费数据用于顶端收入与资本税率推导，为再分配税制研究提供新的信息基础。",
+      "url": "https://doi.org/10.1086/743901",
+      "journal_issn": "0022-3808",
+      "journal_name": "Journal of Political Economy"
     },
     {
       "category": "mgmt",
-      "title_zh": "代理选择与谈判信念极化",
-      "title_en": "Agent Selection and Belief Polarization in Distributive Bargaining",
-      "authors": "David Hagmann · Daniel C. Feiler",
-      "source": "Management Science · 2026年12月",
-      "tags": [
-        "预注册实验",
-        "分配谈判"
-      ],
-      "takeaway": "四项预注册实验显示，委托人会系统性选择随后提出过度激进报价的谈判代理人。",
-      "url": "https://doi.org/10.1287/mnsc.2024.05539",
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "疫苗有限时越早接种越好吗",
-      "title_en": "The Sooner, the Better? Optimal Vaccination Policy with Limited Vaccine Supply",
-      "authors": "Miao Bai · Qi Chen · Cuihong Li",
-      "source": "Operations Research · 2026年12月",
-      "tags": [
-        "疫苗配置",
-        "接种时机"
-      ],
-      "takeaway": "当疫苗仅提供部分且渗漏性保护且供给稀缺时，延迟接种可能减少总感染。",
-      "url": "https://doi.org/10.1287/opre.2025.1758",
-      "journal_issn": "0030-364X",
-      "journal_name": "Operations Research"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "人工智能广告的大规模实战检验",
-      "title_en": "Practice Paper: AI in Disguise—Quasi-Experimental Analysis of a Large-Scale Deployment of AI-Generated Ads",
-      "authors": "Yannick Exner · Jochen Hartmann · Ziqian Ding · Shunyuan Zhang 等",
-      "source": "Marketing Science · 2026年12月",
-      "tags": [
-        "准实验",
-        "生成式广告"
-      ],
-      "takeaway": "与Taboola合作比较同一广告主在相同 campaign 设置下推出的人工智能与人工图像姊妹广告。",
-      "url": "https://doi.org/10.1287/mksc.2025.0547",
-      "journal_issn": "0732-2399",
-      "journal_name": "Marketing Science"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "心理安全感的生成与幻象",
-      "title_en": "The Emergence of Psychological Safety or Its Mirage",
-      "authors": "Patricia Satterstrom · Michaela June Kerrissey",
+      "title_zh": "自愿透明能否遏制腐败",
+      "title_en": "Can Voluntary Corporate Transparency Curb Corruption? Community-Level Evidence from Oil and Gas Fields in Africa",
+      "authors": "Shirley S. Tang · Daniel W. Elfenbein · Tatenda M. G. Pasipanodya",
       "source": "Organization Science · 2026年12月",
       "tags": [
-        "扎根理论",
-        "团队民族志"
+        "企业透明",
+        "社区证据"
       ],
-      "takeaway": "以两支团队两年配对案例、会议逐字稿与访谈，揭示心理安全感形成或未形成的微观过程。",
-      "url": "https://doi.org/10.1287/orsc.2024.19549",
+      "takeaway": "连接非洲油气田地理数据与EITI披露支持，检验弱正式监管下自愿透明的反腐作用。",
+      "url": "https://doi.org/10.1287/orsc.2025.20487",
       "journal_issn": "1047-7039",
       "journal_name": "Organization Science"
     },
     {
+      "category": "mgmt",
+      "title_zh": "音乐版权共有与授权再利用",
+      "title_en": "Fractional Ownership and Copyright Licensing: Evidence from the Music Industry",
+      "authors": "El Hadi Caoui · Alberto Galasso",
+      "source": "Management Science · 2026年12月",
+      "tags": [
+        "版权共有",
+        "音乐授权"
+      ],
+      "takeaway": "汇编歌曲版权结构与电影授权数据，考察创作者及出版商增多如何影响许可与内容再利用。",
+      "url": "https://doi.org/10.1287/mnsc.2024.08410",
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "事业部经验何处安放何时启用",
+      "title_en": "Market Entry by Divisionalized Firms: Where Experience Resides and When It Is Used",
+      "authors": "Vikas A. Aggarwal · Mo Chen · Brian Wu",
+      "source": "Organization Science · 2026年12月",
+      "tags": [
+        "市场进入",
+        "组织经验"
+      ],
+      "takeaway": "多事业部企业的经验并非全公司均可用，其所在组织单元影响进入机会评估与战略行动。",
+      "url": "https://doi.org/10.1287/orsc.2022.16547",
+      "journal_issn": "1047-7039",
+      "journal_name": "Organization Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "组织如何助非精英跨越身份阈限",
+      "title_en": "How Organizations Manage Liminality to Facilitate Identity Transition Among Non-Elites: A Resourcing Perspective",
+      "authors": "Johnny Boghossian · Catherine Glée-Vermande · Luc Pierre Bres",
+      "source": "Academy of Management Journal · 2026年12月",
+      "tags": [
+        "身份转型",
+        "资源视角"
+      ],
+      "takeaway": "从组织中心与资源供给出发，解释非精英如何避免困于阈限并完成身份转换。",
+      "url": "https://doi.org/10.5465/amj.2024.1339",
+      "journal_issn": "0001-4273",
+      "journal_name": "Academy of Management Journal"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "仿制药提速审批与药品质量",
+      "title_en": "Promoting Generics: Effects on Pharmaceutical Quality",
+      "authors": "Hessam Bavafa · Christian C. Blanco · In Joon Noh",
+      "source": "Management Science · 2026年12月",
+      "tags": [
+        "仿制药政策",
+        "药品质量"
+      ],
+      "takeaway": "围绕GDUFA缩短仿制药审评时间的改革，追问审评提速是否伴随监管审查与质量变化。",
+      "url": "https://doi.org/10.1287/mnsc.2022.03711",
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
+    },
+    {
       "category": "cn_top",
-      "title_zh": "人工智能拓宽就业机会可及性",
+      "title_zh": "专利池助力中国技术借船出海",
       "title_en": "",
       "authors": "《中国工业经济》作者",
-      "source": "《中国工业经济》 · 2026年",
+      "source": "《中国工业经济》 · 2026年12月",
       "tags": [
-        "招聘数据",
-        "就业协作"
+        "专利池",
+        "技术扩散"
       ],
-      "takeaway": "人工智能降低任务复杂度并弱化专业壁垒，拓展职业边界，促进不同教育背景劳动者融合协作。",
-      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124078",
+      "takeaway": "Sisvel Wi-Fi 6专利池通过降壁垒、拓渠道与提吸收效率促进扩散，透明公平许可机制是治理基础。",
+      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124084",
       "journal_issn": "",
       "journal_name": "《中国工业经济》"
     },
     {
       "category": "cn_top",
-      "title_zh": "大气治理推动城乡产业升级",
+      "title_zh": "统一数据规则激励研发外包",
       "title_en": "",
       "authors": "《中国工业经济》作者",
-      "source": "《中国工业经济》 · 2026年",
+      "source": "《中国工业经济》 · 2026年12月",
       "tags": [
-        "准自然实验",
-        "城乡协同"
+        "数据标准",
+        "研发分工"
       ],
-      "takeaway": "大气跨区治理通过企业进入退出推动双重结构升级，并产生缩小城乡发展差距的协同效应。",
-      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124080",
+      "takeaway": "数据规则统一后受影响企业研发外包支出平均增加25.32%，源于信息摩擦与知识适配成本下降。",
+      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124086",
       "journal_issn": "",
       "journal_name": "《中国工业经济》"
-    },
-    {
-      "category": "cn_top",
-      "title_zh": "智能翻译增强跨境出口稳定性",
-      "title_en": "",
-      "authors": "《中国工业经济》作者",
-      "source": "《中国工业经济》 · 2026年",
-      "tags": [
-        "跨境电商",
-        "出口稳定性"
-      ],
-      "takeaway": "人工智能实时翻译经由信息成本、合规意识与市场开拓提升出口稳定性，兼具能力互补与普惠赋能。",
-      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124082",
-      "journal_issn": "",
-      "journal_name": "《中国工业经济》"
-    },
-    {
-      "category": "cn_top",
-      "title_zh": "平台付费会员定价的竞争与福利",
-      "title_en": "",
-      "authors": "《中国工业经济》作者",
-      "source": "《中国工业经济》 · 2026年",
-      "tags": [
-        "双寡头博弈",
-        "会员定价"
-      ],
-      "takeaway": "会员定价兼具留存与获客功能，治理应兼察补贴规则、服务质量及市场竞争结构。",
-      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124083",
-      "journal_issn": "",
-      "journal_name": "《中国工业经济》"
-    },
-    {
-      "category": "cn_top",
-      "title_zh": "国资数字监管改善薪酬契约",
-      "title_en": "",
-      "authors": "《管理科学学报》作者",
-      "source": "《管理科学学报》 · 2026年第10期",
-      "tags": [
-        "准自然实验",
-        "高管激励"
-      ],
-      "takeaway": "在线监管系统上线提升薪酬业绩敏感性，信息流动与约束管理层不当权力是重要路径。",
-      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261006",
-      "journal_issn": "",
-      "journal_name": "《管理科学学报》"
-    },
-    {
-      "category": "cn_top",
-      "title_zh": "气候风险加剧企业投资波动",
-      "title_en": "",
-      "authors": "《管理科学学报》作者",
-      "source": "《管理科学学报》 · 2026年第10期",
-      "tags": [
-        "气候风险",
-        "组织韧性"
-      ],
-      "takeaway": "气候风险经由收益不可预期、现金流不确定与融资约束加剧投资波动，适应措施可缓解冲击。",
-      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261007",
-      "journal_issn": "",
-      "journal_name": "《管理科学学报》"
-    },
-    {
-      "category": "cn_top",
-      "title_zh": "先前友谊塑造创业绩效双刃剑",
-      "title_en": "",
-      "authors": "《管理科学学报》作者",
-      "source": "《管理科学学报》 · 2026年第10期",
-      "tags": [
-        "注意力基础观",
-        "创业团队"
-      ],
-      "takeaway": "先前友谊加快战略决策速度却降低决策全面性，由此对创业绩效产生方向相反的影响。",
-      "url": "https://jmsc.tju.edu.cn/jmsc/article/abstract/20261008",
-      "journal_issn": "",
-      "journal_name": "《管理科学学报》"
     }
   ],
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "今日证据路径颇为丰富：谈判研究依托预注册实验，广告研究构造姊妹广告准实验，中文论文则善用在线监管上线、大气十条与平台翻译功能等冲击，另有团队民族志细察微观过程。"
+      "body": "今日方法之新，在于让数据贴近真实行动：大语言模型识别数据企业，高频交易刻画老年消费，企业—产品层面检验研发外包，地理信息连接油气田与社区，细密证据各展其长。"
     },
     {
       "title": "中国议题焦点",
-      "body": "中文新刊从词元经济、就业可及性与智能翻译切入智能时代，又以大气治理、国资监管和气候风险回应城乡协同、国企激励与投资稳定，技术转型和治理能力在纸页间彼此呼应。"
+      "body": "公共智算中心显露普惠底色，数据标准疏通研发分工，华为参与国际专利池则呈现权利人与实施者双重身份。三案合读，可见技术出海既需硬算力，也需软规则与善治理。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "英文新刊兼顾劳动收入、消费责任与平台生态：加价率研究重审工作性质，门店到访数据追踪ESG反应，问答平台、人工智能广告、疫苗时机与心理安全感研究亦各具问题意识。"
+      "body": "金融经济学刊出交叉销售银行传导研究，政治经济学刊以消费数据重访顶端税率；管理科学、组织科学及美国管理学会学报则齐探养老、版权、进入、身份与仿制药质量。"
     },
     {
       "title": "编者案头记",
-      "body": "合上新刊，最耐寻味的是技术并未自动带来秩序与福祉。词元需要计量规范，平台需要生态权衡，团队需要真实安全感，企业需要韧性；制度细节与人的判断，仍是进步的沉静底色。"
+      "body": "案头诸文虽分属金融、组织与产业，落笔却皆在制度如何化作日常选择。一笔补助、一项标准、一座算力中心，唯有进入企业与个人的约束，方显政策温度与学术分寸。"
     }
   ],
   "out_png": "newspaper_today.png",
