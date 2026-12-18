@@ -1,255 +1,304 @@
 {
-  "date_g": "2026年12月17日",
-  "date_iso": "2026-12-17",
-  "weekday": "星期四 · 丙午年仲冬",
-  "issue": "第 013 期",
+  "date_g": "2026年12月18日",
+  "date_iso": "2026-12-18",
+  "weekday": "星期五 · 丙午年仲冬",
+  "issue": "第 014 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 11,
-    "journals_updated": 7,
-    "econ_fin": 2,
-    "mgmt": 6,
-    "cn_top": 3,
+    "total": 14,
+    "journals_updated": 10,
+    "econ_fin": 4,
+    "mgmt": 9,
+    "cn_top": 1,
     "working_papers": 0
   },
-  "headline": "算力筑基与专利出海",
-  "headline_sub": "智算中心与数据规则重塑创新生态，国际专利池见证中国技术出海",
+  "headline": "算法与组织激励重塑决策",
+  "headline_sub": "从信息传播、智能依赖到企业创新，顶刊追踪制度与技术如何共同改写行为边界。",
   "hero_img": "illustrations/ai_tech.jpg",
-  "hero_caption": "图：算力枢纽与专利航船共启新程（复古铜版画）",
+  "hero_caption": "图：算法洪流中的组织抉择（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "数字底座转向创新分工",
-      "body": "三篇中国工业经济论文构成由基础设施到规则再到知识产权治理的链条。智算中心以降低成本和提升算法效率吸引数据企业，统一数据标准则减少研发外包的信息摩擦与知识适配成本，专利池进一步打通跨主体、跨区域、跨领域扩散。算力、规则与许可不再只是技术条件，而成为组织创新分工和参与全球治理的制度底座。"
+      "title": "算法进入组织问责链条",
+      "body": "病毒式信息研究把平台抽样规则写入社会学习，在线机制设计则以预测一致性与稳健性约束动态交易。管理科学进一步提醒，算法建议可成为可审计的归责参照，诱发防御性遵循。三刊合观，智能系统的影响已不止于预测精度，而在信息筛选、激励安排与责任归属之间形成连续链条。"
     },
     {
-      "title": "组织资源决定经验成色",
-      "body": "组织研究把目光从制度承诺移向资源如何真正抵达行动者。多事业部企业的既有经验受所在单元制约，并非天然可供新市场进入调用；非精英的身份转型也需要组织以资源管理阈限，避免其困于过渡状态。非洲油气田的透明倡议则提醒，披露本身不自动产生公共收益，企业自我规制仍须置于社区与正式监管环境中检验。"
+      "title": "企业边界连接创新与货币",
+      "body": "丹麦企业证据显示，移民研究者与海外研发服务相互关联，并共同改善研发效率和企业表现；认证研究则揭示资源宽余与周期合规之间的张力。套保成本研究把企业计价货币选择同衍生品成本相连。人才、知识、制度义务与汇率风险由此进入同一企业决策框架，呈现创新国际化与金融约束交织的图景。"
     },
     {
-      "title": "政策评估兼顾效率分配",
-      "body": "本期政策研究共同追问工具落地后的行为与质量后果。新加坡养老补助显示低收入老人较高消费反应，并牵连预防性储蓄和遗赠动机；顶端税率研究尝试以消费数据充实最优税收依据；交叉销售银行拓展货币政策传导视角；仿制药审评提速则引出药品质量之问。效率、分配与风险须在同一张评估表中衡量。"
+      "title": "制度设计回到行为细节",
+      "body": "智利集中录取研究从遗漏偏好项目和保底选项等具体失误出发，将全国调查与现场实验衔接。群体报告实验显示规模扩大伴随诚信下降，腐败质性研究则追踪弱势员工如何逐步推动不当行为常态化。宏观制度能否改善结果，取决于信息、群体结构与日常互动中的细小行为，而非仅凭规则文本判断。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "数字创新治理",
-        "count": 3
+        "label": "算法与决策",
+        "count": 4
       },
       {
-        "label": "组织战略行为",
-        "count": 3
+        "label": "组织与治理",
+        "count": 4
       },
       {
-        "label": "公共政策评估",
-        "count": 3
-      },
-      {
-        "label": "金融税收前沿",
+        "label": "创新与企业",
         "count": 2
+      },
+      {
+        "label": "政治与教育",
+        "count": 3
+      },
+      {
+        "label": "金融与定价",
+        "count": 1
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之7种顶刊与工作论文（共11篇）"
+    "caption": "口径：当日精选之10种顶刊与工作论文（共14篇）"
   },
   "leads": [
     {
-      "category": "英文·金融",
-      "title_zh": "交叉销售银行的货币政策传导",
-      "title_en": "Monetary policy transmission through cross-selling banks",
-      "authors": "Christoph Basten · Ragnar Juelsrud",
-      "source": "Journal of Financial Economics · 2026年12月",
-      "url": "https://doi.org/10.1016/j.jfineco.2026.104418",
-      "question": "兼具多类业务的交叉销售银行，如何改变货币政策向实体经济的传导路径？",
-      "method": "立足金融中介与银行交叉销售视角，围绕银行多元业务结构辨析货币政策传导机制。",
-      "finding": "研究将交叉销售纳入货币政策银行传导讨论，提示政策效果不仅取决于单一信贷业务，也与银行跨产品经营及客户关系配置相联。",
-      "implication": "为理解复合经营银行的政策反应提供新切口，亦提示货币当局关注银行业务组合差异。",
+      "category": "英文·经济",
+      "title_zh": "病毒式信息中的社会学习",
+      "title_en": "Learning from Viral Information",
+      "authors": "Krishna Dasaratha · Kevin He",
+      "source": "Review of Economic Studies · 2026年12月",
+      "url": "https://doi.org/10.1093/restud/rdag141",
+      "question": "平台信息流如何改变个体背书选择，并塑造病毒式信息传播中的社会学习？",
+      "method": "构建序贯到达的均衡学习模型，将前任背书行为与平台抽样规则共同纳入信号观察。",
+      "finding": "个体观察新闻信号及前任信号样本后决定背书，所见样本并非外生，而由此前背书与平台算法共同生成，凸显传播机制对学习过程的内生影响。",
+      "implication": "将平台抽样规则嵌入社会学习，为理解信息流设计、信号扩散与集体判断提供统一框架。",
       "keywords": [
-        "货币政策",
-        "交叉销售",
-        "银行传导"
+        "社会学习",
+        "平台算法",
+        "信息传播"
       ],
-      "journal_issn": "0304-405X",
-      "journal_name": "Journal of Financial Economics"
+      "journal_issn": "0034-6527",
+      "journal_name": "Review of Economic Studies"
     },
     {
       "category": "英文·管理",
-      "title_zh": "养老补助如何改变晚年生活",
-      "title_en": "Supporting Seniors: How Low-Income Elderly Individuals Respond to a Retirement Support Program",
-      "authors": "Sumit D. Agarwal · Wenlan Qian · Tianyue Ruan · Bernard Yin Yeung",
+      "title_zh": "归责压力诱发人工智能依赖",
+      "title_en": "Managerial Blame and Defensive Adherence: How Organizations Create Artificial Intelligence Overreliance",
+      "authors": "Hossein Nikpayam · Mirko Kremer · Francis de Véricourt",
       "source": "Management Science · 2026年12月",
-      "url": "https://doi.org/10.1287/mnsc.2024.05067",
-      "question": "面向低收入老年人的退休支持计划，如何影响其消费、收入与住房选择？",
-      "method": "利用新加坡政府补助计划与高频综合交易数据，估计永久收入增加引致的老年家庭反应。",
-      "finding": "低收入老年人对永久收入增加的边际消费倾向为0.7，研究将这一反应与预防性储蓄及遗赠动机相联系，并同时考察收入与住房调整。",
-      "implication": "以交易级证据拓展退休支持评估，提示养老政策须兼顾消费平滑与储蓄遗赠动机。",
+      "url": "https://doi.org/10.1287/mnsc.2024.07861",
+      "question": "组织归责与防御动机如何影响决策者采纳或推翻人工智能建议？",
+      "method": "在委托且由人工智能辅助的决策环境中进行实证检验，将算法依赖的制度激励内生化。",
+      "finding": "算法为个案判断提供可审计参照点，使管理者能够归责于推翻建议的决策者，也促使决策者采取防御性遵循；组织激励由此可能内生制造对人工智能的过度依赖。",
+      "implication": "把算法依赖从技术判断转向组织问责，揭示人机协同中激励设计与审计参照的关键作用。",
       "keywords": [
-        "养老补助",
-        "边际消费倾向",
-        "预防性储蓄"
+        "人工智能",
+        "组织归责",
+        "防御性遵循"
       ],
       "journal_issn": "0025-1909",
       "journal_name": "Management Science"
     },
     {
       "category": "中文·经济",
-      "title_zh": "智算基础设施引来数据企业",
+      "title_zh": "升学信息干预与申请纠偏",
       "title_en": "",
-      "authors": "《中国工业经济》作者",
-      "source": "《中国工业经济》 · 2026年12月",
-      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124085",
-      "question": "公共智算中心投运能否促进数据企业进入，并呈现何种结构性普惠特征？",
-      "method": "基于2009—2023年工商注册数据，以大语言模型识别数据企业，结合理论模型评估智算建设。",
-      "finding": "智算基础设施建设促进数据技术、服务与基础设施企业进入，机制在于降低算力及数据供给成本、提升算法开发效率；效应在商业化算力不足、电价较低、金融支持薄弱地区及私营、合伙、小注册资本企业中更显著。",
-      "implication": "揭示公共算力的结构性普惠价值，为算力、算法与数据协同供给提供经验依据。",
+      "authors": "Tomás Larroucau · Ignacio Ríos · Anaïs Fabre · Christopher Neilson",
+      "source": "Journal of Political Economy · 2026年12月",
+      "url": "https://doi.org/10.1086/745387",
+      "question": "集中录取体系中的大规模信息干预，能否减少大学申请失误并改善匹配？",
+      "method": "利用智利全国调查识别信息摩擦，并与教育部合作开展面向申请者的大规模现场实验。",
+      "finding": "申请中普遍存在信息摩擦与失误，包括遗漏可达且更偏好的项目、未纳入保底选项；研究据此与教育部实施大规模信息干预，检验规模化政策设计的改善空间。",
+      "implication": "将申请行为诊断与全国现场实验衔接，为集中录取制度的信息政策设计提供可推广证据。",
       "keywords": [
-        "智能算力",
-        "企业进入",
-        "数据要素"
+        "教育匹配",
+        "信息干预",
+        "现场实验"
       ],
-      "journal_issn": "",
-      "journal_name": "《中国工业经济》"
+      "journal_issn": "0022-3808",
+      "journal_name": "Journal of Political Economy"
     }
   ],
   "briefs": [
     {
       "category": "econ_fin",
-      "title_zh": "以消费数据推导最优顶端税率",
-      "title_en": "Using Consumption Data to Derive Optimal Top Income and Capital Tax Rates",
-      "authors": "Christian Hellwig · Nicolas Werquin",
+      "title_zh": "财富、政治偏好与参与",
+      "title_en": "Pocketbook Politics: The Impact of Wealth on Political Preferences and Participation",
+      "authors": "Anton Brännlund 等",
       "source": "Journal of Political Economy · 2026年12月",
       "tags": [
-        "最优税收",
-        "消费数据"
+        "政治经济",
+        "财富效应"
       ],
-      "takeaway": "将消费数据用于顶端收入与资本税率推导，为再分配税制研究提供新的信息基础。",
-      "url": "https://doi.org/10.1086/743901",
+      "takeaway": "围绕财富如何影响政治偏好与政治参与展开，聚焦经济利益与政治行为之间的联系。",
+      "url": "https://doi.org/10.1086/745386",
       "journal_issn": "0022-3808",
       "journal_name": "Journal of Political Economy"
     },
     {
-      "category": "mgmt",
-      "title_zh": "自愿透明能否遏制腐败",
-      "title_en": "Can Voluntary Corporate Transparency Curb Corruption? Community-Level Evidence from Oil and Gas Fields in Africa",
-      "authors": "Shirley S. Tang · Daniel W. Elfenbein · Tatenda M. G. Pasipanodya",
-      "source": "Organization Science · 2026年12月",
+      "category": "econ_fin",
+      "title_zh": "打破沉默螺旋",
+      "title_en": "Breaking the Spiral of Silence",
+      "authors": "Yuen Ho · Yihong Huang",
+      "source": "Journal of Political Economy · 2026年12月",
       "tags": [
-        "企业透明",
-        "社区证据"
+        "意见表达",
+        "政治经济"
       ],
-      "takeaway": "连接非洲油气田地理数据与EITI披露支持，检验弱正式监管下自愿透明的反腐作用。",
-      "url": "https://doi.org/10.1287/orsc.2025.20487",
-      "journal_issn": "1047-7039",
-      "journal_name": "Organization Science"
+      "takeaway": "以沉默螺旋为研究对象，关注个体意见表达及其社会互动机制，拓展政治经济议题视野。",
+      "url": "https://doi.org/10.1086/745388",
+      "journal_issn": "0022-3808",
+      "journal_name": "Journal of Political Economy"
+    },
+    {
+      "category": "econ_fin",
+      "title_zh": "高技能移民与企业研发动态",
+      "title_en": "High-Skill Immigration, Offshore R&D, and Firm Dynamics",
+      "authors": "Jingting Fan · Eunhee Lee · Valérie Smeets",
+      "source": "Review of Economic Studies · 2026年12月",
+      "tags": [
+        "行政数据",
+        "企业动态模型"
+      ],
+      "takeaway": "丹麦数据表明，聘用移民研究者的企业更可能采购海外研发服务，两类外国投入均提升研发效率与绩效。",
+      "url": "https://doi.org/10.1093/restud/rdag138",
+      "journal_issn": "0034-6527",
+      "journal_name": "Review of Economic Studies"
     },
     {
       "category": "mgmt",
-      "title_zh": "音乐版权共有与授权再利用",
-      "title_en": "Fractional Ownership and Copyright Licensing: Evidence from the Music Industry",
-      "authors": "El Hadi Caoui · Alberto Galasso",
+      "title_zh": "机器学习求解排队网络控制",
+      "title_en": "Optimal Control of Multiclass Fluid Queueing Networks: A Machine Learning Approach",
+      "authors": "Dimitris Bertsimas · Cheol Woo Kim",
+      "source": "Operations Research · 2026年12月",
+      "tags": [
+        "最优分类树",
+        "排队网络"
+      ],
+      "takeaway": "证明分段常数最优策略存在，并以超平面分裂最优分类树学习显式、可解释的控制策略。",
+      "url": "https://doi.org/10.1287/opre.2023.0341",
+      "journal_issn": "0030-364X",
+      "journal_name": "Operations Research"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "预测增强的在线机制设计",
+      "title_en": "Online Mechanism Design with Predictions: Maximizing Revenue from a Dynamic Set of Buyers",
+      "authors": "Eric Balkanski 等",
+      "source": "Operations Research · 2026年12月",
+      "tags": [
+        "在线机制",
+        "预测算法"
+      ],
+      "takeaway": "将机器学习预测引入动态买家收益最大化，兼顾预测正确时的一致性与错误时的稳健性。",
+      "url": "https://doi.org/10.1287/opre.2024.1390",
+      "journal_issn": "0030-364X",
+      "journal_name": "Operations Research"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "群体规模与管理者报告诚信",
+      "title_en": "How Do Group Size and Group Relative Performance Information Affect Honesty in Managerial Reporting?",
+      "authors": "Lori Shefchik Bhaskar 等",
       "source": "Management Science · 2026年12月",
       "tags": [
-        "版权共有",
-        "音乐授权"
+        "实验研究",
+        "管理控制"
       ],
-      "takeaway": "汇编歌曲版权结构与电影授权数据，考察创作者及出版商增多如何影响许可与内容再利用。",
-      "url": "https://doi.org/10.1287/mnsc.2024.08410",
+      "takeaway": "实验室实验考察群体规模与相对绩效信息，发现大群体中的管理者诚信显著低于小群体。",
+      "url": "https://doi.org/10.1287/mnsc.2025.00523",
       "journal_issn": "0025-1909",
       "journal_name": "Management Science"
     },
     {
       "category": "mgmt",
-      "title_zh": "事业部经验何处安放何时启用",
-      "title_en": "Market Entry by Divisionalized Firms: Where Experience Resides and When It Is Used",
-      "authors": "Vikas A. Aggarwal · Mo Chen · Brian Wu",
+      "title_zh": "套保成本与美元主导地位",
+      "title_en": "FX Hedging, Currency Choice, and Dollar Dominance",
+      "authors": "Martina Fraschini · Thibaut Piquard · Tammaro Terracciano",
+      "source": "Management Science · 2026年12月",
+      "tags": [
+        "企业证据",
+        "汇率套保"
+      ],
+      "takeaway": "企业联合选择计价货币与套保比率，模型预示更低套保成本会提升外币定价吸引力。",
+      "url": "https://doi.org/10.1287/mnsc.2025.00285",
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "组织腐败的自下而上常态化",
+      "title_en": "Influence Without Authority: Bottom-Up Normalization of Organizational Corruption",
+      "authors": "Patricia Helena Hein · Shahzad Shaz Ansari",
       "source": "Organization Science · 2026年12月",
       "tags": [
-        "市场进入",
-        "组织经验"
+        "质性研究",
+        "组织腐败"
       ],
-      "takeaway": "多事业部企业的经验并非全公司均可用，其所在组织单元影响进入机会评估与战略行动。",
-      "url": "https://doi.org/10.1287/orsc.2022.16547",
+      "takeaway": "基于德国招聘企业疫情期间实践，提出弱势行动者推动组织不当行为常态化的三阶段模型。",
+      "url": "https://doi.org/10.1287/orsc.2023.18274",
       "journal_issn": "1047-7039",
       "journal_name": "Organization Science"
     },
     {
       "category": "mgmt",
-      "title_zh": "组织如何助非精英跨越身份阈限",
-      "title_en": "How Organizations Manage Liminality to Facilitate Identity Transition Among Non-Elites: A Resourcing Perspective",
-      "authors": "Johnny Boghossian · Catherine Glée-Vermande · Luc Pierre Bres",
+      "title_zh": "溯因研究中的混合方法",
+      "title_en": "Using mixed methods in abductive research",
+      "authors": "Christopher B. Bingham · Travis Howell",
+      "source": "Strategic Management Journal · 2026年12月",
+      "tags": [
+        "混合方法",
+        "溯因研究"
+      ],
+      "takeaway": "梳理混合方法溯因研究的不同路径，提出跨阶段指导原则，支持研究者作出审慎方法选择。",
+      "url": "https://doi.org/10.1002/smj.70148",
+      "journal_issn": "0143-2095",
+      "journal_name": "Strategic Management Journal"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "认证审查重塑技术搜索",
+      "title_en": "Innovation under Scrutiny: How Certifications Reorient Technological Search",
+      "authors": "Thiago J. C. C. Soares · Daxin Sun · Shaker A. Zahra",
       "source": "Academy of Management Journal · 2026年12月",
       "tags": [
-        "身份转型",
-        "资源视角"
+        "企业创新",
+        "制度理论"
       ],
-      "takeaway": "从组织中心与资源供给出发，解释非精英如何避免困于阈限并完成身份转换。",
-      "url": "https://doi.org/10.5465/amj.2024.1339",
+      "takeaway": "认证资源或鼓励探索，但持续合规义务形成趋同压力，使技术搜索偏离不确定性方向。",
+      "url": "https://doi.org/10.5465/amj.2024.0600",
       "journal_issn": "0001-4273",
       "journal_name": "Academy of Management Journal"
     },
     {
       "category": "mgmt",
-      "title_zh": "仿制药提速审批与药品质量",
-      "title_en": "Promoting Generics: Effects on Pharmaceutical Quality",
-      "authors": "Hessam Bavafa · Christian C. Blanco · In Joon Noh",
-      "source": "Management Science · 2026年12月",
+      "title_zh": "兼顾公平的企业社会责任定价",
+      "title_en": "Socially Responsible Pricing",
+      "authors": "Hongqiao Chen · Ming Hu · Jing Peng",
+      "source": "Operations Research · 2026年12月",
       "tags": [
-        "仿制药政策",
-        "药品质量"
+        "公平定价",
+        "社会责任"
       ],
-      "takeaway": "围绕GDUFA缩短仿制药审评时间的改革，追问审评提速是否伴随监管审查与质量变化。",
-      "url": "https://doi.org/10.1287/mnsc.2022.03711",
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
-    },
-    {
-      "category": "cn_top",
-      "title_zh": "专利池助力中国技术借船出海",
-      "title_en": "",
-      "authors": "《中国工业经济》作者",
-      "source": "《中国工业经济》 · 2026年12月",
-      "tags": [
-        "专利池",
-        "技术扩散"
-      ],
-      "takeaway": "Sisvel Wi-Fi 6专利池通过降壁垒、拓渠道与提吸收效率促进扩散，透明公平许可机制是治理基础。",
-      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124084",
-      "journal_issn": "",
-      "journal_name": "《中国工业经济》"
-    },
-    {
-      "category": "cn_top",
-      "title_zh": "统一数据规则激励研发外包",
-      "title_en": "",
-      "authors": "《中国工业经济》作者",
-      "source": "《中国工业经济》 · 2026年12月",
-      "tags": [
-        "数据标准",
-        "研发分工"
-      ],
-      "takeaway": "数据规则统一后受影响企业研发外包支出平均增加25.32%，源于信息摩擦与知识适配成本下降。",
-      "url": "https://ciejournal.ajcass.com/Magazine/Show?id=124086",
-      "journal_issn": "",
-      "journal_name": "《中国工业经济》"
+      "takeaway": "以不平等厌恶和消费者权重扩展阿尔法公平框架，研究企业利润与消费者剩余的分配。",
+      "url": "https://doi.org/10.1287/opre.2024.1103",
+      "journal_issn": "0030-364X",
+      "journal_name": "Operations Research"
     }
   ],
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "今日方法之新，在于让数据贴近真实行动：大语言模型识别数据企业，高频交易刻画老年消费，企业—产品层面检验研发外包，地理信息连接油气田与社区，细密证据各展其长。"
+      "body": "今日方法谱系颇为开阔：智利全国现场实验、丹麦行政数据与企业动态模型并置，超平面分类树连接排队控制，溯因混合方法则为战略研究补足路径指引。"
     },
     {
       "title": "中国议题焦点",
-      "body": "公共智算中心显露普惠底色，数据标准疏通研发分工，华为参与国际专利池则呈现权利人与实施者双重身份。三案合读，可见技术出海既需硬算力，也需软规则与善治理。"
+      "body": "他山之石可照本土治理：集中录取的信息纠偏、平台算法下的社会学习，以及认证合规对技术搜索的牵引，均为教育匹配、平台治理与创新政策留下可检验的问题。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "金融经济学刊出交叉销售银行传导研究，政治经济学刊以消费数据重访顶端税率；管理科学、组织科学及美国管理学会学报则齐探养老、版权、进入、身份与仿制药质量。"
+      "body": "本期经济学研究评论与政治经济学杂志聚焦学习、财富和表达；管理科学、运筹学、组织科学及战略管理期刊齐上新，议题横跨人工智能、诚信、腐败与公平定价。"
     },
     {
       "title": "编者案头记",
-      "body": "案头诸文虽分属金融、组织与产业，落笔却皆在制度如何化作日常选择。一笔补助、一项标准、一座算力中心，唯有进入企业与个人的约束，方显政策温度与学术分寸。"
+      "body": "读罢诸篇，最宜留意技术背后的制度纹理：一条算法建议、一项认证义务、一次报告分组，皆可能改变人的选择。学术之要，正在把这些细微机制说清。"
     }
   ],
   "out_png": "newspaper_today.png",
