@@ -1,304 +1,240 @@
 {
-  "date_g": "2026年12月18日",
-  "date_iso": "2026-12-18",
-  "weekday": "星期五 · 丙午年仲冬",
-  "issue": "第 014 期",
+  "date_g": "2026年12月19日",
+  "date_iso": "2026-12-19",
+  "weekday": "星期六 · 丙午年仲冬",
+  "issue": "第 015 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 14,
-    "journals_updated": 10,
-    "econ_fin": 4,
-    "mgmt": 9,
+    "total": 10,
+    "journals_updated": 7,
+    "econ_fin": 2,
+    "mgmt": 5,
     "cn_top": 1,
-    "working_papers": 0
+    "working_papers": 2
   },
-  "headline": "算法与组织激励重塑决策",
-  "headline_sub": "从信息传播、智能依赖到企业创新，顶刊追踪制度与技术如何共同改写行为边界。",
-  "hero_img": "illustrations/ai_tech.jpg",
-  "hero_caption": "图：算法洪流中的组织抉择（复古铜版画）",
+  "headline": "主权重组投票与聚合难题",
+  "headline_sub": "从债券条款到零售牌照，因果识别与机制设计同日上新",
+  "hero_img": "illustrations/finance_capital.jpg",
+  "hero_caption": "图：债券持有人围桌表决重组方案（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "算法进入组织问责链条",
-      "body": "病毒式信息研究把平台抽样规则写入社会学习，在线机制设计则以预测一致性与稳健性约束动态交易。管理科学进一步提醒，算法建议可成为可审计的归责参照，诱发防御性遵循。三刊合观，智能系统的影响已不止于预测精度，而在信息筛选、激励安排与责任归属之间形成连续链条。"
+      "title": "规则设计重画市场边界",
+      "body": "本期金融与营销研究共同把制度细节推到前台。主权债券的聚合表决并非中性技术安排，它会牵连重组报价、投资者基础与秃鹫进入；零售牌照抽签则让竞争者数量和位置获得准随机变化。前者追问怎样设计规则，后者借规则识别竞争，二者都提示：市场结果须放回准入、表决与执行机制中理解。"
     },
     {
-      "title": "企业边界连接创新与货币",
-      "body": "丹麦企业证据显示，移民研究者与海外研发服务相互关联，并共同改善研发效率和企业表现；认证研究则揭示资源宽余与周期合规之间的张力。套保成本研究把企业计价货币选择同衍生品成本相连。人才、知识、制度义务与汇率风险由此进入同一企业决策框架，呈现创新国际化与金融约束交织的图景。"
+      "title": "行为反馈嵌入运营决策",
+      "body": "管理科学三篇论文从提醒、排队到资源休养，展示决策系统的不同摩擦。信用分提醒可能诱发短视反馈，效果随初始分数分化；取送排序表明有序队列会增加等待优化难度；动态匹配则把使用后的收益恢复纳入配置。共同启示是，行为反应与物理约束不可留作模型脚注，而应进入目标、状态和算法设计。"
     },
     {
-      "title": "制度设计回到行为细节",
-      "body": "智利集中录取研究从遗漏偏好项目和保底选项等具体失误出发，将全国调查与现场实验衔接。群体报告实验显示规模扩大伴随诚信下降，腐败质性研究则追踪弱势员工如何逐步推动不当行为常态化。宏观制度能否改善结果，取决于信息、群体结构与日常互动中的细小行为，而非仅凭规则文本判断。"
+      "title": "空间时间拓展证据尺度",
+      "body": "工作论文把观察尺度推向球面与节日周。经济重心研究并列多种地理中心，再以港口、 chokepoint 与北极冰情构造运输成本中心；圣诞时间利用研究则用波兰和美国的可比日记资料追踪变化。连同分析师提问识别专长，可见新证据未必来自更大的样本，也可能来自更合适的坐标、时间窗口与文本场景。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "算法与决策",
-        "count": 4
-      },
-      {
-        "label": "组织与治理",
-        "count": 4
-      },
-      {
-        "label": "创新与企业",
+        "label": "金融与资本市场",
         "count": 2
       },
       {
-        "label": "政治与教育",
-        "count": 3
+        "label": "运营与组织",
+        "count": 5
       },
       {
-        "label": "金融与定价",
+        "label": "宏观空间议题",
         "count": 1
+      },
+      {
+        "label": "公共政策行为",
+        "count": 2
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之10种顶刊与工作论文（共14篇）"
+    "caption": "口径：当日精选之7种顶刊与工作论文（共10篇）"
   },
   "leads": [
     {
-      "category": "英文·经济",
-      "title_zh": "病毒式信息中的社会学习",
-      "title_en": "Learning from Viral Information",
-      "authors": "Krishna Dasaratha · Kevin He",
-      "source": "Review of Economic Studies · 2026年12月",
-      "url": "https://doi.org/10.1093/restud/rdag141",
-      "question": "平台信息流如何改变个体背书选择，并塑造病毒式信息传播中的社会学习？",
-      "method": "构建序贯到达的均衡学习模型，将前任背书行为与平台抽样规则共同纳入信号观察。",
-      "finding": "个体观察新闻信号及前任信号样本后决定背书，所见样本并非外生，而由此前背书与平台算法共同生成，凸显传播机制对学习过程的内生影响。",
-      "implication": "将平台抽样规则嵌入社会学习，为理解信息流设计、信号扩散与集体判断提供统一框架。",
+      "category": "英文·金融",
+      "title_zh": "主权债务重组中的多数表决与聚合困境",
+      "title_en": "Majority voting in sovereign restructurings: The aggregation dilemma",
+      "authors": "Carlo Galli · Stéphane Guibaud",
+      "source": "Journal of Financial Economics · 2026年12月",
+      "url": "https://doi.org/10.1016/j.jfineco.2026.104425",
+      "question": "主权债券集体行动条款如何在多重债券系列间聚合表决，并以何种规则降低重组成本？",
+      "method": "构建主权重组表决与报价模型，刻画债券内部及跨券异质性，并分析条款设计对投资者与估值的影响。",
+      "finding": "研究比较两类聚合程序的权衡，指出成本最小化的表决规则与重组报价取决于债券内部和跨券异质性；条款设计还会改变投资者基础、债券估值与秃鹫投资者进入。",
+      "implication": "将主权重组从单一表决门槛推进到跨券聚合设计，为条款优化、定价与债权人结构研究提供统一框架。",
       "keywords": [
-        "社会学习",
-        "平台算法",
-        "信息传播"
+        "主权重组",
+        "集体行动条款",
+        "聚合表决"
       ],
-      "journal_issn": "0034-6527",
-      "journal_name": "Review of Economic Studies"
+      "journal_issn": "0304-405X",
+      "journal_name": "Journal of Financial Economics"
     },
     {
       "category": "英文·管理",
-      "title_zh": "归责压力诱发人工智能依赖",
-      "title_en": "Managerial Blame and Defensive Adherence: How Organizations Create Artificial Intelligence Overreliance",
-      "authors": "Hossein Nikpayam · Mirko Kremer · Francis de Véricourt",
-      "source": "Management Science · 2026年12月",
-      "url": "https://doi.org/10.1287/mnsc.2024.07861",
-      "question": "组织归责与防御动机如何影响决策者采纳或推翻人工智能建议？",
-      "method": "在委托且由人工智能辅助的决策环境中进行实证检验，将算法依赖的制度激励内生化。",
-      "finding": "算法为个案判断提供可审计参照点，使管理者能够归责于推翻建议的决策者，也促使决策者采取防御性遵循；组织激励由此可能内生制造对人工智能的过度依赖。",
-      "implication": "把算法依赖从技术判断转向组织问责，揭示人机协同中激励设计与审计参照的关键作用。",
+      "title_zh": "牌照抽签下的零售竞争与品类分化",
+      "title_en": "Retailer Price Competition and Assortment Differentiation: Evidence from Entry Lotteries",
+      "authors": "Sylvia Hristakeva · Brett Hollenbeck · Kosuke Uetake",
+      "source": "Marketing Science · 2026年12月",
+      "url": "https://doi.org/10.1287/mksc.2024.0902",
+      "question": "本地竞争者数量与距离如何改变零售商定价和商品组合，并缓解竞争效应识别中的内生性？",
+      "method": "利用华盛顿州合法大麻零售牌照抽签形成的准随机进入，识别竞争者数量与邻近程度对定价和品类的影响。",
+      "finding": "牌照抽签为本地竞争提供自然实验，使研究者能够在较少受选址内生性干扰的情形下，联合考察零售价格竞争与商品组合差异化，并将竞争者的数量和 proximity 纳入同一分析。",
+      "implication": "把进入抽签与定价、选品决策结合，为零售竞争的因果识别及差异化战略提供可信场景。",
       "keywords": [
-        "人工智能",
-        "组织归责",
-        "防御性遵循"
+        "零售竞争",
+        "进入抽签",
+        "品类差异化"
       ],
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
+      "journal_issn": "0732-2399",
+      "journal_name": "Marketing Science"
     },
     {
       "category": "中文·经济",
-      "title_zh": "升学信息干预与申请纠偏",
+      "title_zh": "世界经济重心的历史迁移与未来",
       "title_en": "",
-      "authors": "Tomás Larroucau · Ignacio Ríos · Anaïs Fabre · Christopher Neilson",
-      "source": "Journal of Political Economy · 2026年12月",
-      "url": "https://doi.org/10.1086/745387",
-      "question": "集中录取体系中的大规模信息干预，能否减少大学申请失误并改善匹配？",
-      "method": "利用智利全国调查识别信息摩擦，并与教育部合作开展面向申请者的大规模现场实验。",
-      "finding": "申请中普遍存在信息摩擦与失误，包括遗漏可达且更偏好的项目、未纳入保底选项；研究据此与教育部实施大规模信息干预，检验规模化政策设计的改善空间。",
-      "implication": "将申请行为诊断与全国现场实验衔接，为集中录取制度的信息政策设计提供可推广证据。",
+      "authors": "Jeffrey D. Sachs",
+      "source": "NBER Working Papers · 2026年12月",
+      "url": "https://www.nber.org/papers/w36105#fromrss",
+      "question": "世界经济、人口与陆地的地理重心位于何处，其历史迁移如何受测度口径与运输网络影响？",
+      "method": "在球面网格上比较质量中心、Fréchet均值与测地中位数，并引入港口、要道及北极冰情的运输成本中心。",
+      "finding": "论文区分多种球面中心并新增海陆网络上的 Weber 点；按二〇二六年购买力平价网格产出计算，测地中位数位于俄罗斯与哈萨克斯坦边境一带，显示重心结论依赖空间测度与经济权重。",
+      "implication": "以可比较的地理统计口径重述世界经济重心，为贸易网络、运输成本与长期格局研究提供空间基准。",
       "keywords": [
-        "教育匹配",
-        "信息干预",
-        "现场实验"
+        "经济重心",
+        "球面测度",
+        "运输网络"
       ],
-      "journal_issn": "0022-3808",
-      "journal_name": "Journal of Political Economy"
+      "journal_issn": "",
+      "journal_name": "NBER Working Papers"
     }
   ],
   "briefs": [
     {
       "category": "econ_fin",
-      "title_zh": "财富、政治偏好与参与",
-      "title_en": "Pocketbook Politics: The Impact of Wealth on Political Preferences and Participation",
-      "authors": "Anton Brännlund 等",
-      "source": "Journal of Political Economy · 2026年12月",
+      "title_zh": "提问如何揭示分析师的专题专长",
+      "title_en": "What Do Questions Reveal? The Detection, Recognition, and Implications of Topic-Specific Expertise in Capital Markets",
+      "authors": "Ling Cen · Yanru Han · Jarrad Harford",
+      "source": "Review of Financial Studies · 2026年12月",
       "tags": [
-        "政治经济",
-        "财富效应"
+        "电话会议文本",
+        "分析师专长"
       ],
-      "takeaway": "围绕财富如何影响政治偏好与政治参与展开，聚焦经济利益与政治行为之间的联系。",
-      "url": "https://doi.org/10.1086/745386",
-      "journal_issn": "0022-3808",
-      "journal_name": "Journal of Political Economy"
-    },
-    {
-      "category": "econ_fin",
-      "title_zh": "打破沉默螺旋",
-      "title_en": "Breaking the Spiral of Silence",
-      "authors": "Yuen Ho · Yihong Huang",
-      "source": "Journal of Political Economy · 2026年12月",
-      "tags": [
-        "意见表达",
-        "政治经济"
-      ],
-      "takeaway": "以沉默螺旋为研究对象，关注个体意见表达及其社会互动机制，拓展政治经济议题视野。",
-      "url": "https://doi.org/10.1086/745388",
-      "journal_issn": "0022-3808",
-      "journal_name": "Journal of Political Economy"
-    },
-    {
-      "category": "econ_fin",
-      "title_zh": "高技能移民与企业研发动态",
-      "title_en": "High-Skill Immigration, Offshore R&D, and Firm Dynamics",
-      "authors": "Jingting Fan · Eunhee Lee · Valérie Smeets",
-      "source": "Review of Economic Studies · 2026年12月",
-      "tags": [
-        "行政数据",
-        "企业动态模型"
-      ],
-      "takeaway": "丹麦数据表明，聘用移民研究者的企业更可能采购海外研发服务，两类外国投入均提升研发效率与绩效。",
-      "url": "https://doi.org/10.1093/restud/rdag138",
-      "journal_issn": "0034-6527",
-      "journal_name": "Review of Economic Studies"
+      "takeaway": "以历史提问识别专题专长；专长匹配新信息时预测更准、荐股更有影响，但多样性会抑制买方信息生产。",
+      "url": "https://doi.org/10.1093/rfs/hhag105",
+      "journal_issn": "0893-9454",
+      "journal_name": "Review of Financial Studies"
     },
     {
       "category": "mgmt",
-      "title_zh": "机器学习求解排队网络控制",
-      "title_en": "Optimal Control of Multiclass Fluid Queueing Networks: A Machine Learning Approach",
-      "authors": "Dimitris Bertsimas · Cheol Woo Kim",
+      "title_zh": "取送作业排序的复杂性",
+      "title_en": "The Complexity of Scheduling Pickup and Delivery Jobs",
+      "authors": "Tianyu Wang · Desheng Wu · David L. Olson",
       "source": "Operations Research · 2026年12月",
       "tags": [
-        "最优分类树",
-        "排队网络"
+        "排序调度",
+        "计算复杂性"
       ],
-      "takeaway": "证明分段常数最优策略存在，并以超平面分裂最优分类树学习显式、可解释的控制策略。",
-      "url": "https://doi.org/10.1287/opre.2023.0341",
+      "takeaway": "比较须依序启动的队列与可灵活选择的请求池，揭示最小化顾客总等待时，有序队列反使配送规划更复杂。",
+      "url": "https://doi.org/10.1287/opre.2026.2625",
       "journal_issn": "0030-364X",
       "journal_name": "Operations Research"
     },
     {
       "category": "mgmt",
-      "title_zh": "预测增强的在线机制设计",
-      "title_en": "Online Mechanism Design with Predictions: Maximizing Revenue from a Dynamic Set of Buyers",
-      "authors": "Eric Balkanski 等",
-      "source": "Operations Research · 2026年12月",
-      "tags": [
-        "在线机制",
-        "预测算法"
-      ],
-      "takeaway": "将机器学习预测引入动态买家收益最大化，兼顾预测正确时的一致性与错误时的稳健性。",
-      "url": "https://doi.org/10.1287/opre.2024.1390",
-      "journal_issn": "0030-364X",
-      "journal_name": "Operations Research"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "群体规模与管理者报告诚信",
-      "title_en": "How Do Group Size and Group Relative Performance Information Affect Honesty in Managerial Reporting?",
-      "authors": "Lori Shefchik Bhaskar 等",
+      "title_zh": "信用分提醒的短视反馈效应",
+      "title_en": "Jumping to Conclusions: The Myopic Feedback Effect of Credit Score Reminders",
+      "authors": "Anat Bracha",
       "source": "Management Science · 2026年12月",
       "tags": [
-        "实验研究",
-        "管理控制"
+        "短信实验",
+        "信用行为"
       ],
-      "takeaway": "实验室实验考察群体规模与相对绩效信息，发现大群体中的管理者诚信显著低于小群体。",
-      "url": "https://doi.org/10.1287/mnsc.2025.00523",
+      "takeaway": "提醒对低中收入者效果分化：初始低分者主要因减债而提分，高分者却因更多账户进入催收而降分。",
+      "url": "https://doi.org/10.1287/mnsc.2022.02063",
       "journal_issn": "0025-1909",
       "journal_name": "Management Science"
     },
     {
       "category": "mgmt",
-      "title_zh": "套保成本与美元主导地位",
-      "title_en": "FX Hedging, Currency Choice, and Dollar Dominance",
-      "authors": "Martina Fraschini · Thibaut Piquard · Tammaro Terracciano",
+      "title_zh": "非平稳到达下的恢复型资源配置",
+      "title_en": "Dynamic Resource Allocation with Recovering Rewards Under Nonstationary Arrivals",
+      "authors": "Mika Sumida",
       "source": "Management Science · 2026年12月",
       "tags": [
-        "企业证据",
-        "汇率套保"
+        "动态匹配",
+        "收益恢复"
       ],
-      "takeaway": "企业联合选择计价货币与套保比率，模型预示更低套保成本会提升外币定价吸引力。",
-      "url": "https://doi.org/10.1287/mnsc.2025.00285",
+      "takeaway": "将资源使用后收益随休养恢复纳入动态匹配，面向内容推荐、服务平台与可再生能源管理研究配置问题。",
+      "url": "https://doi.org/10.1287/mnsc.2024.08865",
       "journal_issn": "0025-1909",
       "journal_name": "Management Science"
     },
     {
       "category": "mgmt",
-      "title_zh": "组织腐败的自下而上常态化",
-      "title_en": "Influence Without Authority: Bottom-Up Normalization of Organizational Corruption",
-      "authors": "Patricia Helena Hein · Shahzad Shaz Ansari",
-      "source": "Organization Science · 2026年12月",
+      "title_zh": "非营利董事会与政治关联平台",
+      "title_en": "Nonprofit Organization Boards as Platforms for Political Connections: Evidence from a Quasi-Natural Experiment",
+      "authors": "Wei Shi · Jiangyan Li · Pengdong Zhang · Yue Pan",
+      "source": "Management Science · 2026年12月",
       "tags": [
-        "质性研究",
-        "组织腐败"
+        "准自然实验",
+        "政治关联"
       ],
-      "takeaway": "基于德国招聘企业疫情期间实践，提出弱势行动者推动组织不当行为常态化的三阶段模型。",
-      "url": "https://doi.org/10.1287/orsc.2023.18274",
-      "journal_issn": "1047-7039",
-      "journal_name": "Organization Science"
+      "takeaway": "以中国十八号规定反腐举措为场景，考察企业高管失去公司政治董事后，是否借非营利组织董事职务重建关联。",
+      "url": "https://doi.org/10.1287/mnsc.2023.03103",
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
     },
     {
-      "category": "mgmt",
-      "title_zh": "溯因研究中的混合方法",
-      "title_en": "Using mixed methods in abductive research",
-      "authors": "Christopher B. Bingham · Travis Howell",
-      "source": "Strategic Management Journal · 2026年12月",
+      "category": "working_papers",
+      "title_zh": "疫苗供给约束下的最优剂量伸展",
+      "title_en": "Optimal Dose Stretching Under Vaccine Supply Constraints",
+      "authors": "Michael Kremer · Christopher M. Snyder · Witold Więcek",
+      "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "混合方法",
-        "溯因研究"
+        "流行病模型",
+        "剂量配置"
       ],
-      "takeaway": "梳理混合方法溯因研究的不同路径，提出跨阶段指导原则，支持研究者作出审慎方法选择。",
-      "url": "https://doi.org/10.1002/smj.70148",
-      "journal_issn": "0143-2095",
-      "journal_name": "Strategic Management Journal"
+      "takeaway": "以可处理模型说明最优剂量随供给稀缺、剂量反应曲线及副作用等接种成本变化，并辅以动态模型定量分析。",
+      "url": "https://www.nber.org/papers/w36111#fromrss",
+      "journal_issn": "",
+      "journal_name": "NBER Working Papers"
     },
     {
-      "category": "mgmt",
-      "title_zh": "认证审查重塑技术搜索",
-      "title_en": "Innovation under Scrutiny: How Certifications Reorient Technological Search",
-      "authors": "Thiago J. C. C. Soares · Daxin Sun · Shaker A. Zahra",
-      "source": "Academy of Management Journal · 2026年12月",
+      "category": "working_papers",
+      "title_zh": "圣诞节时间使用正在改变",
+      "title_en": "The [Christmas]times They Are A-Changin’",
+      "authors": "Michał Myck · Daniel S. Hamermesh",
+      "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "企业创新",
-        "制度理论"
+        "时间利用",
+        "跨国比较"
       ],
-      "takeaway": "认证资源或鼓励探索，但持续合规义务形成趋同压力，使技术搜索偏离不确定性方向。",
-      "url": "https://doi.org/10.5465/amj.2024.0600",
-      "journal_issn": "0001-4273",
-      "journal_name": "Academy of Management Journal"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "兼顾公平的企业社会责任定价",
-      "title_en": "Socially Responsible Pricing",
-      "authors": "Hongqiao Chen · Ming Hu · Jing Peng",
-      "source": "Operations Research · 2026年12月",
-      "tags": [
-        "公平定价",
-        "社会责任"
-      ],
-      "takeaway": "以不平等厌恶和消费者权重扩展阿尔法公平框架，研究企业利润与消费者剩余的分配。",
-      "url": "https://doi.org/10.1287/opre.2024.1103",
-      "journal_issn": "0030-364X",
-      "journal_name": "Operations Research"
+      "takeaway": "波兰与美国圣诞周宗教活动时间都很少；美国相对对照周未见变化，波兰宗教活动则明显下降。",
+      "url": "https://www.nber.org/papers/w36112#fromrss",
+      "journal_issn": "",
+      "journal_name": "NBER Working Papers"
     }
   ],
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "今日方法谱系颇为开阔：智利全国现场实验、丹麦行政数据与企业动态模型并置，超平面分类树连接排队控制，溯因混合方法则为战略研究补足路径指引。"
+      "body": "抽签、准自然实验与短信实验各守一隅，球面测度和时间日记又别开蹊径。今日方法之美，不在名词繁密，而在让识别场景与问题本身相合。"
     },
     {
       "title": "中国议题焦点",
-      "body": "他山之石可照本土治理：集中录取的信息纠偏、平台算法下的社会学习，以及认证合规对技术搜索的牵引，均为教育匹配、平台治理与创新政策留下可检验的问题。"
+      "body": "非营利组织董事会被置于十八号规定反腐场景下考察，提示政治关联可能转入更不透明的渠道。读此类证据，宜同时留意制度约束与高管替代策略。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "本期经济学研究评论与政治经济学杂志聚焦学习、财富和表达；管理科学、运筹学、组织科学及战略管理期刊齐上新，议题横跨人工智能、诚信、腐败与公平定价。"
+      "body": "金融经济学、金融研究评论与管理科学同周上新，营销科学和运筹研究亦有新篇。议题从主权重组、分析师专长延展至零售选品、信用提醒与动态匹配。"
     },
     {
       "title": "编者案头记",
-      "body": "读罢诸篇，最宜留意技术背后的制度纹理：一条算法建议、一项认证义务、一次报告分组，皆可能改变人的选择。学术之要，正在把这些细微机制说清。"
+      "body": "一纸债券条款、一通电话会议提问、一张牌照签，皆可成为学问入口。案头拣选这些新篇，愿读者在精巧识别之外，仍照看制度与人的真实处境。"
     }
   ],
   "out_png": "newspaper_today.png",
