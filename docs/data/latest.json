@@ -1,229 +1,48 @@
 {
-  "date_g": "2026年12月20日",
-  "date_iso": "2026-12-20",
-  "weekday": "星期日 · 丙午年仲冬",
-  "issue": "第 016 期",
+  "date_g": "2026年12月21日",
+  "date_iso": "2026-12-21",
+  "weekday": "星期一 · 丙午年仲冬",
+  "issue": "第 017 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 9,
-    "journals_updated": 7,
+    "total": 0,
+    "journals_updated": 0,
     "econ_fin": 0,
-    "mgmt": 5,
-    "cn_top": 1,
-    "working_papers": 3
+    "mgmt": 0,
+    "cn_top": 0,
+    "working_papers": 0
   },
-  "headline": "组织偏好与公共制度新解",
-  "headline_sub": "从激情、族裔与职业中断，到风投决策和带薪休假",
-  "hero_img": "illustrations/org_strategy.jpg",
-  "hero_caption": "图：组织抉择与制度变迁交织（复古铜版画）",
+  "headline": "经管顶刊前沿与实证新声",
+  "headline_sub": "",
+  "hero_img": "illustrations/finance_capital.jpg",
+  "hero_caption": "图：全球资本权衡与金融枢纽图景（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
-  "trend_paras": [
-    {
-      "title": "组织研究深入经历与情境",
-      "body": "本期组织研究不再把行为简单归于稳定态度。激情论文追问投入在任务间如何分配，发展支持研究把领导者的经历纳入解释，职业中断研究则以四个时点的访谈追踪女性叙述。三者共同提示，绩效、支持与职业选择都需在具体过程和关系情境中理解。"
-    },
-    {
-      "title": "身份责任进入战略抉择",
-      "body": "企业命名与社会责任研究展示了战略选择的文化和环境维度。前者考察边缘化创业者如何预判族裔偏见并调整同名命名，后者比较不同社会责任偏好下的定价与清洁生产决策。看似分属创业和可持续领域的论文，实则都关注偏好与外部评价如何进入企业行动。"
-    },
-    {
-      "title": "政策评估连接机制与反应",
-      "body": "三篇工作论文分别把学前教育、风投实践和带薪休假置于可检验框架。脑电测量延伸了儿童项目的效果观察，十年重复调查呈现风投筛选与投后管理的变化，企业岗位数据则用于识别公共休假的私人福利反应。共同取向是把结果、机制和主体调整放在同一证据链中。"
-    }
-  ],
+  "trend_paras": [],
   "chart": {
+    "title": "本期经管议题分布",
+    "caption": "口径：当日精选之0种顶刊与工作论文（共0篇）",
     "bars": [
       {
-        "label": "组织行为篇",
-        "count": 3
-      },
-      {
-        "label": "战略责任篇",
-        "count": 2
-      },
-      {
-        "label": "公共政策篇",
-        "count": 2
-      },
-      {
-        "label": "风投决策篇",
+        "label": "经济与金融",
         "count": 1
       },
       {
-        "label": "中文暂缺篇",
+        "label": "组织与管理",
+        "count": 1
+      },
+      {
+        "label": "中文经管前沿",
+        "count": 1
+      },
+      {
+        "label": "工作论文速递",
         "count": 1
       }
-    ],
-    "title": "本期经管议题分布",
-    "caption": "口径：当日精选之7种顶刊与工作论文（共9篇）"
+    ]
   },
-  "leads": [
-    {
-      "category": "英文·管理",
-      "title_zh": "激情何以误配工作投入",
-      "title_en": "Too Much Passion? The Momentary Costs and Enduring Benefits of Passion for Job Performance",
-      "authors": "Kai Krautter · Wen Wu · Jon Michael Jachimowicz",
-      "source": "Organization Science · 2026年12月",
-      "url": "https://doi.org/10.1287/orsc.2024.19447",
-      "question": "工作激情何时会错配任务投入，其短期代价与长期绩效收益如何并存？",
-      "method": "构建状态层面理论，考察瞬时激情如何改变员工在角色所需任务间的投入分配。",
-      "finding": "既有研究强调激情促使员工投入更多时间与精力，却容易忽略投入如何分配；本文指出，瞬时激情特别高时，工作投入可能被误导，由此呈现短期成本与持久收益并存的新解释。",
-      "implication": "将激情研究由投入多少推进到投入何处，为理解员工状态波动与绩效管理提供新视角。",
-      "keywords": [
-        "工作激情",
-        "任务分配",
-        "工作绩效"
-      ],
-      "journal_issn": "1047-7039",
-      "journal_name": "Organization Science"
-    },
-    {
-      "category": "英文·经济",
-      "title_zh": "公共带薪休假与私人福利",
-      "title_en": "Public Paid Leave and Private Benefits: Evidence on Crowd-Out and Welfare",
-      "authors": "Johanna Catherine Maclean · Stefan Pichler · Nicolas R. Ziebarth",
-      "source": "NBER Working Papers · 2026年12月",
-      "url": "https://www.nber.org/papers/w36115#fromrss",
-      "question": "州级带薪家庭与医疗休假实施后，企业会否调整私人附加福利并产生挤出？",
-      "method": "使用2009至2023年全国薪酬调查受限企业岗位数据，估计交错双重差分模型。",
-      "finding": "美国缺少全国带薪休假制度，2017年以来十个州及哥伦比亚特区以工资税筹资实施相关项目；研究借此检验社会保险引入后企业附加福利的调整，并将挤出效应与福利后果纳入同一经验框架。",
-      "implication": "把公共社会保险与企业福利反应相连，为评估带薪休假政策的实际覆盖和福利效应提供依据。",
-      "keywords": [
-        "带薪休假",
-        "福利挤出",
-        "双重差分"
-      ],
-      "journal_issn": "",
-      "journal_name": "NBER Working Papers"
-    },
-    {
-      "category": "中文·经济",
-      "title_zh": "本期中文顶刊候选暂缺",
-      "title_en": "",
-      "authors": "候选列表未提供",
-      "source": "中文经管顶刊 · 2026年12月",
-      "url": "https://www.nber.org/papers",
-      "question": "本期候选列表未提供中文经管顶刊文献，无法据实提炼研究问题。",
-      "method": "严格限定真实候选来源，不补写未经提供的数据、识别策略或研究方法。",
-      "finding": "现有八篇候选包括五篇英文管理学论文与三篇NBER工作论文，没有可入选的中文经管顶刊，也没有英文经济金融期刊论文；为遵守不得捏造文献的要求，本栏保留空缺说明而不虚构论文。",
-      "implication": "后续编排宜补充中文顶刊与经济金融候选，再恢复三类头条的完整均衡结构。",
-      "keywords": [
-        "候选来源",
-        "中文顶刊",
-        "暂缺"
-      ]
-    }
-  ],
-  "briefs": [
-    {
-      "category": "mgmt",
-      "title_zh": "黑人男性发展支持的身体基础",
-      "title_en": "(Not) Your Average GI Joe: Race, Masculinity, and the Embodied Foundations of the Developmental Support Provided to Black Men",
-      "authors": "Stephanie J. Creary 等",
-      "source": "Organization Science · 2026年12月",
-      "tags": [
-        "发展支持",
-        "种族与男性气质"
-      ],
-      "takeaway": "领导者对黑人男性的发展支持差异，不能仅由既有态度、关系与能力评价解释，还需追溯其经历。",
-      "url": "https://doi.org/10.1287/orsc.2022.17217",
-      "journal_issn": "1047-7039",
-      "journal_name": "Organization Science"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "女性如何叙述伴侣所致职业中断",
-      "title_en": "How Women Narrate and Navigate Partner-Induced Career Disruptions: A Longitudinal Inductive Study",
-      "authors": "Amnah Ameen · Alexandra Rheinhardt · Sarah Wittman",
-      "source": "Organization Science · 2026年12月",
-      "tags": [
-        "纵向访谈",
-        "职业中断"
-      ],
-      "takeaway": "基于四十二名女性四个时点的一百四十次访谈，追踪她们如何理解并应对伴侣引发的职业暂停。",
-      "url": "https://doi.org/10.1287/orsc.2024.19834",
-      "journal_issn": "1047-7039",
-      "journal_name": "Organization Science"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "族裔推断与创业企业命名",
-      "title_en": "Resonance Through Concealment: How Ethnicity Inferences Shape Entrepreneurs’ Business-Naming Decisions",
-      "authors": "David S. Lucas · Joel Gehman",
-      "source": "Administrative Science Quarterly · 2026年12月",
-      "tags": [
-        "创业命名",
-        "战略自我呈现"
-      ],
-      "takeaway": "研究重访企业同名命名实践，提出名字传递外来者意味的创始人会回避以己名命名企业。",
-      "url": "https://doi.org/10.1177/00018392261509589",
-      "journal_issn": "0001-8392",
-      "journal_name": "Administrative Science Quarterly"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "企业社会责任偏好的战略含义",
-      "title_en": "Strategic Implications of Firm Corporate Social Responsibility Preferences",
-      "authors": "Lukas Grossmann · Roman Inderst · Eftichios Sophocles Sartzetakis",
-      "source": "Management Science · 2026年12月",
-      "tags": [
-        "理论模型",
-        "清洁技术"
-      ],
-      "takeaway": "模型比较企业社会责任偏好对定价与减排的作用，关注自身减排的偏好会缓和价格竞争。",
-      "url": "https://doi.org/10.1287/mnsc.2025.03652",
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
-    },
-    {
-      "category": "working_papers",
-      "title_zh": "学前教育会改变脑活动吗",
-      "title_en": "Early Childhood Programs Change Test Scores but Do They Change Brain Activity?",
-      "authors": "Karen J. Ye · Anya Samek · Keith Yoder 等",
-      "source": "NBER Working Papers · 2026年12月",
-      "tags": [
-        "随机现场实验",
-        "脑电测量"
-      ],
-      "takeaway": "儿童被随机分入学前项目或对照组一年，随后以脑电同步测量学业与执行功能任务中的神经活动。",
-      "url": "https://www.nber.org/papers/w36113#fromrss",
-      "journal_issn": "",
-      "journal_name": "NBER Working Papers"
-    },
-    {
-      "category": "working_papers",
-      "title_zh": "风险投资家如何决策十年后再访",
-      "title_en": "How Do Venture Capitalists Make Decisions? Ten Years Later",
-      "authors": "Paul Gompers · Will Gornall · Steven N. Kaplan · Ilya A. Strebulaev",
-      "source": "NBER Working Papers · 2026年12月",
-      "tags": [
-        "十年追踪",
-        "风投调查"
-      ],
-      "takeaway": "两轮风投调查比较六十一个可比结果，其中三十个显著变化，覆盖筛选、投资结构与投后管理。",
-      "url": "https://www.nber.org/papers/w36114#fromrss",
-      "journal_issn": "",
-      "journal_name": "NBER Working Papers"
-    }
-  ],
-  "footer_cols": [
-    {
-      "title": "方法与数据前沿",
-      "body": "今日证据路径颇为多样：四时点纵向访谈保存职业叙述的流动，随机现场实验接入脑电任务，全国薪酬调查配合交错双重差分，风投问卷则隔十年复访。"
-    },
-    {
-      "title": "中国议题焦点",
-      "body": "候选中未见中文经管顶刊，故不借题补写中国证据。可留待后续检验者，是激情投入、职业中断与公共休假福利反应在本土组织中的适用边界。"
-    },
-    {
-      "title": "顶刊上新雷达",
-      "body": "组织科学集中呈现激情、黑人男性发展支持与女性职业中断；管理科学讨论社会责任偏好，行政科学季刊则把族裔推断带入创业命名，选题均见新意。"
-    },
-    {
-      "title": "编者案头记",
-      "body": "八篇真实候选不足以撑起十四篇版面，与其添花虚构，不如如实留白。今日可读之处，在把人的经历、企业偏好与公共制度放在同一张案头细察。"
-    }
-  ],
+  "leads": [],
+  "briefs": [],
+  "footer_cols": [],
   "out_png": "newspaper_today.png",
   "out_html": "briefing_today.html",
   "out_txt": "email_today.txt"
