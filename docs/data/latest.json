@@ -1,48 +1,125 @@
 {
-  "date_g": "2026年12月21日",
-  "date_iso": "2026-12-21",
-  "weekday": "星期一 · 丙午年仲冬",
-  "issue": "第 017 期",
+  "date_g": "2026年12月22日",
+  "date_iso": "2026-12-22",
+  "weekday": "星期二 · 丙午年仲冬",
+  "issue": "第 018 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 0,
-    "journals_updated": 0,
+    "total": 3,
+    "journals_updated": 2,
     "econ_fin": 0,
     "mgmt": 0,
     "cn_top": 0,
-    "working_papers": 0
+    "working_papers": 3
   },
-  "headline": "经管顶刊前沿与实证新声",
-  "headline_sub": "",
-  "hero_img": "illustrations/finance_capital.jpg",
-  "hero_caption": "图：全球资本权衡与金融枢纽图景（复古铜版画）",
+  "headline": "许可改革与知识扩散",
+  "headline_sub": "从能源基建市场定价到期刊网络与医保中介选择",
+  "hero_img": "illustrations/macro_industry.jpg",
+  "hero_caption": "图：能源许可改革牵动市场与气候（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
-  "trend_paras": [],
+  "trend_paras": [
+    {
+      "title": "市场为能源改革标价",
+      "body": "许可改革并不只关乎审批速度，也牵动能源供应链上的收益分配。Meng与Rudik借助预测市场和股票价格，把投资者对政策的预期转化为识别受益者与受损者的线索。由于改革范围宽、环节多，其净能源与气候后果仍需谨慎评估，市场价格提供的是一种预期证据，而非最终结论。"
+    },
+    {
+      "title": "知识传播依赖期刊分工",
+      "body": "新思想来自既有观念的组合，知识能否抵达会使用它的人，因而关系到增长。Ductor、Fafchamps、Goyal与Guo考察一九七〇至二〇二二年六学科约二百万篇文章的引文网络，围绕综合期刊与专业期刊的角色提出五项新事实，把期刊置于知识扩散机制之中，而非仅视为成果载体。"
+    },
+    {
+      "title": "中介帮助亦可能引导",
+      "body": "消费者借助代理人作出选择时，帮助与引导往往同时存在。McCarthy和Saltzman以加州《平价医疗法案》交易平台自二〇一四年起的投保总体数据，研究健康保险中的决策协助及企业对代理人行为的影响。核心不只是选了何种保险，更是这些影响如何改变市场效率与消费者福利。"
+    }
+  ],
   "chart": {
-    "title": "本期经管议题分布",
-    "caption": "口径：当日精选之0种顶刊与工作论文（共0篇）",
     "bars": [
       {
-        "label": "经济与金融",
+        "label": "能源与许可",
         "count": 1
       },
       {
-        "label": "组织与管理",
+        "label": "知识与增长",
         "count": 1
       },
       {
-        "label": "中文经管前沿",
-        "count": 1
-      },
-      {
-        "label": "工作论文速递",
+        "label": "医保与中介",
         "count": 1
       }
-    ]
+    ],
+    "title": "本期经管议题分布",
+    "caption": "口径：当日精选之2种顶刊与工作论文（共3篇）"
   },
-  "leads": [],
-  "briefs": [],
-  "footer_cols": [],
+  "leads": [
+    {
+      "category": "英文·经济",
+      "title_zh": "美国许可改革谁将受益",
+      "title_en": "Who Benefits from U.S. Permitting Reform?",
+      "authors": "Kyle C. Meng · Ivan Rudik",
+      "source": "NBER Working Papers · 2026年12月",
+      "url": "https://www.nber.org/papers/w36147#fromrss",
+      "question": "联邦许可全面改革将如何改变美国能源基础设施、产业链收益与气候后果？",
+      "method": "利用预测市场与股票价格所反映的预期，估计改革在能源供应链各环节的影响。",
+      "finding": "研究以市场价格揭示改革预期，识别美国上市企业中的受益者与受损者，为判断这项宽泛而复杂的改革能否加速能源建设及其净能源与气候后果提供证据。",
+      "implication": "将政策预期转化为可观察的市场反应，为评估能源许可改革的分配效应提供路径。",
+      "keywords": [
+        "许可改革",
+        "能源基建",
+        "市场预期"
+      ],
+      "journal_issn": "",
+      "journal_name": "NBER Working Papers"
+    }
+  ],
+  "briefs": [
+    {
+      "category": "working_papers",
+      "title_zh": "学术期刊如何分享新知识",
+      "title_en": "On the Sharing of New Knowledge through Academic Journals",
+      "authors": "Lorenzo Ductor 等",
+      "source": "NBER Working Papers · 2026年12月",
+      "tags": [
+        "引文网络",
+        "知识扩散"
+      ],
+      "takeaway": "以六学科二百万篇论文引文网络，提炼综合与专业期刊在知识扩散中的五项新事实。",
+      "url": "https://www.nber.org/papers/w36148#fromrss",
+      "journal_issn": "",
+      "journal_name": "NBER Working Papers"
+    },
+    {
+      "category": "working_papers",
+      "title_zh": "医保决策协助与引导",
+      "title_en": "Decision Assistance and Steering in Health Insurance",
+      "authors": "Ian McCarthy · Evan Saltzman",
+      "source": "NBER Working Papers · 2026年12月",
+      "tags": [
+        "医保选择",
+        "福利分析"
+      ],
+      "takeaway": "利用加州医保交易平台投保总体数据，考察决策协助与企业引导中介行为的市场福利效应。",
+      "url": "https://www.nber.org/papers/w36149#fromrss",
+      "journal_issn": "",
+      "journal_name": "NBER Working Papers"
+    }
+  ],
+  "footer_cols": [
+    {
+      "title": "方法与数据前沿",
+      "body": "今日三篇工作论文各展其长：预测市场与股价读政策预期，二百万篇论文织引文网络，加州投保总体数据辨中介影响，方法皆随问题而设。"
+    },
+    {
+      "title": "中国议题焦点",
+      "body": "候选文献未直接研究中国，但能源审批的分配效应、综合与专业期刊的知识分工，以及平台中介的协助与引导，仍可为本土制度分析提供参照。"
+    },
+    {
+      "title": "顶刊上新雷达",
+      "body": "本期实时候选仅见三篇NBER新作，分别落在能源许可、知识扩散与健康保险；未见英文经管期刊及中文顶刊条目，版面据实从简，不作补足。"
+    },
+    {
+      "title": "编者案头记",
+      "body": "三篇文章像三扇小窗：窗外是厂房与电网，是论文之间的引路，也是投保时的犹疑。制度如何助人抵达更好的选择，值得慢慢追问。"
+    }
+  ],
   "out_png": "newspaper_today.png",
   "out_html": "briefing_today.html",
   "out_txt": "email_today.txt"
