@@ -221,9 +221,17 @@ def personalize_html_for_subscriber(html_body, profile, edition_data, api_base):
         wanted_names = [(c.get("name") or "").strip().lower() for c in custom_js if c.get("name")]
 
         all_papers = []
+        topic_pinned_urls = set()
+        topic_pinned_titles = set()
         for ld in edition_data.get("leads") or []:
             cat_txt = ld.get("category") or ""
             cat_key = "mgmt" if ("管理" in cat_txt and "中文" not in cat_txt) else ("cn_top" if "中文" in cat_txt else "econ_fin")
+            mt = [str(x).strip() for x in (ld.get("matched_topics") or []) if str(x).strip()]
+            if mt:
+                if (ld.get("url") or "").strip():
+                    topic_pinned_urls.add((ld.get("url") or "").strip())
+                if (ld.get("title_zh") or "").strip():
+                    topic_pinned_titles.add((ld.get("title_zh") or "").strip())
             all_papers.append(
                 {
                     "title": ld.get("title_zh") or "",
@@ -236,6 +244,12 @@ def personalize_html_for_subscriber(html_body, profile, edition_data, api_base):
                 }
             )
         for br in edition_data.get("briefs") or []:
+            mt = [str(x).strip() for x in (br.get("matched_topics") or []) if str(x).strip()]
+            if mt:
+                if (br.get("url") or "").strip():
+                    topic_pinned_urls.add((br.get("url") or "").strip())
+                if (br.get("title_zh") or "").strip():
+                    topic_pinned_titles.add((br.get("title_zh") or "").strip())
             all_papers.append(
                 {
                     "title": br.get("title_zh") or "",
@@ -248,8 +262,15 @@ def personalize_html_for_subscriber(html_body, profile, edition_data, api_base):
                 }
             )
 
+        has_topic_pin = "<!-- 定制选题直击 -->" in out
         pinned = []
         for p in all_papers:
+            # 避免与顶部「定制选题直击」重复堆叠同一篇论文
+            if has_topic_pin and (
+                (p["url"] and p["url"] in topic_pinned_urls)
+                or (p["title"] and p["title"] in topic_pinned_titles)
+            ):
+                continue
             by_custom = (p["issn"] and p["issn"] in wanted_issns) or any(
                 wn and (wn in p["jname"] or wn in p["source"].lower()) for wn in wanted_names
             )
@@ -372,7 +393,7 @@ def main():
     ap = argparse.ArgumentParser(description="向任意邮箱发送学术快报原生 HTML 图文邮件")
     ap.add_argument("--to", action="append", help="指定单个或多个收件人（逗号/空格分隔或重复 --to）；省略时自动读 recipients.json")
     ap.add_argument("--recipients-file", default=DEFAULT_RECIPIENTS_FILE, help="订阅名单 JSON 路径")
-    ap.add_argument("--subject", required=True, help="邮件主题")
+    ap.add_argument("--subject", default="", help="邮件主题（省略时自动按当期日期生成）")
     ap.add_argument("--plain", default=os.path.join(BASE, "email_today.txt"))
     ap.add_argument("--html", default=os.path.join(BASE, "email_gmail.html"))
     ap.add_argument("--hero", default=os.path.join(BASE, "hero_inline.jpg"))
@@ -389,6 +410,8 @@ def main():
     profiles, invalid, api_base = load_subscriber_profiles(args.to, args.recipients_file, sender)
     if invalid:
         print(f"WARN: 跳过无效邮箱格式: {', '.join(invalid)}", file=sys.stderr)
+    if not profiles and args.dry_run:
+        profiles = [{"email": "dry-run@example.com", "preference": "all", "custom_journals": [], "unsub_token": ""}]
     if not profiles:
         print("ERROR: 没有有效的收件人邮箱。请配置 SUBSCRIBER_API_URL / RECIPIENTS / GMAIL_ADDRESS 或 recipients.json。", file=sys.stderr)
         raise SystemExit(1)
@@ -403,6 +426,11 @@ def main():
         except Exception:
             pass
 
+    subject = (args.subject or "").strip()
+    if not subject:
+        d_iso = (edition_data or {}).get("date_iso") or "演练"
+        subject = f"【学术快报】{d_iso}" + ("（演练）" if args.dry_run else "")
+
     cid_specs = [
         ("hero_illus", args.hero, "jpeg"),
         ("topic_chart", args.chart, "png"),
@@ -414,7 +442,7 @@ def main():
 
     sample_html = personalize_html_for_subscriber(html_body, profiles[0], edition_data, api_base)
     sample_raw = build_mime_message(
-        sender, profiles[0]["email"], args.subject, plain_body, sample_html, cid_blobs, att_blobs
+        sender, profiles[0]["email"], subject, plain_body, sample_html, cid_blobs, att_blobs
     ).as_bytes()
     print(
         f"MIME ready: {len(sample_raw):,} bytes/msg | From={sender} | "
@@ -441,7 +469,7 @@ def main():
             try:
                 rcpt_html = personalize_html_for_subscriber(html_body, prof, edition_data, api_base)
                 raw = build_mime_message(
-                    sender, rcpt, args.subject, plain_body, rcpt_html, cid_blobs, att_blobs
+                    sender, rcpt, subject, plain_body, rcpt_html, cid_blobs, att_blobs
                 ).as_bytes()
                 smtp.sendmail(sender, [rcpt], raw)
                 sent.append(rcpt)
@@ -458,7 +486,7 @@ def main():
     print(
         f"DELIVERY SUMMARY via {route}: {len(sent)}/{len(profiles)} sent"
         + (f", {len(failed)} failed" if failed else "")
-        + f" | Subject={args.subject}"
+        + f" | Subject={subject}"
     )
     if not sent:
         raise SystemExit(1)

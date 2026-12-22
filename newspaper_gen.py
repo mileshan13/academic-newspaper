@@ -606,6 +606,38 @@ def render_runs(draw, x, y_start, runs, max_w):
     return y
 
 
+def collect_topic_matched_papers(C):
+    """收集本期命中定制选题的去重论文列表（精读优先，其次速览）。"""
+    hits = []
+    seen = set()
+    for kind, items in (("lead", C.get("leads", [])), ("brief", C.get("briefs", []))):
+        for item in items:
+            mt = [str(x).strip() for x in (item.get("matched_topics") or []) if str(x).strip()]
+            if not mt:
+                continue
+            key = (item.get("url") or "").strip().lower() or (
+                item.get("title_zh") or item.get("title") or ""
+            ).strip().lower()
+            if key and key in seen:
+                continue
+            if key:
+                seen.add(key)
+            hits.append(
+                {
+                    "kind": kind,
+                    "title": item.get("title_zh") or item.get("title", ""),
+                    "source": item.get("source", ""),
+                    "url": item.get("url", ""),
+                    "matched_topics": mt,
+                    "relevance_note": (item.get("relevance_note") or "").strip(),
+                    "fallback_summary": (
+                        item.get("finding") or item.get("abstract") or item.get("takeaway") or ""
+                    ).strip(),
+                }
+            )
+    return hits
+
+
 def select_balanced_briefs(briefs, max_items=9):
     """全经管均衡抽选头版速递条目（轮询英文经金 / 英文管理 / 中文顶刊 / 工作论文）。"""
     order = ["econ_fin", "mgmt", "cn_top", "working_papers"]
@@ -859,12 +891,22 @@ def build_newspaper_png(C, out_png, base_dir, max_bytes=450_000):
     mg_n = st.get("mgmt", 0)
     cn_n = st.get("cn_top", 0)
     wp_n = st.get("working_papers", 0)
+    tm_n = int(st.get("topic_matched") or 0) or len(collect_topic_matched_papers(C))
 
-    center_in(wx0, wx1, TOPY + 12, "本 期 报 目", F(FONT_ZHONG, 23), INK)
-    hline(TOPY + 44, wx0 + 18, wx1 - 18, 1, LINE_LT)
-    center_in(wx0, wx1, TOPY + 52, f"收录 {total_n} 篇 · 覆刊 {j_n} 种", F(FONT_ZHONG, 21), RED)
-    center_in(wx0, wx1, TOPY + 80, f"经金 {ef_n} ｜ 管理 {mg_n}", F(FONT_FANG, 19), INK_MID)
-    center_in(wx0, wx1, TOPY + 102, f"中文 {cn_n} ｜ WP {wp_n}", F(FONT_FANG, 19), INK_MID)
+    if tm_n > 0:
+        center_in(wx0, wx1, TOPY + 8, "本 期 报 目", F(FONT_ZHONG, 21), INK)
+        hline(TOPY + 35, wx0 + 18, wx1 - 18, 1, LINE_LT)
+        center_in(wx0, wx1, TOPY + 41, f"收录 {total_n} 篇 · 覆刊 {j_n} 种", F(FONT_ZHONG, 19), INK)
+        center_in(wx0, wx1, TOPY + 65, f"经金{ef_n} · 管理{mg_n} · 中文{cn_n} · WP{wp_n}", F(FONT_FANG, 17), INK_MID)
+        bx0, by0, bx1, by1 = wx0 + 36, TOPY + 90, wx1 - 36, TOPY + 118
+        d.rectangle([bx0, by0, bx1, by1], fill=RED)
+        center_in(bx0, bx1, by0 + 4, f"选题命中 {tm_n} 篇", F(FONT_ZHONG, 18), (248, 240, 222))
+    else:
+        center_in(wx0, wx1, TOPY + 12, "本 期 报 目", F(FONT_ZHONG, 23), INK)
+        hline(TOPY + 44, wx0 + 18, wx1 - 18, 1, LINE_LT)
+        center_in(wx0, wx1, TOPY + 52, f"收录 {total_n} 篇 · 覆刊 {j_n} 种", F(FONT_ZHONG, 21), RED)
+        center_in(wx0, wx1, TOPY + 80, f"经金 {ef_n} ｜ 管理 {mg_n}", F(FONT_FANG, 19), INK_MID)
+        center_in(wx0, wx1, TOPY + 102, f"中文 {cn_n} ｜ WP {wp_n}", F(FONT_FANG, 19), INK_MID)
 
     # ---- 报头中央：华文行楷「学术快报」+ 英文复古副标 ----
     center_in(wx1, MX1 - box_w, TOPY - 10, "学术快报", F(FONT_XINGKAI, 114), INK)
@@ -990,10 +1032,15 @@ def build_html_edition(C, out_html, base_dir):
 
     # 统计各学科条数（用于筛选按钮）
     counts = {k: 0 for k in CAT_LABELS}
+    brief_topic_count = 0
     for b in briefs:
         k = b.get("category", "")
         if k in counts:
             counts[k] += 1
+        if [str(x).strip() for x in (b.get("matched_topics") or []) if str(x).strip()]:
+            brief_topic_count += 1
+    topic_hits = collect_topic_matched_papers(C)
+    tm_n = int(st.get("topic_matched") or 0) or len(topic_hits)
 
     # 1. 趋势段 HTML
     trend_html = []
@@ -1031,6 +1078,29 @@ def build_html_edition(C, out_html, base_dir):
         if isinstance(kws, str):
             kws = [k.strip() for k in kws.split("·") if k.strip()]
         kw_html = "".join(f"<span class='kw'>{esc(k)}</span>" for k in kws)
+        mt_list = [str(x).strip() for x in (ld.get("matched_topics") or []) if str(x).strip()]
+        topic_badges_html = (
+            "<div class='topic-badges'>"
+            + "".join(f"<span class='topic-badge'>{esc(tp)}</span>" for tp in mt_list)
+            + "</div>"
+            if mt_list else ""
+        )
+        rel_note = (ld.get("relevance_note") or "").strip()
+        rel_html = (
+            f"<div class='rel-note'><strong>选题关联：</strong>{esc(rel_note)}</div>"
+            if (mt_list and rel_note) else ""
+        )
+        socratic_qs = [str(q).strip() for q in (ld.get("socratic_questions") or []) if str(q).strip()][:2]
+        if socratic_qs:
+            q_items = "".join(f"<li>{esc(q)}</li>" for q in socratic_qs)
+            socratic_html = (
+                "<div class='socratic-box'>"
+                "<div class='socratic-title'>❖ 苏格拉底追问</div>"
+                f"<ol class='socratic-list'>{q_items}</ol>"
+                "</div>"
+            )
+        else:
+            socratic_html = ""
         link_btn = (
             f"<a class='paper-link' href='{esc(url)}' target='_blank' rel='noopener'>直达原文 ↗</a>"
             if url else ""
@@ -1044,10 +1114,13 @@ def build_html_edition(C, out_html, base_dir):
         leads_html.append(
             f"<article class='lead-card'>"
             f"<div class='lead-top'><span class='cat-badge'>{esc(cat)}</span>{link_btn}</div>"
+            f"{topic_badges_html}"
             f"<h3>{esc(t_zh)}</h3>"
             f"{en_html}"
             f"<div class='meta'>{esc(ld.get('authors') or ld.get('author', ''))} ｜ {esc(ld.get('source', ''))}</div>"
+            f"{rel_html}"
             f"<dl class='lead-dl'>{q_html}{m_html}{f_html}{imp_html}</dl>"
+            f"{socratic_html}"
             f"<div class='kws'>{kw_html}</div>"
             f"</article>"
         )
@@ -1062,6 +1135,19 @@ def build_html_edition(C, out_html, base_dir):
         url = b.get("url", "")
         tags = b.get("tags", [])
         tags_html = "".join(f"<span class='tag'>{esc(t)}</span>" for t in tags)
+        mt_list = [str(x).strip() for x in (b.get("matched_topics") or []) if str(x).strip()]
+        has_topic = "1" if mt_list else "0"
+        topic_badges_html = (
+            "<div class='topic-badges'>"
+            + "".join(f"<span class='topic-badge'>{esc(tp)}</span>" for tp in mt_list)
+            + "</div>"
+            if mt_list else ""
+        )
+        rel_note = (b.get("relevance_note") or "").strip()
+        rel_html = (
+            f"<div class='rel-note'><strong>选题关联：</strong>{esc(rel_note)}</div>"
+            if (mt_list and rel_note) else ""
+        )
         title_block = (
             f"<a href='{esc(url)}' target='_blank' rel='noopener'>{esc(t_zh)} ↗</a>"
             if url else esc(t_zh)
@@ -1069,16 +1155,21 @@ def build_html_edition(C, out_html, base_dir):
         en_b_html = f"<div class='brief-en'>{esc(t_en)}</div>" if t_en else ""
         take_html = f"<div class='brief-take'>{esc(b['takeaway'])}</div>" if b.get("takeaway") else ""
         tags_wrap = f"<div class='brief-tags'>{tags_html}</div>" if tags_html else ""
-        search_blob = f"{t_zh} {t_en} {b.get('authors', '')} {b.get('source', '')} {b.get('takeaway', '')} {' '.join(tags)}".lower()
+        search_blob = (
+            f"{t_zh} {t_en} {b.get('authors', '')} {b.get('source', '')} {b.get('takeaway', '')} "
+            f"{' '.join(tags)} {' '.join(mt_list)} {rel_note}"
+        ).lower()
         briefs_html.append(
-            f"<div class='brief-item' data-cat='{esc(cat)}' data-q='{esc(search_blob)}'>"
+            f"<div class='brief-item' data-cat='{esc(cat)}' data-topic='{has_topic}' data-q='{esc(search_blob)}'>"
             f"<div class='brief-head'>"
             f"<span class='brief-cat'>{esc(cat_name)}</span>"
             f"<span class='brief-src'>{esc(b.get('source', ''))}</span>"
             f"</div>"
+            f"{topic_badges_html}"
             f"<div class='brief-title'>{title_block}</div>"
             f"{en_b_html}"
             f"<div class='brief-auth'>{esc(b.get('authors', ''))}</div>"
+            f"{rel_html}"
             f"{take_html}"
             f"{tags_wrap}"
             f"</div>"
@@ -1092,9 +1183,19 @@ def build_html_edition(C, out_html, base_dir):
     )
 
     filter_btns = [f"<button class='fbtn active' data-filter='all'>全部 ({len(briefs)})</button>"]
+    if tm_n > 0:
+        btn_n = brief_topic_count if brief_topic_count > 0 else tm_n
+        filter_btns.append(f"<button class='fbtn topic-btn' data-filter='topic'>定制选题（{btn_n}）</button>")
     for k, label in CAT_LABELS.items():
         if counts[k] > 0:
             filter_btns.append(f"<button class='fbtn' data-filter='{k}'>{esc(label)} ({counts[k]})</button>")
+
+    mbox_topic_line = f"<div class='mred'>选题命中 {tm_n} 篇</div>" if tm_n > 0 else ""
+    topic_empty_hint = (
+        "<div id='topic-empty-hint' class='topic-empty-hint' style='display:none;'>"
+        "本期命中的定制选题论文均已入选上方「重点精读」栏目。</div>"
+        if tm_n > 0 else ""
+    )
 
     doc = f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -1224,6 +1325,17 @@ def build_html_edition(C, out_html, base_dir):
   .lead-dl dd {{ margin: 1px 0 4px 0; color: var(--ink-mid); }}
   .kws {{ margin-top: 10px; padding-top: 8px; border-top: 1px dotted var(--rule-lt); display: flex; flex-wrap: wrap; gap: 6px; }}
   .kw {{ font-size: 12px; color: var(--red); background: rgba(162,46,36,.08); padding: 1px 7px; }}
+  .topic-badges {{ display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 5px; }}
+  .topic-badge {{ font-size: 11.5px; color: #faf2dc; background: var(--red); padding: 1px 7px; font-weight: 700; letter-spacing: .3px; }}
+  .rel-note {{ font-size: 12.8px; color: var(--ink-mid); background: rgba(162,46,36,.07); border-left: 3px solid var(--red); padding: 5px 9px; margin: 5px 0 7px; line-height: 1.55; }}
+  .socratic-box {{ margin-top: 10px; padding: 9px 11px; border: 1px solid var(--rule); background: var(--paper-deep); }}
+  .socratic-title {{ font-size: 12.8px; font-weight: 700; color: var(--red); margin-bottom: 5px; letter-spacing: .5px; }}
+  .socratic-list {{ margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-mid); line-height: 1.62; }}
+  .socratic-list li {{ margin-bottom: 4px; }}
+  .socratic-list li:last-child {{ margin-bottom: 0; }}
+  .fbtn.topic-btn {{ border-color: var(--red); color: var(--red); font-weight: 700; }}
+  .fbtn.topic-btn.active {{ background: var(--red); color: #faf2dc; border-color: var(--red); }}
+  .topic-empty-hint {{ margin-top: 10px; padding: 10px 14px; border: 1px dashed var(--rule-lt); background: var(--card); color: var(--muted); font-size: 13px; text-align: center; }}
   .briefs-wrap {{ padding: 20px 0; border-bottom: 3px double var(--rule); }}
   .toolbar {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; }}
   .filters {{ display: flex; flex-wrap: wrap; gap: 6px; }}
@@ -1275,6 +1387,7 @@ def build_html_edition(C, out_html, base_dir):
       <div class="mred">收录 {st.get('total', len(leads) + len(briefs))} 篇 · 覆刊 {st.get('journals_updated', 0)} 种</div>
       <div>经金 {st.get('econ_fin', 0)} ｜ 管理 {st.get('mgmt', 0)}</div>
       <div>中文 {st.get('cn_top', 0)} ｜ WP {st.get('working_papers', 0)}</div>
+      {mbox_topic_line}
     </div>
     <div class="brand">
       <h1>学术快报</h1>
@@ -1323,6 +1436,7 @@ def build_html_edition(C, out_html, base_dir):
       <input class="search" id="q" type="search" placeholder="搜索标题、作者、期刊或方法标签…">
     </div>
     <div class="briefs-grid" id="bgrid">{''.join(briefs_html)}</div>
+    {topic_empty_hint}
   </section>
 
   <footer class="footer-grid">{footer_html}</footer>
@@ -1331,13 +1445,17 @@ def build_html_edition(C, out_html, base_dir):
 <script>
 (function(){{
   var cur='all', qEl=document.getElementById('q'), items=Array.from(document.querySelectorAll('.brief-item'));
+  var hintEl=document.getElementById('topic-empty-hint');
   function apply(){{
-    var q=(qEl.value||'').trim().toLowerCase();
+    var q=(qEl.value||'').trim().toLowerCase(), visible=0;
     items.forEach(function(el){{
-      var okCat=(cur==='all'||el.dataset.cat===cur);
+      var okCat=(cur==='all'||(cur==='topic'?el.dataset.topic==='1':el.dataset.cat===cur));
       var okQ=(!q||el.dataset.q.indexOf(q)!==-1);
-      el.classList.toggle('hidden', !(okCat&&okQ));
+      var show=(okCat&&okQ);
+      el.classList.toggle('hidden', !show);
+      if(show) visible++;
     }});
+    if(hintEl){{ hintEl.style.display=(cur==='topic'&&visible===0)?'block':'none'; }}
   }}
   document.querySelectorAll('.fbtn').forEach(function(btn){{
     btn.addEventListener('click', function(){{
@@ -1361,19 +1479,41 @@ def build_email_text(C, out_txt):
     st = C.get("stats", {})
     leads = C.get("leads", [])
     briefs = C.get("briefs", [])
+    topic_hits = collect_topic_matched_papers(C)
+    tm_n = int(st.get("topic_matched") or 0) or len(topic_hits)
+    active_topics = [str(x).strip() for x in (st.get("active_topics") or []) if str(x).strip()]
+    topic_stat_suffix = f" ｜ 定制选题命中 {tm_n} 篇" if tm_n > 0 else ""
+
     lines = [
         "学 术 快 报（老报纸全经管均衡版）",
         f"{C.get('date_g', '')} · {C.get('weekday', '')} · {C.get('issue', '')}",
         f"本期报目：收录 {st.get('total', len(leads) + len(briefs))} 篇 ｜ 覆刊 {st.get('journals_updated', 0)} 种"
-        f"（经金 {st.get('econ_fin', 0)} / 管理 {st.get('mgmt', 0)} / 中文 {st.get('cn_top', 0)} / WP {st.get('working_papers', 0)}）",
+        f"（经金 {st.get('econ_fin', 0)} / 管理 {st.get('mgmt', 0)} / 中文 {st.get('cn_top', 0)} / WP {st.get('working_papers', 0)}）"
+        f"{topic_stat_suffix}",
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
         f"【今日头条】{C.get('headline', '')}",
         f"  {C.get('headline_sub', '')}",
         "",
         "※ 附件含两份复古报版：① 老报纸头版 PNG（一眼速览）；② 可筛选检索的复古 HTML 全量版（支持按学科过滤）。",
         "",
-        f"【{C.get('trend_title', '跨刊趋势观察')}】",
     ]
+
+    if topic_hits:
+        lines.append(f"【定制选题直击 · 本期命中 {len(topic_hits)} 篇】")
+        if active_topics:
+            lines.append(f"  当前追踪选题：{' / '.join(active_topics)}")
+        for h in topic_hits:
+            t_tags = " ".join(f"[{tp}]" for tp in h["matched_topics"])
+            kind_lbl = "【精读】" if h["kind"] == "lead" else ""
+            lines.append(f"★ {t_tags} {kind_lbl}《{h['title']}》 ｜ {h['source']}")
+            note = h["relevance_note"] or h["fallback_summary"]
+            if note:
+                lines.append(f"  关联说明：{note}")
+            if h["url"]:
+                lines.append(f"  原文链接：{h['url']}")
+        lines.append("")
+
+    lines.append(f"【{C.get('trend_title', '跨刊趋势观察')}】")
     for p in C.get("trend_paras") or C.get("mid_paras", []):
         if isinstance(p, dict):
             lines.append(f"■ {p.get('title', '')}：{p.get('body', '')}")
@@ -1389,6 +1529,11 @@ def build_email_text(C, out_txt):
         if t_en:
             lines.append(f"   {t_en}")
         lines.append(f"   作者与来源：{ld.get('authors') or ld.get('author', '')} ｜ {ld.get('source', '')}")
+        mt_list = [str(x).strip() for x in (ld.get("matched_topics") or []) if str(x).strip()]
+        if mt_list:
+            lines.append(f"   命中选题：{' · '.join(mt_list)}")
+            if (ld.get("relevance_note") or "").strip():
+                lines.append(f"   选题关联：{ld['relevance_note'].strip()}")
         if ld.get("question"):
             lines.append(f"   核心问题：{ld['question']}")
         if ld.get("method"):
@@ -1397,6 +1542,11 @@ def build_email_text(C, out_txt):
             lines.append(f"   核心发现：{ld.get('finding') or ld.get('abstract')}")
         if ld.get("implication"):
             lines.append(f"   边际启示：{ld['implication']}")
+        socratic_qs = [str(q).strip() for q in (ld.get("socratic_questions") or []) if str(q).strip()][:2]
+        if socratic_qs:
+            lines.append("   苏格拉底追问：")
+            for q_idx, q_txt in enumerate(socratic_qs, 1):
+                lines.append(f"     {q_idx}. {q_txt}")
         kws = ld.get("keywords", [])
         kw_s = " · ".join(kws) if isinstance(kws, list) else str(kws)
         if kw_s:
@@ -1426,6 +1576,11 @@ def build_email_text(C, out_txt):
             title_line = f"· 《{t_zh}》" + (f" ({t_en})" if t_en else "") + (f" {tags}" if tags else "")
             lines.append(title_line)
             lines.append(f"  {b.get('authors', '')} ｜ {b.get('source', '')}")
+            mt_list = [str(x).strip() for x in (b.get("matched_topics") or []) if str(x).strip()]
+            if mt_list:
+                lines.append(f"  命中选题：{' · '.join(mt_list)}")
+                if (b.get("relevance_note") or "").strip():
+                    lines.append(f"  选题关联：{b['relevance_note'].strip()}")
             if b.get("takeaway"):
                 lines.append(f"  要点：{b['takeaway']}")
             if b.get("url"):
@@ -1506,6 +1661,61 @@ def build_gmail_html(C, out_gmail_html):
     font_kai = "'STKaiti','Kaiti SC','KaiTi',Georgia,serif"
     font_brand = "'STXingkai','STKaiti','Kaiti SC',Georgia,serif"
 
+    topic_hits = collect_topic_matched_papers(C)
+    tm_n = int(st.get("topic_matched") or 0) or len(topic_hits)
+
+    # ---- 定制选题直击（纯 table + 全行内 CSS，兼容 Gmail / QQ / 163 / Outlook）----
+    if topic_hits:
+        th_rows = []
+        for idx_h, h in enumerate(topic_hits):
+            badges_html = "".join(
+                f"<span style='display:inline-block;padding:1px 6px;margin:0 5px 2px 0;"
+                f"font-size:11px;font-weight:700;color:#faf2dc;background-color:#a22e24;'>{esc(tp)}</span>"
+                for tp in h["matched_topics"]
+            )
+            kind_badge = (
+                "<span style='display:inline-block;padding:1px 5px;margin:0 5px 2px 0;"
+                "font-size:11px;color:#4c3f2c;background-color:#e6dab8;border:1px solid #c0b08d;'>精读</span>"
+                if h["kind"] == "lead" else ""
+            )
+            title_html = (
+                f"<a href='{esc(h['url'])}' target='_blank' style='color:#281f14;text-decoration:none;"
+                f"border-bottom:1px solid #a22e24;'><strong>{esc(h['title'])}</strong> "
+                f"<span style='color:#a22e24;font-size:12px;'>&nearr;</span></a>"
+                if h["url"] else f"<strong>{esc(h['title'])}</strong>"
+            )
+            note_txt = h["relevance_note"] or h["fallback_summary"]
+            note_html = (
+                f"<div style='font-size:12.5px;color:#4c3f2c;line-height:1.62;margin-top:4px;font-family:{font_serif};'>"
+                f"{esc(note_txt)}</div>"
+                if note_txt else ""
+            )
+            border_b = "border-bottom:1px dashed #d3c29c;" if idx_h < len(topic_hits) - 1 else ""
+            th_rows.append(
+                f"<tr><td style='padding:9px 12px;{border_b}'>"
+                f"<div style='font-size:14px;line-height:1.5;font-family:{font_head};'>"
+                f"{badges_html}{kind_badge}{title_html}"
+                f" <span style='font-size:12px;color:#75654b;font-weight:400;'>｜ {esc(h['source'])}</span>"
+                f"</div>{note_html}</td></tr>"
+            )
+        topic_pin_block = (
+            "\n  <!-- 定制选题直击 -->\n"
+            "  <table width='100%' cellpadding='0' cellspacing='0' border='0' "
+            "style='margin:14px 0 4px 0;border:1.5px solid #a22e24;background-color:#fdf7e7;border-collapse:collapse;'>\n"
+            f"  <tr><td style='padding:7px 12px;background-color:#a22e24;color:#fdf8ec;font-size:13.5px;"
+            f"font-weight:700;letter-spacing:1px;font-family:{font_head};'>"
+            f"&#9733; 定制选题直击 &middot; 本期命中 {len(topic_hits)} 篇</td></tr>\n"
+            f"  {''.join(th_rows)}\n"
+            "  </table>\n"
+        )
+    else:
+        topic_pin_block = ""
+
+    masthead_topic_line = (
+        f"<div style='font-size:11px;font-weight:700;color:#a22e24;margin-top:2px;'>选题命中 {tm_n} 篇</div>"
+        if tm_n > 0 else ""
+    )
+
     # ---- 跨刊趋势观察段 ----
     trend_blocks = []
     for p in C.get("trend_paras") or C.get("mid_paras", []):
@@ -1555,13 +1765,44 @@ def build_gmail_html(C, out_gmail_html):
                     f"<p style='margin:5px 0;font-size:14px;line-height:1.7;color:#4c3f2c;font-family:{font_serif};'>"
                     f"<strong style='color:#281f14;'>{lbl}：</strong>{esc(val)}</p>"
                 )
+        mt_list = [str(x).strip() for x in (ld.get("matched_topics") or []) if str(x).strip()]
+        mt_spans = "".join(
+            f"<span style='display:inline-block;padding:2px 7px;margin-left:5px;font-size:11px;font-weight:700;"
+            f"color:#faf2dc;background-color:#a22e24;'>{esc(tp)}</span>"
+            for tp in mt_list
+        )
+        rel_note = (ld.get("relevance_note") or "").strip()
+        rel_box = (
+            f"<div style='margin:0 0 8px 0;padding:6px 10px;background-color:#f3e7d0;"
+            f"border-left:3px solid #a22e24;font-size:12.8px;line-height:1.6;color:#4c3f2c;font-family:{font_serif};'>"
+            f"<strong style='color:#a22e24;'>选题关联：</strong>{esc(rel_note)}</div>"
+            if (mt_list and rel_note) else ""
+        )
+        socratic_qs = [str(q).strip() for q in (ld.get("socratic_questions") or []) if str(q).strip()][:2]
+        if socratic_qs:
+            sq_rows = "".join(
+                f"<tr><td style='padding:3px 0;font-size:13px;line-height:1.65;color:#4c3f2c;font-family:{font_serif};'>"
+                f"<strong style='color:#281f14;'>Q{qi}.</strong> {esc(qt)}</td></tr>"
+                for qi, qt in enumerate(socratic_qs, 1)
+            )
+            socratic_box = (
+                f"<table width='100%' cellpadding='0' cellspacing='0' border='0' "
+                f"style='margin-top:10px;background-color:#ede2c4;border:1px solid #4a3d2a;border-collapse:collapse;'>"
+                f"<tr><td style='padding:8px 11px;'>"
+                f"<div style='font-size:12.5px;font-weight:700;color:#a22e24;margin-bottom:4px;"
+                f"letter-spacing:0.6px;font-family:{font_head};'>&#9670; 苏格拉底追问</div>"
+                f"<table width='100%' cellpadding='0' cellspacing='0' border='0'>{sq_rows}</table>"
+                f"</td></tr></table>"
+            )
+        else:
+            socratic_box = ""
         lead_rows.append(
             f"<table width='100%' cellpadding='0' cellspacing='0' border='0' "
             f"style='margin-bottom:14px;background-color:#f6efdc;border:1px solid #c5b48e;border-top:3px solid #4a3d2a;'>"
             f"<tr><td style='padding:14px 16px;'>"
             f"<table width='100%' cellpadding='0' cellspacing='0' border='0'><tr>"
             f"<td align='left'><span style='display:inline-block;padding:2px 8px;font-size:12px;color:#4c3f2c;"
-            f"background-color:#e6dab8;border:1px solid #c0b08d;'>{esc(cat)}</span></td>"
+            f"background-color:#e6dab8;border:1px solid #c0b08d;'>{esc(cat)}</span>{mt_spans}</td>"
             f"<td align='right'>{link_td}</td>"
             f"</tr></table>"
             f"<div style='margin:8px 0 2px 0;font-size:18px;font-weight:700;line-height:1.35;color:#281f14;font-family:{font_head};'>"
@@ -1569,7 +1810,9 @@ def build_gmail_html(C, out_gmail_html):
             f"{en_line}"
             f"<div style='font-size:12.5px;color:#75654b;padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed #c0b08d;'>"
             f"{esc(ld.get('authors') or ld.get('author', ''))} ｜ {esc(ld.get('source', ''))}</div>"
+            f"{rel_box}"
             f"{''.join(items_html)}"
+            f"{socratic_box}"
             f"<div style='margin-top:8px;padding-top:6px;border-top:1px dotted #c5b48e;'>{kw_spans}</div>"
             f"</td></tr></table>"
         )
@@ -1615,13 +1858,33 @@ def build_gmail_html(C, out_gmail_html):
                 f"{esc(b['takeaway'])}</div>"
                 if b.get("takeaway") else ""
             )
+            mt_list = [str(x).strip() for x in (b.get("matched_topics") or []) if str(x).strip()]
+            mt_div = (
+                "<div style='margin-bottom:4px;'>"
+                + "".join(
+                    f"<span style='display:inline-block;padding:1px 6px;margin:0 4px 2px 0;font-size:11px;"
+                    f"font-weight:700;color:#faf2dc;background-color:#a22e24;'>{esc(tp)}</span>"
+                    for tp in mt_list
+                )
+                + "</div>"
+                if mt_list else ""
+            )
+            rel_note = (b.get("relevance_note") or "").strip()
+            rel_div = (
+                f"<div style='margin-top:4px;padding:4px 8px;background-color:#f3e7d0;"
+                f"border-left:3px solid #a22e24;font-size:12.5px;line-height:1.55;color:#4c3f2c;font-family:{font_serif};'>"
+                f"<strong style='color:#a22e24;'>选题关联：</strong>{esc(rel_note)}</div>"
+                if (mt_list and rel_note) else ""
+            )
             tag_div = f"<div style='margin-top:5px;'>{tag_spans}</div>" if tag_spans else ""
             item_trs.append(
                 f"<tr><td style='padding:10px 12px;background-color:#f6efdc;border-bottom:1px dashed #c5b48e;'>"
+                f"{mt_div}"
                 f"<div style='font-size:15px;font-weight:700;line-height:1.4;font-family:{font_head};'>{title_link}</div>"
                 f"{en_b}"
                 f"<div style='font-size:12px;color:#75654b;margin-top:2px;'>"
                 f"{esc(b.get('authors', ''))} ｜ <strong style='color:#4c3f2c;'>{esc(b.get('source', ''))}</strong></div>"
+                f"{rel_div}"
                 f"{take}"
                 f"{tag_div}"
                 f"</td></tr>"
@@ -1676,6 +1939,7 @@ def build_gmail_html(C, out_gmail_html):
       <div style="font-size:12px;font-weight:700;color:#a22e24;">收录 {st.get('total', len(leads) + len(briefs))} 篇 · 覆刊 {st.get('journals_updated', 0)} 种</div>
       <div style="font-size:11px;color:#4c3f2c;margin-top:2px;">经金 {st.get('econ_fin', 0)} ｜ 管理 {st.get('mgmt', 0)}</div>
       <div style="font-size:11px;color:#4c3f2c;">中文 {st.get('cn_top', 0)} ｜ WP {st.get('working_papers', 0)}</div>
+      {masthead_topic_line}
     </td>
     <td width="46%" valign="middle" align="center" style="padding:0 8px;">
       <div style="font-size:40px;font-weight:700;letter-spacing:6px;line-height:1.15;color:#281f14;font-family:{font_brand};">学术快报</div>
@@ -1700,7 +1964,7 @@ def build_gmail_html(C, out_gmail_html):
     </td>
   </tr>
   </table>
-
+{topic_pin_block}
   <!-- 头条大标题 -->
   <div style="padding:16px 0 12px 0;border-bottom:1px solid #c0b08d;">
     <div style="font-size:26px;font-weight:700;line-height:1.3;color:#281f14;font-family:{font_head};">{esc(C.get('headline', ''))}</div>
@@ -1786,8 +2050,8 @@ def main():
     gmail_html_sz = build_gmail_html(C, out_gmail_html)
     txt_sz = build_email_text(C, out_txt)
     hero_inline, chart_inline = export_inline_assets(C, base)
-    # 留出余量，确保 PNG + HTML <= 520 KB（兼顾 orca gmail 548 KB 兜底与 SMTP 极速发送）
-    png_budget = max(520_000 - html_sz, 280_000)
+    # 留出余量，确保 PNG + HTML <= 520 KB（532,480 bytes；以 518,000 bytes 为目标严格留足余量）
+    png_budget = max(518_000 - html_sz, 180_000)
     png_sz, dims = build_newspaper_png(C, out_png, base, max_bytes=png_budget)
 
     total_att = png_sz + html_sz
@@ -1797,9 +2061,9 @@ def main():
     print(f"CID HERO  : {hero_inline} ({os.path.getsize(hero_inline):,} bytes)")
     print(f"CID CHART : {chart_inline} ({os.path.getsize(chart_inline):,} bytes)")
     print(f"TXT       : {out_txt} ({txt_sz:,} bytes)")
-    print(f"TOTAL ATTACHMENTS (PNG+HTML): {total_att:,} bytes / 561,152 bytes limit")
-    if total_att > 548 * 1024:
-        raise SystemExit("ERROR: Combined attachments exceed 548 KB limit!")
+    print(f"TOTAL ATTACHMENTS (PNG+HTML): {total_att:,} bytes / 532,480 bytes (520 KB) limit")
+    if total_att > 520 * 1024:
+        raise SystemExit("ERROR: Combined attachments exceed 520 KB limit!")
 
 
 if __name__ == "__main__":

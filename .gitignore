@@ -4,6 +4,7 @@ __pycache__/
 .env.*
 active_subscribers.json
 recipients.json
+topics.json
 newspaper_today.png
 briefing_today.html
 email_gmail.html

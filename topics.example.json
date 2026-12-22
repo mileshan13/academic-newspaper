@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "expand_whitelist": false,
+  "whitelist_lookback_days": 21,
+  "max_whitelist_per_topic": 4,
+  "topics": [
+    {
+      "id": "ai_org_decision",
+      "topic_name": "AI辅助决策与组织问责",
+      "core_question": "算法介入人类决策时，如何重塑激励、技能积累与责任分配",
+      "include_terms": [
+        "algorithmic decision",
+        "AI adoption",
+        "human-AI",
+        "人工智能决策",
+        "算法管理"
+      ],
+      "exclude_terms": [
+        "pretraining",
+        "computer vision",
+        "算力芯片"
+      ],
+      "context_pref": "企业与组织微观实证",
+      "method_pref": [
+        "田野实验",
+        "DID",
+        "结构模型"
+      ],
+      "priority": "must",
+      "screening_rubric": "优先保留研究AI如何改变组织分工、员工行为或决策权配置的论文；排除纯工程性能评测或宏观算力基建类文章。"
+    }
+  ]
+}

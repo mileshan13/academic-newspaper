@@ -24,6 +24,7 @@ import xml.etree.ElementTree as ET
 BASE = os.path.dirname(os.path.abspath(__file__))
 HISTORY_PATH = os.path.join(BASE, "sent_history.json")
 SUBSCRIBERS_CACHE_PATH = os.path.join(BASE, "active_subscribers.json")
+TOPICS_PATH = os.path.join(BASE, "topics.json")
 OUT_JSON = os.path.join(BASE, "newspaper_content.json")
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
@@ -53,6 +54,26 @@ MGMT_ISSN_MAP = {
     "0030-364X": ("Operations Research", "OR"),
     "0732-2399": ("Marketing Science", "MktSci"),
     "0093-5301": ("Journal of Consumer Research", "JCR"),
+}
+
+# 预留跨刊白名单（FT50 / UTD24 / 经管核心补充刊，排除已在 18 刊中的重复项；默认 expand_whitelist=False 不启用）
+EXPANDED_WHITELIST_ISSNS = {
+    "0165-4101": ("Journal of Accounting and Economics", "JAE", "econ_fin"),
+    "0021-8456": ("Journal of Accounting Research", "JAR", "econ_fin"),
+    "0001-4826": ("The Accounting Review", "TAR", "econ_fin"),
+    "0022-1090": ("Journal of Financial and Quantitative Analysis", "JFQA", "econ_fin"),
+    "0034-6535": ("Review of Economics and Statistics", "REStat", "econ_fin"),
+    "1047-7047": ("Information Systems Research", "ISR", "mgmt"),
+    "0276-7783": ("MIS Quarterly", "MISQ", "mgmt"),
+    "0022-2429": ("Journal of Marketing", "JM", "mgmt"),
+    "0022-2437": ("Journal of Marketing Research", "JMR", "mgmt"),
+    "1059-1478": ("Production and Operations Management", "POM", "mgmt"),
+    "1523-4614": ("Manufacturing & Service Operations Management", "M&SOM", "mgmt"),
+    "0047-2506": ("Journal of International Business Studies", "JIBS", "mgmt"),
+    "0048-7333": ("Research Policy", "RP", "mgmt"),
+    "0883-9026": ("Journal of Business Venturing", "JBV", "mgmt"),
+    "0272-6963": ("Journal of Operations Management", "JOpM", "mgmt"),
+    "0170-8406": ("Organization Studies", "OrgStud", "mgmt"),
 }
 
 # 预置 1930s 复古铜版主题画库
@@ -86,6 +107,273 @@ SKIP_TITLE_PATTERNS = re.compile(
     r"service awards|book review|errata|issue editorial|forthcoming)",
     re.IGNORECASE,
 )
+
+PLACEHOLDER_TITLE_PATTERNS = re.compile(
+    r"(暂缺|无新增|占位|待补充|暂无更新|本期空缺|今日空缺|本日无|今日无新增|候选暂缺|暂无符合)",
+    re.IGNORECASE,
+)
+
+
+def _empty_topics_config():
+    return {
+        "version": 1,
+        "expand_whitelist": False,
+        "whitelist_lookback_days": 21,
+        "max_whitelist_per_topic": 4,
+        "topics": [],
+    }
+
+
+def _normalize_str_list(val):
+    if isinstance(val, str):
+        parts = [p.strip() for p in re.split(r"[,，;；\n]+", val) if p.strip()]
+        return parts
+    if isinstance(val, list):
+        out = []
+        for x in val:
+            s = str(x).strip() if x is not None else ""
+            if s and s not in out:
+                out.append(s)
+        return out
+    return []
+
+
+def load_custom_topics(topics_path=None):
+    """加载苏格拉底定制选题配置：优先读环境变量 CUSTOM_TOPICS，其次读本地 topics.json。
+    兼容完整对象格式与直接传入 topics 列表；未配置或为空时返回空配置，确保 100% 向后兼容。
+    """
+    raw_text = (os.environ.get("CUSTOM_TOPICS") or "").strip()
+    source_label = "env:CUSTOM_TOPICS"
+    if not raw_text:
+        path = topics_path or TOPICS_PATH
+        if path and os.path.exists(path):
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    raw_text = fh.read().strip()
+                source_label = path
+            except Exception as exc:
+                print(f"[WARN] 读取本地选题文件失败 ({path}): {exc}", file=sys.stderr)
+                return _empty_topics_config()
+        else:
+            return _empty_topics_config()
+
+    if not raw_text:
+        return _empty_topics_config()
+
+    try:
+        parsed = json.loads(raw_text)
+    except Exception as exc:
+        print(f"[WARN] 解析定制选题 JSON 失败 ({source_label})，已降级为空配置: {exc}", file=sys.stderr)
+        return _empty_topics_config()
+
+    cfg = _empty_topics_config()
+    if isinstance(parsed, list):
+        raw_topics = parsed
+    elif isinstance(parsed, dict):
+        cfg["version"] = int(parsed.get("version") or 1)
+        cfg["expand_whitelist"] = bool(parsed.get("expand_whitelist", False))
+        try:
+            cfg["whitelist_lookback_days"] = max(1, int(parsed.get("whitelist_lookback_days") or 21))
+        except (TypeError, ValueError):
+            cfg["whitelist_lookback_days"] = 21
+        try:
+            cfg["max_whitelist_per_topic"] = max(1, int(parsed.get("max_whitelist_per_topic") or 4))
+        except (TypeError, ValueError):
+            cfg["max_whitelist_per_topic"] = 4
+        raw_topics = parsed.get("topics") or []
+    else:
+        return cfg
+
+    norm_topics = []
+    for idx, t in enumerate(raw_topics, 1):
+        if not isinstance(t, dict):
+            continue
+        topic_name = str(t.get("topic_name") or "").strip()
+        if not topic_name:
+            continue
+        norm_topics.append(
+            {
+                "id": str(t.get("id") or f"topic_{idx}").strip(),
+                "topic_name": topic_name,
+                "core_question": str(t.get("core_question") or "").strip(),
+                "include_terms": _normalize_str_list(t.get("include_terms")),
+                "exclude_terms": _normalize_str_list(t.get("exclude_terms")),
+                "context_pref": str(t.get("context_pref") or "").strip(),
+                "method_pref": _normalize_str_list(t.get("method_pref")),
+                "priority": str(t.get("priority") or "normal").strip().lower(),
+                "screening_rubric": str(t.get("screening_rubric") or "").strip(),
+            }
+        )
+    cfg["topics"] = norm_topics
+    return cfg
+
+
+def score_candidate_against_topics(item, topics):
+    """一级零成本粗筛与加权：基于标题 + 摘要（大小写不敏感）评估候选文献与定制选题的匹配度。"""
+    if isinstance(topics, dict):
+        topics = topics.get("topics") or []
+    if not topics:
+        return {
+            "matched_topics": [],
+            "matched_terms": [],
+            "topic_score": 0.0,
+            "excluded_all": False,
+        }
+
+    haystack = f"{item.get('title') or ''} {item.get('abstract') or ''}".lower()
+    matched_topics = []
+    matched_terms = []
+    topic_score = 0.0
+    excluded_count = 0
+
+    for t in topics:
+        if not isinstance(t, dict):
+            continue
+        excl_terms = [x.lower() for x in (t.get("exclude_terms") or []) if x]
+        if any(term in haystack for term in excl_terms):
+            excluded_count += 1
+            continue
+
+        incl_terms = [x for x in (t.get("include_terms") or []) if x]
+        hits = [term for term in incl_terms if term.lower() in haystack]
+        if hits:
+            tname = str(t.get("topic_name") or "").strip()
+            if tname and tname not in matched_topics:
+                matched_topics.append(tname)
+            matched_terms.extend(hits)
+            is_must = str(t.get("priority") or "").strip().lower() == "must"
+            topic_score += (3.0 if is_must else 1.0) + len(hits) * (2.0 if is_must else 1.0)
+
+    valid_topic_cnt = sum(1 for t in topics if isinstance(t, dict) and str(t.get("topic_name") or "").strip())
+    excluded_all = bool(valid_topic_cnt > 0 and excluded_count == valid_topic_cnt and not matched_topics)
+    if excluded_all:
+        topic_score = -1.0
+
+    return {
+        "matched_topics": matched_topics,
+        "matched_terms": matched_terms,
+        "topic_score": topic_score,
+        "excluded_all": excluded_all,
+    }
+
+
+def build_whitelist_openalex_url(topic, lookback_days=21, per_page=10, ref_date=None):
+    """为单条定制选题构造跨刊白名单 OpenAlex 查询 URL（仅使用英文 include_terms）。"""
+    include_terms = topic.get("include_terms") or []
+    en_terms = [t.strip() for t in include_terms if isinstance(t, str) and re.search(r"[A-Za-z]", t)]
+    if not en_terms:
+        return ""
+    ref_d = ref_date or bj_now().date()
+    from_date = (ref_d - datetime.timedelta(days=max(1, int(lookback_days)))).isoformat()
+    issns = "|".join(EXPANDED_WHITELIST_ISSNS.keys())
+    search_q = " OR ".join(f'"{t}"' if " " in t else t for t in en_terms[:6])
+    params = urllib.parse.urlencode(
+        {
+            "filter": f"primary_location.source.issn:{issns},from_publication_date:{from_date}",
+            "search": search_q,
+            "sort": "publication_date:desc",
+            "per-page": str(max(1, int(per_page))),
+            "mailto": OA_MAILTO,
+        },
+        safe=":|,-",
+    )
+    return f"https://api.openalex.org/works?{params}"
+
+
+def fetch_topic_whitelist_candidates(topic_cfg, sent_keys):
+    """预留跨刊白名单补抓扩展接口：默认 expand_whitelist=False 时跳过，不发送额外网络请求。"""
+    if not topic_cfg or not topic_cfg.get("expand_whitelist"):
+        print("      跨刊白名单扩展未启用（已预留）")
+        return []
+
+    topics = topic_cfg.get("topics") or []
+    if not topics:
+        print("      跨刊白名单扩展未启用（无有效定制选题）")
+        return []
+
+    lookback_days = int(topic_cfg.get("whitelist_lookback_days") or 21)
+    max_per_topic = int(topic_cfg.get("max_whitelist_per_topic") or 4)
+    sent_set = set(sent_keys or [])
+    year = bj_now().year
+
+    def _fetch_one(topic):
+        url = build_whitelist_openalex_url(
+            topic, lookback_days=lookback_days, per_page=max(max_per_topic * 3, 12)
+        )
+        if not url:
+            return []
+        excl_terms = [x.lower() for x in (topic.get("exclude_terms") or []) if x]
+        collected = []
+        try:
+            data = http_get_json(url, timeout=25)
+            for w in data.get("results", []):
+                title = clean_html_text(w.get("title") or w.get("display_name") or "")
+                if not title or len(title) < 10 or SKIP_TITLE_PATTERNS.search(title):
+                    continue
+                authors = []
+                for au in (w.get("authorships") or [])[:5]:
+                    nm = ((au.get("author") or {}).get("display_name") or "").strip()
+                    if nm:
+                        authors.append(nm)
+                if not authors:
+                    continue
+                src = (w.get("primary_location") or {}).get("source") or {}
+                src_issns = src.get("issn") or ([src.get("issn_l")] if src.get("issn_l") else [])
+                j_name = src.get("display_name") or ""
+                j_abbr = j_name
+                cat = "mgmt"
+                matched_issn = (src.get("issn_l") or (src_issns[0] if src_issns else "") or "").upper()
+                for s_issn in src_issns:
+                    s_up = (s_issn or "").upper()
+                    if s_up in EXPANDED_WHITELIST_ISSNS:
+                        j_name, j_abbr, cat = EXPANDED_WHITELIST_ISSNS[s_up]
+                        matched_issn = s_up
+                        break
+                doi_url = (w.get("doi") or "").strip()
+                landing = ((w.get("primary_location") or {}).get("landing_page_url") or "").strip()
+                paper_url = doi_url or landing
+                if not paper_url:
+                    continue
+                pub_date = (w.get("publication_date") or "").strip() or f"{year}-01-01"
+                ym = pub_date[:7].replace("-", ".")
+                abstract = decode_openalex_abstract(w.get("abstract_inverted_index"))
+                haystack = f"{title} {abstract}".lower()
+                if any(term in haystack for term in excl_terms):
+                    continue
+                item = {
+                    "category": cat,
+                    "journal": j_name,
+                    "journal_abbr": j_abbr,
+                    "journal_issn": matched_issn,
+                    "source_label": f"{j_abbr} {ym}",
+                    "title": title,
+                    "authors": " · ".join(authors[:4]) + (" 等" if len(authors) > 4 else ""),
+                    "abstract": abstract,
+                    "url": paper_url,
+                    "doi": doi_url.replace("https://doi.org/", "") if doi_url.startswith("https://doi.org/") else paper_url,
+                    "date": pub_date,
+                    "from_whitelist": True,
+                }
+                if item_dedup_key(item) in sent_set:
+                    continue
+                collected.append(item)
+                if len(collected) >= max_per_topic:
+                    break
+        except Exception as exc:
+            print(f"[WARN] Whitelist OpenAlex fetch failed ({topic.get('id', 'topic')}): {exc}", file=sys.stderr)
+        return collected
+
+    merged = []
+    local_seen = set()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, len(topics))) as pool:
+        futs = [pool.submit(_fetch_one, t) for t in topics]
+        for fut in concurrent.futures.as_completed(futs):
+            for it in (fut.result() or []):
+                k = item_dedup_key(it)
+                if k and k not in local_seen and k not in sent_set:
+                    local_seen.add(k)
+                    merged.append(it)
+    return merged
 
 
 def bj_now():
@@ -401,7 +689,85 @@ def pull_remote_subscribers():
         return [], {}
 
 
-def fetch_all_candidates(sent_keys, custom_issn_map=None):
+def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic_cfg=None):
+    """去重、定制选题一级粗筛打分与保底入选（命中定制选题的文献优先排序并突破单刊上限）。"""
+    sent_set = set(sent_keys or [])
+    active_topics = (topic_cfg or {}).get("topics") or []
+
+    dedup = []
+    local_seen = set()
+    for it in all_items:
+        k = item_dedup_key(it)
+        if not k or k in sent_set or k in local_seen:
+            continue
+        local_seen.add(k)
+        item_copy = dict(it)
+        if active_topics:
+            score_info = score_candidate_against_topics(item_copy, active_topics)
+            item_copy["matched_topics"] = score_info["matched_topics"]
+            item_copy["topic_score"] = score_info["topic_score"]
+            item_copy["excluded_all"] = score_info["excluded_all"]
+            if item_copy.get("from_whitelist") and item_copy["excluded_all"]:
+                continue
+        else:
+            item_copy.setdefault("matched_topics", [])
+            item_copy.setdefault("topic_score", 0.0)
+            item_copy.setdefault("excluded_all", False)
+        dedup.append(item_copy)
+
+    custom_issns = set((custom_issn_map or {}).keys())
+    by_cat = {"econ_fin": [], "mgmt": [], "cn_top": [], "working_papers": []}
+    for it in dedup:
+        by_cat.setdefault(it["category"], []).append(it)
+    for cat in by_cat:
+        # 优先保留命中定制选题的高分文献，其次排除被全选题过滤的低优文献，再按自定义期刊/日期/摘要完整度倒序
+        by_cat[cat].sort(
+            key=lambda x: (
+                x.get("topic_score", 0.0) > 0,
+                x.get("topic_score", 0.0),
+                not x.get("excluded_all", False),
+                (x.get("journal_issn") or "") in custom_issns,
+                x.get("date") or "",
+                bool(x.get("abstract")),
+            ),
+            reverse=True,
+        )
+
+    selected_pool = []
+    for cat, cap in [("econ_fin", 12), ("mgmt", 14), ("cn_top", 10), ("working_papers", 10)]:
+        cat_picked = []
+        picked_keys = set()
+        per_j = {}
+
+        # 第一轮：命中定制选题（topic_score > 0）的论文直接进入保底候选池，突破单刊上限
+        for it in by_cat[cat]:
+            if it.get("topic_score", 0.0) > 0:
+                k = item_dedup_key(it)
+                cat_picked.append(it)
+                picked_keys.add(k)
+                j = it["journal_abbr"]
+                per_j[j] = per_j.get(j, 0) + 1
+
+        # 第二轮：常规候选补足至类别上限（遵守单刊上限）
+        for it in by_cat[cat]:
+            if len(cat_picked) >= cap:
+                break
+            k = item_dedup_key(it)
+            if k in picked_keys:
+                continue
+            j = it["journal_abbr"]
+            max_per_j = 5 if cat == "cn_top" else 3
+            if per_j.get(j, 0) >= max_per_j:
+                continue
+            per_j[j] = per_j.get(j, 0) + 1
+            cat_picked.append(it)
+            picked_keys.add(k)
+
+        selected_pool.extend(cat_picked)
+    return selected_pool
+
+
+def fetch_all_candidates(sent_keys, custom_issn_map=None, topic_cfg=None):
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         futs = [
             pool.submit(fetch_openalex_batch, ECON_FIN_ISSN_MAP, "econ_fin", 35),
@@ -420,40 +786,13 @@ def fetch_all_candidates(sent_keys, custom_issn_map=None):
             except Exception:
                 pass
 
-    sent_set = set(sent_keys or [])
-    dedup = []
-    local_seen = set()
-    for it in all_items:
-        k = item_dedup_key(it)
-        if not k or k in sent_set or k in local_seen:
-            continue
-        local_seen.add(k)
-        dedup.append(it)
+    whitelist_items = fetch_topic_whitelist_candidates(topic_cfg or _empty_topics_config(), sent_keys)
+    if whitelist_items:
+        all_items.extend(whitelist_items)
 
-    custom_issns = set((custom_issn_map or {}).keys())
-    by_cat = {"econ_fin": [], "mgmt": [], "cn_top": [], "working_papers": []}
-    for it in dedup:
-        by_cat.setdefault(it["category"], []).append(it)
-    for cat in by_cat:
-        # 优先保留用户自定义加追的期刊，其次按日期和摘要完整性倒序
-        by_cat[cat].sort(
-            key=lambda x: ((x.get("journal_issn") or "") in custom_issns, x.get("date") or "", bool(x.get("abstract"))),
-            reverse=True,
-        )
-
-    selected_pool = []
-    for cat, cap in [("econ_fin", 12), ("mgmt", 14), ("cn_top", 10), ("working_papers", 10)]:
-        per_j = {}
-        for it in by_cat[cat]:
-            j = it["journal_abbr"]
-            max_per_j = 5 if cat == "cn_top" else 3
-            if per_j.get(j, 0) >= max_per_j:
-                continue
-            per_j[j] = per_j.get(j, 0) + 1
-            selected_pool.append(it)
-            if sum(1 for x in selected_pool if x["category"] == cat) >= cap:
-                break
-    return selected_pool
+    return select_and_rank_candidates(
+        all_items, sent_keys, custom_issn_map=custom_issn_map, topic_cfg=topic_cfg
+    )
 
 
 def format_weekday_zh(dt):
@@ -528,37 +867,109 @@ def extract_json_object(text):
     return json.loads(text)
 
 
-def build_prompts(candidates, dt, issue_num):
+def build_prompts(candidates, dt, issue_num, topic_cfg=None):
     date_g = f"{dt.year}年{dt.month}月{dt.day}日"
     date_iso = dt.strftime("%Y-%m-%d")
     weekday = format_weekday_zh(dt)
 
     theme_desc = "\n".join(f"- `{k}`: {v['desc']}" for k, v in ILLUSTRATION_THEMES.items())
 
+    cat_counts = {"econ_fin": 0, "mgmt": 0, "cn_top": 0, "working_papers": 0}
+    for c in candidates:
+        if c.get("category") in cat_counts:
+            cat_counts[c["category"]] += 1
+    empty_cats = [k for k, v in cat_counts.items() if v == 0]
+    cat_summary = (
+        f"econ_fin={cat_counts['econ_fin']} 篇, mgmt={cat_counts['mgmt']} 篇, "
+        f"cn_top={cat_counts['cn_top']} 篇, working_papers={cat_counts['working_papers']} 篇"
+    )
+    if empty_cats:
+        empty_cat_rule = (
+            f"注意：今日以下类别真实候选为 0：{', '.join(empty_cats)}。"
+            "候选为 0 的类别严禁编造任何占位条目（严禁输出「暂缺」「无新增」「占位」「待补充」等伪造记录）！"
+            "空出的 leads 席位请优先分配给命中定制选题的高价值论文，或分配给其余有真实候选的类别。"
+        )
+    else:
+        empty_cat_rule = (
+            "严禁编造任何「暂缺 / 无新增 / 占位 / 待补充」等占位条目；每条入选文献必须严格对应下方真实候选。"
+        )
+
+    active_topics = (topic_cfg or {}).get("topics") or []
+    topic_matched_cand_cnt = sum(1 for c in candidates if c.get("matched_topics"))
+    if active_topics:
+        topic_lines = []
+        for idx_t, t in enumerate(active_topics, 1):
+            m_pref = " / ".join(t.get("method_pref") or []) or "不限"
+            ctx = t.get("context_pref") or "不限"
+            topic_lines.append(
+                f"{idx_t}. 选题名称：`{t['topic_name']}`（priority={t.get('priority', 'normal')}）\n"
+                f"   - 核心追问（core_question）：{t.get('core_question') or '无'}\n"
+                f"   - 情境与方法偏好：{ctx} ｜ {m_pref}\n"
+                f"   - 筛选标尺（screening_rubric）：{t.get('screening_rubric') or '无'}"
+            )
+        topic_block = (
+            "\n【读者苏格拉底定制选题（已启用）】\n"
+            + "\n".join(topic_lines)
+            + "\n定制选题编排与标注要求：\n"
+            "- 在候选允许时（当前一级粗筛命中候选 "
+            f"{topic_matched_cand_cnt} 篇），至少锁定 1 篇命中定制选题的高质量论文进入 `leads` 重点精读，其余版面保持全经管大盘均衡；\n"
+            "- 对每篇入选的 `leads` 和 `briefs`，均须输出 `matched_topics`（字符串数组，须与上述 `选题名称` 逐字一致；未命中则输出 `[]`）"
+            "与 `relevance_note`（命中时 20–45 字，具体说明论文与该选题 `core_question` 的关联角度，严禁捏造原摘要未出现的数字；未命中输出 `\"\"`）；\n"
+            "- 命中定制选题的 `leads` 精读，其 `socratic_questions` 须优先围绕用户 `core_question` 展开深度批判或延伸追问。\n"
+        )
+        topic_field_hint_lead = (
+            "   - matched_topics（命中的定制选题名称数组，须与上方配置一致；未命中填 []）\n"
+            "   - relevance_note（命中定制选题时填 20–45 字关联说明，不捏造数字；未命中填 \"\"）\n"
+        )
+        topic_field_hint_brief = (
+            "   - matched_topics（命中的定制选题名称数组，须与上方配置一致；未命中填 []）\n"
+            "   - relevance_note（命中定制选题时填 20–45 字关联说明；未命中填 \"\"）\n"
+        )
+    else:
+        topic_block = ""
+        topic_field_hint_lead = ""
+        topic_field_hint_brief = ""
+
     cand_lines = []
     for idx, c in enumerate(candidates, 1):
         abs_snip = (c.get("abstract") or "（原摘要未公开，请仅依据标题与期刊领域客观提炼研究议题，严禁捏造具体数字）")[:480]
+        extra_meta = ""
+        if c.get("matched_topics"):
+            extra_meta += f" | matched_topics={', '.join(c['matched_topics'])}"
+        if c.get("from_whitelist"):
+            extra_meta += " | source_type=whitelist"
         cand_lines.append(
             f"[{idx}] cat={c['category']} | source={c['source_label']} | journal={c['journal']} | "
-            f"date={c['date']} | authors={c['authors']} | url={c['url']}\n"
+            f"date={c['date']} | authors={c['authors']} | url={c['url']}{extra_meta}\n"
             f"    title: {c['title']}\n"
             f"    abstract: {abs_snip}"
         )
+
+    target_max = min(16, len(candidates))
+    target_min = min(14, len(candidates))
+    lead_target = min(3, len(candidates))
+    brief_min = max(0, target_min - lead_target)
+    brief_max = max(0, target_max - lead_target)
 
     system_prompt = (
         "你是资深经管学术报刊总编辑，负责将真实抓取的最新经管顶刊与 NBER 论文编译为「学术快报 v4.1 老报纸全经管均衡版」JSON。\n"
         "严格要求：\n"
         "1. 只能从用户提供的候选文献中挑选，严禁捏造任何论文标题、作者、期刊、URL 或摘要中未出现的定量数字！\n"
-        "2. 每篇入选文献必须原样保留候选列表中的 `url` 字段。\n"
-        "3. 严格输出单个合法 JSON 对象，不要输出任何额外解释文字。"
+        "2. 若某个学科大类今日候选为 0，严禁编造「暂缺 / 无新增 / 占位」等伪造条目。\n"
+        "3. 每篇入选文献必须原样保留候选列表中的 `url` 字段。\n"
+        "4. 严格输出单个合法 JSON 对象，不要输出任何额外解释文字。"
     )
 
     user_prompt = f"""请基于以下真实抓取的最新经管顶刊与工作论文候选列表，为 {date_g}（第 {issue_num:03d} 期）编排一期「全经管均衡」学术快报 JSON。
 
+【今日四类真实候选分布】
+{cat_summary}
+{empty_cat_rule}
+{topic_block}
 【硬性编排规范】
-1. 总共精选 14–16 篇文献（3 篇 `leads` + 11–13 篇 `briefs`），均衡覆盖 4 类：`econ_fin`（英文经济/金融）、`mgmt`（英文管理学）、`cn_top`（中文经管顶刊）、`working_papers`（NBER）。同一文献不得重复入选。
-2. `leads` 必须正好 3 篇（英文经济/金融 + 英文管理学 + 中文顶刊各 1 篇），每篇含：
-   - category（"英文·经济" / "英文·金融" / "英文·管理" / "中文·经济" / "中文·管理"）
+1. 总共精选 {target_min}–{target_max} 篇真实文献（{lead_target} 篇 `leads` + {brief_min}–{brief_max} 篇 `briefs`），在有候选的类别间尽量均衡覆盖 4 类：`econ_fin`（英文经济/金融）、`mgmt`（英文管理学）、`cn_top`（中文经管顶刊）、`working_papers`（NBER）。同一文献不得重复入选。
+2. `leads` 共 {lead_target} 篇（若四类均有候选，优先英文经济/金融 + 英文管理学 + 中文顶刊各 1 篇；若某类候选为 0，空出席位优先分配给命中定制选题的高价值论文或其余有候选类别），每篇含：
+   - category（"英文·经济" / "英文·金融" / "英文·管理" / "中文·经济" / "中文·管理" / "工作论文·NBER"）
    - title_zh（准确雅致的中文标题，12–22字）
    - title_en（英文原题；中文论文填 ""）
    - authors（作者）
@@ -569,8 +980,9 @@ def build_prompts(candidates, dt, issue_num):
    - finding（核心发现，45–75字；严禁捏造原摘要未出现的数字）
    - implication（边际贡献或学术启示，30–48字）
    - keywords（3个简短中文关键词）
-3. `briefs` 收录其余 11–13 篇，每条含：
-   - category（必须是 "econ_fin" / "mgmt" / "cn_top" / "working_papers" 之一）
+   - socratic_questions（1–2 个苏格拉底式批判/延伸追问字符串数组，每题 24–55 字，聚焦识别假设边界、中国/异质情境外推失效点、竞争性机制或可延伸研究切入点）
+{topic_field_hint_lead}3. `briefs` 收录其余 {brief_min}–{brief_max} 篇，每条含：
+   - category（必须是 "econ_fin" / "mgmt" / "cn_top" / "working_papers" 之一，且须与原候选 cat 一致）
    - title_zh（中文标题，10–22字）
    - title_en（英文原题；中文论文填 ""）
    - authors（简短作者）
@@ -578,7 +990,7 @@ def build_prompts(candidates, dt, issue_num):
    - tags（2个方法或主题标签）
    - takeaway（28–44字核心发现或研究要点）
    - url（原样复制候选 url）
-4. 头条与中栏：
+{topic_field_hint_brief}4. 头条与中栏：
    - `headline`：提炼当日真实核心学术议题，**严格 12–16 个汉字**，禁用空洞套话。
    - `headline_sub`：22–34 字副题。
    - `hero_theme`：从以下 4 个键名中选最契合当日头条的 1 个：
@@ -603,58 +1015,156 @@ def build_prompts(candidates, dt, issue_num):
     return system_prompt, user_prompt
 
 
-def sanitize_and_finalize(data, candidates, dt, issue_num):
-    valid_urls = {c["url"] for c in candidates if c.get("url")}
-    url_by_title = {c["title"].lower(): c["url"] for c in candidates if c.get("title") and c.get("url")}
+def sanitize_and_finalize(data, candidates, dt, issue_num, topic_cfg=None):
+    valid_urls = {c["url"].strip() for c in candidates if c.get("url")}
+    url_by_title = {}
+    cand_by_url = {}
+    for c in candidates:
+        u = (c.get("url") or "").strip()
+        if not u:
+            continue
+        cand_by_url[u] = c
+        t_raw = (c.get("title") or "").strip().lower()
+        if t_raw:
+            url_by_title[t_raw] = u
 
-    def fix_url(item):
+    active_topic_names = [
+        str(t.get("topic_name") or "").strip()
+        for t in ((topic_cfg or {}).get("topics") or [])
+        if isinstance(t, dict) and str(t.get("topic_name") or "").strip()
+    ]
+    active_topic_set = set(active_topic_names)
+
+    def resolve_valid_url(item):
         u = (item.get("url") or "").strip()
         if u in valid_urls:
             return u
-        te = (item.get("title_en") or item.get("title_zh") or "").strip().lower()
-        if te in url_by_title:
-            return url_by_title[te]
-        return u if u.startswith("http") else "https://www.nber.org/papers"
+        for key in ("title_en", "title_zh", "title"):
+            t = (item.get(key) or "").strip().lower()
+            if t and t in url_by_title:
+                return url_by_title[t]
+        return None
 
-    leads = (data.get("leads") or [])[:3]
-    briefs = (data.get("briefs") or [])[:14]
+    def is_placeholder_item(item):
+        t_zh = (item.get("title_zh") or item.get("title") or "").strip()
+        if not t_zh:
+            return True
+        if PLACEHOLDER_TITLE_PATTERNS.search(t_zh):
+            return True
+        for k in ("source", "authors"):
+            v = str(item.get(k) or "")
+            if PLACEHOLDER_TITLE_PATTERNS.search(v):
+                return True
+        return False
 
-    cand_by_url = {c["url"]: c for c in candidates if c.get("url")}
-    for ld in leads:
-        ld["url"] = fix_url(ld)
+    def normalize_matched_topics(item):
+        if not active_topic_set:
+            return []
+        raw = item.get("matched_topics")
+        if isinstance(raw, str):
+            raw_list = [x.strip() for x in re.split(r"[,，;；]+", raw) if x.strip()]
+        elif isinstance(raw, list):
+            raw_list = [str(x).strip() for x in raw if x is not None and str(x).strip()]
+        else:
+            raw_list = []
+        out = []
+        for name in raw_list:
+            if name in active_topic_set and name not in out:
+                out.append(name)
+        return out
+
+    def normalize_socratic_questions(item):
+        raw = item.get("socratic_questions")
+        if isinstance(raw, str):
+            raw_list = [raw.strip()] if raw.strip() else []
+        elif isinstance(raw, list):
+            raw_list = [str(x).strip() for x in raw if x is not None and str(x).strip()]
+        else:
+            raw_list = []
+        out = []
+        for q in raw_list:
+            if q and q not in out:
+                out.append(q)
+            if len(out) >= 2:
+                break
+        return out
+
+    used_urls = set()
+    leads = []
+    for raw_ld in (data.get("leads") or []):
+        if len(leads) >= 3 or not isinstance(raw_ld, dict):
+            continue
+        if is_placeholder_item(raw_ld):
+            continue
+        resolved_url = resolve_valid_url(raw_ld)
+        if not resolved_url or resolved_url in used_urls:
+            continue
+        used_urls.add(resolved_url)
+        ld = dict(raw_ld)
+        ld["url"] = resolved_url
         ld["keywords"] = (ld.get("keywords") or ["经管前沿"])[:3]
-        src_c = cand_by_url.get(ld["url"])
+        src_c = cand_by_url.get(resolved_url)
         if src_c:
             ld["journal_issn"] = src_c.get("journal_issn", "")
             ld["journal_name"] = src_c.get("journal", "")
+        mt = normalize_matched_topics(ld)
+        ld["matched_topics"] = mt
+        ld["relevance_note"] = str(ld.get("relevance_note") or "").strip()[:120] if mt else ""
+        ld["socratic_questions"] = normalize_socratic_questions(ld)
+        leads.append(ld)
 
-    for br in briefs:
-        br["url"] = fix_url(br)
-        if br.get("category") not in ("econ_fin", "mgmt", "cn_top", "working_papers"):
+    briefs = []
+    for raw_br in (data.get("briefs") or []):
+        if len(briefs) >= 14 or not isinstance(raw_br, dict):
+            continue
+        if is_placeholder_item(raw_br):
+            continue
+        resolved_url = resolve_valid_url(raw_br)
+        if not resolved_url or resolved_url in used_urls:
+            continue
+        used_urls.add(resolved_url)
+        br = dict(raw_br)
+        br["url"] = resolved_url
+        src_c = cand_by_url.get(resolved_url)
+        if src_c and src_c.get("category") in ("econ_fin", "mgmt", "cn_top", "working_papers"):
+            br["category"] = src_c["category"]
+        elif br.get("category") not in ("econ_fin", "mgmt", "cn_top", "working_papers"):
             br["category"] = "econ_fin"
         br["tags"] = (br.get("tags") or ["实证研究"])[:2]
-        src_c = cand_by_url.get(br["url"])
         if src_c:
             br["journal_issn"] = src_c.get("journal_issn", "")
             br["journal_name"] = src_c.get("journal", "")
+        mt = normalize_matched_topics(br)
+        br["matched_topics"] = mt
+        br["relevance_note"] = str(br.get("relevance_note") or "").strip()[:120] if mt else ""
+        briefs.append(br)
 
     counts = {"econ_fin": 0, "mgmt": 0, "cn_top": 0, "working_papers": 0}
     journals = set()
+    topic_matched_urls = set()
     for ld in leads:
-        cat_txt = ld.get("category") or ""
-        if "管理" in cat_txt and "中文" not in cat_txt:
-            counts["mgmt"] += 1
-        elif "中文" in cat_txt:
-            counts["cn_top"] += 1
-        elif "工作" in cat_txt or "NBER" in (ld.get("source") or ""):
-            counts["working_papers"] += 1
+        src_c = cand_by_url.get(ld["url"])
+        if src_c and src_c.get("category") in counts:
+            counts[src_c["category"]] += 1
         else:
-            counts["econ_fin"] += 1
+            cat_txt = ld.get("category") or ""
+            if "管理" in cat_txt and "中文" not in cat_txt:
+                counts["mgmt"] += 1
+            elif "中文" in cat_txt:
+                counts["cn_top"] += 1
+            elif "工作" in cat_txt or "NBER" in (ld.get("source") or ""):
+                counts["working_papers"] += 1
+            else:
+                counts["econ_fin"] += 1
         journals.add((ld.get("source") or "").split("·")[0].strip())
+        if ld.get("matched_topics"):
+            topic_matched_urls.add(ld["url"])
 
     for br in briefs:
         counts[br["category"]] += 1
         journals.add((br.get("source") or "").split()[0].strip())
+        if br.get("matched_topics"):
+            topic_matched_urls.add(br["url"])
 
     total = len(leads) + len(briefs)
     journals.discard("")
@@ -669,21 +1179,39 @@ def sanitize_and_finalize(data, candidates, dt, issue_num):
     if len(hero_caption) > 25:
         hero_caption = theme_info["default_caption"]
 
-    chart = data.get("chart") or {}
+    chart = dict(data.get("chart") or {})
     bars = [b for b in (chart.get("bars") or []) if isinstance(b, dict) and b.get("label") and int(b.get("count", 0)) > 0][:5]
     if not bars:
-        bars = [
-            {"label": "经济与金融", "count": max(1, counts["econ_fin"])},
-            {"label": "组织与管理", "count": max(1, counts["mgmt"])},
-            {"label": "中文经管前沿", "count": max(1, counts["cn_top"])},
-            {"label": "工作论文速递", "count": max(1, counts["working_papers"])},
+        default_bars = [
+            {"label": "经济与金融", "count": counts["econ_fin"]},
+            {"label": "组织与管理", "count": counts["mgmt"]},
+            {"label": "中文经管前沿", "count": counts["cn_top"]},
+            {"label": "工作论文速递", "count": counts["working_papers"]},
         ]
+        bars = [b for b in default_bars if b["count"] > 0]
+        if not bars:
+            bars = [{"label": "经济与金融", "count": 1}]
     else:
-        for b in bars:
-            b["count"] = int(b["count"])
-        diff = total - sum(b["count"] for b in bars)
-        if diff != 0:
-            bars[0]["count"] = max(1, bars[0]["count"] + diff)
+        bars = [{"label": str(b["label"]), "count": int(b["count"])} for b in bars]
+        if total > 0:
+            diff = total - sum(b["count"] for b in bars)
+            if diff > 0:
+                bars[0]["count"] += diff
+            elif diff < 0:
+                rem = -diff
+                for b in sorted(bars, key=lambda x: x["count"], reverse=True):
+                    if rem <= 0:
+                        break
+                    can_cut = max(0, b["count"] - 1)
+                    cut = min(can_cut, rem)
+                    b["count"] -= cut
+                    rem -= cut
+                if rem > 0:
+                    while len(bars) > 1 and rem > 0:
+                        popped = bars.pop()
+                        rem -= popped["count"]
+                    if rem < 0:
+                        bars[0]["count"] += -rem
     chart["title"] = chart.get("title") or "本期经管议题分布"
     chart["caption"] = f"口径：当日精选之{len(journals)}种顶刊与工作论文（共{total}篇）"
     chart["bars"] = bars
@@ -709,6 +1237,8 @@ def sanitize_and_finalize(data, candidates, dt, issue_num):
             "mgmt": counts["mgmt"],
             "cn_top": counts["cn_top"],
             "working_papers": counts["working_papers"],
+            "topic_matched": len(topic_matched_urls),
+            "active_topics": active_topic_names,
         },
         "headline": (data.get("headline") or "经管顶刊前沿与实证新声").strip()[:18],
         "headline_sub": (data.get("headline_sub") or "").strip(),
@@ -750,22 +1280,34 @@ def main():
     issue_num = int(hist.get("last_issue", 4)) + 1
 
     print(f"[1/3] 正在从 OpenAlex / NBER RSS / 中文顶刊官网抓取最新文献 ({dt.strftime('%Y-%m-%d')})...")
+    topic_cfg = load_custom_topics()
+    if topic_cfg.get("topics"):
+        print(
+            f"      已加载定制选题配置：{len(topic_cfg['topics'])} 项"
+            f"（跨刊白名单：{'已启用' if topic_cfg.get('expand_whitelist') else '未启用/预留'}）"
+        )
     _, custom_issn_map = pull_remote_subscribers()
-    candidates = fetch_all_candidates(hist.get("sent_keys"), custom_issn_map=custom_issn_map)
+    candidates = fetch_all_candidates(
+        hist.get("sent_keys"), custom_issn_map=custom_issn_map, topic_cfg=topic_cfg
+    )
     cat_counts = {}
     for c in candidates:
         cat_counts[c["category"]] = cat_counts.get(c["category"], 0) + 1
-    print(f"      抓取到未推送候选文献 {len(candidates)} 篇：{cat_counts}")
+    topic_cand_hits = sum(1 for c in candidates if c.get("matched_topics"))
+    print(
+        f"      抓取到未推送候选文献 {len(candidates)} 篇：{cat_counts}"
+        + (f"（一级粗筛命中定制选题 {topic_cand_hits} 篇）" if topic_cfg.get("topics") else "")
+    )
 
     if len(candidates) < 3:
         print("NO_UPDATES: 今日无足够新增文献。")
         raise SystemExit(10)
 
     print(f"[2/3] 正在调用大模型 ({model} @ {base_url}) 生成全经管四维精读与报版内容...")
-    sys_prompt, user_prompt = build_prompts(candidates, dt, issue_num)
+    sys_prompt, user_prompt = build_prompts(candidates, dt, issue_num, topic_cfg=topic_cfg)
     raw_text = call_llm(base_url, api_key, model, sys_prompt, user_prompt)
     parsed = extract_json_object(raw_text)
-    final_data = sanitize_and_finalize(parsed, candidates, dt, issue_num)
+    final_data = sanitize_and_finalize(parsed, candidates, dt, issue_num, topic_cfg=topic_cfg)
 
     with open(OUT_JSON, "w", encoding="utf-8") as fh:
         json.dump(final_data, fh, ensure_ascii=False, indent=2)
@@ -776,11 +1318,12 @@ def main():
         save_history(hist, new_keys, final_data["date_iso"], issue_num)
 
     st = final_data["stats"]
+    topic_info_str = f" | 选题命中={st.get('topic_matched', 0)}" if st.get("active_topics") else ""
     print(
         f"[3/3] 已写入 {OUT_JSON} | {final_data['issue']} | 头条：《{final_data['headline']}》 | "
         f"共 {st['total']} 篇 / {st['journals_updated']} 种刊物 "
-        f"(经金{st['econ_fin']}/管理{st['mgmt']}/中文{st['cn_top']}/WP{st['working_papers']}) | "
-        f"插画={final_data['hero_img'] or '矢量兜底'}"
+        f"(经金{st['econ_fin']}/管理{st['mgmt']}/中文{st['cn_top']}/WP{st['working_papers']})"
+        f"{topic_info_str} | 插画={final_data['hero_img'] or '矢量兜底'}"
     )
 
 
