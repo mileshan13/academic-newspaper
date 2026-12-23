@@ -1,103 +1,224 @@
 {
-  "date_g": "2026年12月22日",
-  "date_iso": "2026-12-22",
-  "weekday": "星期二 · 丙午年仲冬",
-  "issue": "第 018 期",
+  "date_g": "2026年12月23日",
+  "date_iso": "2026-12-23",
+  "weekday": "星期三 · 丙午年仲冬",
+  "issue": "第 019 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 3,
-    "journals_updated": 2,
-    "econ_fin": 0,
-    "mgmt": 0,
+    "total": 10,
+    "journals_updated": 6,
+    "econ_fin": 2,
+    "mgmt": 5,
     "cn_top": 0,
     "working_papers": 3
   },
-  "headline": "许可改革与知识扩散",
-  "headline_sub": "从能源基建市场定价到期刊网络与医保中介选择",
-  "hero_img": "illustrations/macro_industry.jpg",
-  "hero_caption": "图：能源许可改革牵动市场与气候（复古铜版画）",
+  "headline": "算法信任与货币政策传导",
+  "headline_sub": "从算法反馈不对称到影子银行服务资产，重估决策与信用扩张的微观基础",
+  "hero_img": "illustrations/ai_tech.jpg",
+  "hero_caption": "图：算法天平与信贷齿轮交错（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "市场为能源改革标价",
-      "body": "许可改革并不只关乎审批速度，也牵动能源供应链上的收益分配。Meng与Rudik借助预测市场和股票价格，把投资者对政策的预期转化为识别受益者与受损者的线索。由于改革范围宽、环节多，其净能源与气候后果仍需谨慎评估，市场价格提供的是一种预期证据，而非最终结论。"
+      "title": "智能决策转向信任机制",
+      "body": "本期管理学研究把算法议题从能力竞赛推向组织使用过程。胰岛素剂量决策显示，同样犯错后，人们对算法信心下降更快；机器学习创业案例则提示，训练数据等技术属性会约束企业探索。二者共同说明，智能系统的价值不仅取决于性能，也取决于反馈学习与成长路径。"
     },
     {
-      "title": "知识传播依赖期刊分工",
-      "body": "新思想来自既有观念的组合，知识能否抵达会使用它的人，因而关系到增长。Ductor、Fafchamps、Goyal与Guo考察一九七〇至二〇二二年六学科约二百万篇文章的引文网络，围绕综合期刊与专业期刊的角色提出五项新事实，把期刊置于知识扩散机制之中，而非仅视为成果载体。"
+      "title": "金融与劳动传导重估",
+      "body": "金融与劳动研究同步打开政策传导的资产负债表和时间维度。影子银行的抵押贷款服务资产可对冲利率冲击，使服务敞口较大机构在紧缩后维持放贷；动态劳动框架则以技能异质性、调整摩擦和买方垄断解释替代弹性的长短差异，提示政策评估须兼顾机构缓冲与分配后果。"
     },
     {
-      "title": "中介帮助亦可能引导",
-      "body": "消费者借助代理人作出选择时，帮助与引导往往同时存在。McCarthy和Saltzman以加州《平价医疗法案》交易平台自二〇一四年起的投保总体数据，研究健康保险中的决策协助及企业对代理人行为的影响。核心不只是选了何种保险，更是这些影响如何改变市场效率与消费者福利。"
+      "title": "感知偏见进入因果识别",
+      "body": "从新闻不确定性与统计测度分化，到专家评委偏见的人际传递，决策者感知成为理解经济行为的关键。共同持股研究借州级法律变化识别信息摩擦，开关实验则直面时间遗留偏误；这些成果相互呼应，要求实证研究同时处理主观认知、社会互动与识别设计。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "能源与许可",
+        "label": "算法与组织",
+        "count": 4
+      },
+      {
+        "label": "宏观与金融",
+        "count": 2
+      },
+      {
+        "label": "保险与不确定性",
+        "count": 2
+      },
+      {
+        "label": "专家判断",
         "count": 1
       },
       {
-        "label": "知识与增长",
-        "count": 1
-      },
-      {
-        "label": "医保与中介",
+        "label": "实验方法",
         "count": 1
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之2种顶刊与工作论文（共3篇）"
+    "caption": "口径：当日精选之6种顶刊与工作论文（共10篇）"
   },
   "leads": [
     {
-      "category": "英文·经济",
-      "title_zh": "美国许可改革谁将受益",
-      "title_en": "Who Benefits from U.S. Permitting Reform?",
-      "authors": "Kyle C. Meng · Ivan Rudik",
-      "source": "NBER Working Papers · 2026年12月",
-      "url": "https://www.nber.org/papers/w36147#fromrss",
-      "question": "联邦许可全面改革将如何改变美国能源基础设施、产业链收益与气候后果？",
-      "method": "利用预测市场与股票价格所反映的预期，估计改革在能源供应链各环节的影响。",
-      "finding": "研究以市场价格揭示改革预期，识别美国上市企业中的受益者与受损者，为判断这项宽泛而复杂的改革能否加速能源建设及其净能源与气候后果提供证据。",
-      "implication": "将政策预期转化为可观察的市场反应，为评估能源许可改革的分配效应提供路径。",
+      "category": "英文·管理",
+      "title_zh": "算法厌恶再探：反馈不对称的实证",
+      "title_en": "Revisiting the Cause of Algorithm Aversion: Algorithm Feedback Asymmetry in the Field and Lab",
+      "authors": "Wilson Lin · Song‐Hee Kim · Jordan D. Tong",
+      "source": "Management Science · 2026年12月",
+      "url": "https://doi.org/10.1287/mnsc.2025.01338",
+      "question": "人们为何在算法表现更优时仍回避算法，反馈不对称能否解释这一现象？",
+      "method": "结合逾221,000次胰岛素剂量决策的田野数据与实验，检验犯错后信心变化。",
+      "finding": "研究将算法厌恶置于反馈不对称框架下：面对同样错误，人们对算法的信心下降快于对自身判断的信心；田野与实验相互印证，为理解人机决策差异提供证据。",
+      "implication": "将算法采纳问题从单纯准确率比较推进到反馈学习机制，为医疗与平台场景的人机协同设计提供依据。",
       "keywords": [
-        "许可改革",
-        "能源基建",
-        "市场预期"
+        "算法厌恶",
+        "反馈不对称",
+        "人机决策"
       ],
-      "journal_issn": "",
-      "journal_name": "NBER Working Papers"
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
+    },
+    {
+      "category": "英文·金融",
+      "title_zh": "以服务促放贷：影子银行传导",
+      "title_en": "Lending by Servicing: Monetary Policy Transmission through Shadow Banks",
+      "authors": "Isha Agarwal · Malin Hu · Raluca A. Roman · Keling Zheng",
+      "source": "Review of Financial Studies · 2026年12月",
+      "url": "https://doi.org/10.1093/rfs/hhag111",
+      "question": "抵押贷款服务资产如何改变影子银行对货币政策紧缩的融资与放贷反应？",
+      "method": "构建以抵押贷款服务为核心的传导框架，比较不同服务敞口影子银行的融资与信贷。",
+      "finding": "利率上升降低提前还款，提升服务资产抵押价值与服务现金流，形成对利率冲击的自然对冲；服务敞口更大的影子银行因而能获得更多资金，并在货币紧缩后维持放贷。",
+      "implication": "把贷款服务纳入货币政策传导机制，揭示非银机构资产负债表缓冲紧缩冲击的新路径。",
+      "keywords": [
+        "影子银行",
+        "贷款服务",
+        "政策传导"
+      ],
+      "journal_issn": "0893-9454",
+      "journal_name": "Review of Financial Studies"
+    },
+    {
+      "category": "英文·经济",
+      "title_zh": "劳动力市场政策的宏观动态",
+      "title_en": "The Macroeconomic Dynamics of Labor Market Policies",
+      "authors": "Erik G. Hurst · Patrick J. Kehoe · Elena Pastorino · Thomas Winberry",
+      "source": "Journal of Political Economy · 2026年12月",
+      "url": "https://doi.org/10.1086/743915",
+      "question": "劳动者异质性与企业买方垄断如何共同塑造劳动政策的动态分配效应？",
+      "method": "建立含劳动者异质性、腻子黏土调整摩擦与企业买方垄断的动态宏观框架。",
+      "finding": "该框架调和了投入替代弹性短期较低、长期较高的张力，尤其适用于同学历组内不同技能劳动者，并据此评估再分配等劳动市场政策随时间展开的分配影响。",
+      "implication": "将技能差异、调整摩擦与买方垄断纳入统一动态分析，为劳动政策评估提供跨期分配视角。",
+      "keywords": [
+        "劳动政策",
+        "买方垄断",
+        "分配效应"
+      ],
+      "journal_issn": "0022-3808",
+      "journal_name": "Journal of Political Economy"
     }
   ],
   "briefs": [
     {
+      "category": "mgmt",
+      "title_zh": "几何混合下的开关实验",
+      "title_en": "Switchback Experiments Under Geometric Mixing",
+      "authors": "Yu‐Chen Hu · Stefan Wager",
+      "source": "Management Science · 2026年12月",
+      "tags": [
+        "实验设计",
+        "时间遗留效应"
+      ],
+      "takeaway": "在几何速率混合的马尔可夫系统中，标准开关设计虽能应对跨单元溢出，却易受时间遗留造成的偏误。",
+      "url": "https://doi.org/10.1287/mnsc.2024.05538",
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "知识保护会催生共同持股吗",
+      "title_en": "Does Knowledge Protection Spur Common Ownership?",
+      "authors": "Jiaying Li · Jiajun Tao",
+      "source": "Management Science · 2026年12月",
+      "tags": [
+        "双重差分",
+        "共同持股"
+      ],
+      "takeaway": "州级商业秘密保护限制知识型员工流动，信息摩擦显著提高共同持股，人力资本依赖较高行业更明显。",
+      "url": "https://doi.org/10.1287/mnsc.2025.00184",
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "机器学习企业的成长路径",
+      "title_en": "Growth Paths in Early Machine Learning Ventures: Technical Configuration and Competitive Advantage Over Time",
+      "authors": "Jack Lewis Fraser · Pınar Özcan",
+      "source": "Organization Science · 2026年12月",
+      "tags": [
+        "多案例研究",
+        "技术配置"
+      ],
+      "takeaway": "追踪六家加速器内早期机器学习企业的归纳研究显示，技术属性会约束其专业化与探索阶段。",
+      "url": "https://doi.org/10.1287/orsc.2022.17147",
+      "journal_issn": "1047-7039",
+      "journal_name": "Organization Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "党派媒体如何塑造总裁声名",
+      "title_en": "Wrongdoers or Saviors? Chief Executive Officer (CEO) Activism, Media Partisanship, and the Media’s Construction of CEO Infamy and Celebrity",
+      "authors": "G. Alessandra Rizzi · Vilmos F. Misangyi",
+      "source": "Organization Science · 2026年12月",
+      "tags": [
+        "CEO行动主义",
+        "媒体叙事"
+      ],
+      "takeaway": "恶名并非名人的反面：媒体以简单情节将总裁塑为作恶者，而以复杂戏剧叙事塑为拯救者。",
+      "url": "https://doi.org/10.1287/orsc.2024.19062",
+      "journal_issn": "1047-7039",
+      "journal_name": "Organization Science"
+    },
+    {
       "category": "working_papers",
-      "title_zh": "学术期刊如何分享新知识",
-      "title_en": "On the Sharing of New Knowledge through Academic Journals",
-      "authors": "Lorenzo Ductor 等",
+      "title_zh": "三类医疗保险的差异影响",
+      "title_en": "Differential Impacts of Medicare, Medicaid, and Private Health Insurance",
+      "authors": "Marcus Dillender",
       "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "引文网络",
-        "知识扩散"
+        "行政数据",
+        "医疗保险"
       ],
-      "takeaway": "以六学科二百万篇论文引文网络，提炼综合与专业期刊在知识扩散中的五项新事实。",
-      "url": "https://www.nber.org/papers/w36148#fromrss",
+      "takeaway": "科罗拉多州医疗急救数据表明，联邦医保的医疗服务相对价值单位较私人保险高9.5%，较医疗补助高12.3%。",
+      "url": "https://www.nber.org/papers/w36150#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     },
     {
       "category": "working_papers",
-      "title_zh": "医保决策协助与引导",
-      "title_en": "Decision Assistance and Steering in Health Insurance",
-      "authors": "Ian McCarthy · Evan Saltzman",
+      "title_zh": "未实现不确定性的时代",
+      "title_en": "The Age of Unrealized Uncertainty",
+      "authors": "Francesco Bianchi · Sydney C. Ludvigson · Sai Ma · Zhi Quan (Bill) Shu",
       "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "医保选择",
-        "福利分析"
+        "不确定性",
+        "新闻测度"
       ],
-      "takeaway": "利用加州医保交易平台投保总体数据，考察决策协助与企业引导中介行为的市场福利效应。",
-      "url": "https://www.nber.org/papers/w36149#fromrss",
+      "takeaway": "全球金融危机以来，新闻不确定性在实际不确定性较低时仍高企，趋势上行且右偏加深，与统计测度分化。",
+      "url": "https://www.nber.org/papers/w36151#fromrss",
+      "journal_issn": "",
+      "journal_name": "NBER Working Papers"
+    },
+    {
+      "category": "working_papers",
+      "title_zh": "专家判断中偏见的人际传递",
+      "title_en": "The Interpersonal Transmission of Bias in Expert Judgement: Theory and Evidence",
+      "authors": "Filipe R. Campante · Davin Chor",
+      "source": "NBER Working Papers · 2026年12月",
+      "tags": [
+        "专家评议",
+        "从众激励"
+      ],
+      "takeaway": "跳台滑雪情境模型显示，评委权衡本国偏袒与偏离同侪成本，从众激励使偏见由内群体传向外群体。",
+      "url": "https://www.nber.org/papers/w36152#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     }
@@ -105,19 +226,19 @@
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "今日三篇工作论文各展其长：预测市场与股价读政策预期，二百万篇论文织引文网络，加州投保总体数据辨中介影响，方法皆随问题而设。"
+      "body": "开关实验在几何混合的马尔可夫系统中仍须警惕时间遗留偏误；商业秘密保护研究以州级法律变化实施双重差分，为信息摩擦与共同持股提供识别路径。"
     },
     {
       "title": "中国议题焦点",
-      "body": "候选文献未直接研究中国，但能源审批的分配效应、综合与专业期刊的知识分工，以及平台中介的协助与引导，仍可为本土制度分析提供参照。"
+      "body": "本期未收中文论文，中国议题宜作方法镜鉴：平台算法采纳可借鉴反馈不对称检验，非银信贷与员工流动研究亦可参照服务资产及信息摩擦框架。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "本期实时候选仅见三篇NBER新作，分别落在能源许可、知识扩散与健康保险；未见英文经管期刊及中文顶刊条目，版面据实从简，不作补足。"
+      "body": "JPE、RFS、Management Science与Organization Science同日报新，覆盖劳动政策、影子银行、算法信任、机器学习创业及总裁媒体声名，议题横跨宏微观。"
     },
     {
       "title": "编者案头记",
-      "body": "三篇文章像三扇小窗：窗外是厂房与电网，是论文之间的引路，也是投保时的犹疑。制度如何助人抵达更好的选择，值得慢慢追问。"
+      "body": "今日诸文最耐读处，在于把制度与技术还原为人之判断：算法因反馈而失信，评委因从众而传偏，新闻中的不确定性亦未必随实际波动退去。"
     }
   ],
   "out_png": "newspaper_today.png",
