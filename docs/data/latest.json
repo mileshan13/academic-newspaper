@@ -1,224 +1,161 @@
 {
-  "date_g": "2026年12月23日",
-  "date_iso": "2026-12-23",
-  "weekday": "星期三 · 丙午年仲冬",
-  "issue": "第 019 期",
+  "date_g": "2026年12月24日",
+  "date_iso": "2026-12-24",
+  "weekday": "星期四 · 丙午年仲冬",
+  "issue": "第 020 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 10,
-    "journals_updated": 6,
-    "econ_fin": 2,
-    "mgmt": 5,
+    "total": 6,
+    "journals_updated": 4,
+    "econ_fin": 3,
+    "mgmt": 0,
     "cn_top": 0,
     "working_papers": 3
   },
-  "headline": "算法信任与货币政策传导",
-  "headline_sub": "从算法反馈不对称到影子银行服务资产，重估决策与信用扩张的微观基础",
-  "hero_img": "illustrations/ai_tech.jpg",
-  "hero_caption": "图：算法天平与信贷齿轮交错（复古铜版画）",
+  "headline": "错配与传染交织市场新局",
+  "headline_sub": "从求职储蓄到主权承销，本期透视风险如何沿制度缝隙传导",
+  "hero_img": "illustrations/finance_capital.jpg",
+  "hero_caption": "图：旧港债券与求职人潮交错（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "智能决策转向信任机制",
-      "body": "本期管理学研究把算法议题从能力竞赛推向组织使用过程。胰岛素剂量决策显示，同样犯错后，人们对算法信心下降更快；机器学习创业案例则提示，训练数据等技术属性会约束企业探索。二者共同说明，智能系统的价值不仅取决于性能，也取决于反馈学习与成长路径。"
+      "title": "市场摩擦改写资源配置",
+      "body": "从预防性错配到劳动力市场行为检验，研究不再把竞争与匹配视作无摩擦背景。贫困劳动者为自我保险而放宽职位选择，雇主之间则可能呈现寡头或合谋；两条线索共同提示，评价工资与生产率，须同时观察求职约束和市场结构。"
     },
     {
-      "title": "金融与劳动传导重估",
-      "body": "金融与劳动研究同步打开政策传导的资产负债表和时间维度。影子银行的抵押贷款服务资产可对冲利率冲击，使服务敞口较大机构在紧缩后维持放贷；动态劳动框架则以技能异质性、调整摩擦和买方垄断解释替代弹性的长短差异，提示政策评估须兼顾机构缓冲与分配后果。"
+      "title": "金融网络潜藏声誉传染",
+      "body": "早期主权债券研究把承销商置于风险传播中心：违约损伤监督者声誉，并可能殃及其监督的其他证券。绿色转型论文则将目光转向投资者行动主义。前者追问共同中介如何扩散坏讯，后者关注股东参与如何塑造转型，治理与网络由此相接。"
     },
     {
-      "title": "感知偏见进入因果识别",
-      "body": "从新闻不确定性与统计测度分化，到专家评委偏见的人际传递，决策者感知成为理解经济行为的关键。共同持股研究借州级法律变化识别信息摩擦，开关实验则直面时间遗留偏误；这些成果相互呼应，要求实证研究同时处理主观认知、社会互动与识别设计。"
+      "title": "政策冲击落在真实生活",
+      "body": "同步退税研究显示，转移支付集中于供给调整昂贵的市场，可能化作价格溢价，且不同家庭暴露不一。智利学生主导停课则把教育中断从外加冲击转向集体行动。两项工作论文提醒，政策与抗议的代价，常在交易时点和求学经历中留下长影。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "算法与组织",
-        "count": 4
-      },
-      {
-        "label": "宏观与金融",
+        "label": "劳动与匹配",
         "count": 2
       },
       {
-        "label": "保险与不确定性",
+        "label": "金融与治理",
         "count": 2
       },
       {
-        "label": "专家判断",
+        "label": "财政与价格",
         "count": 1
       },
       {
-        "label": "实验方法",
+        "label": "教育与冲击",
         "count": 1
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之6种顶刊与工作论文（共10篇）"
+    "caption": "口径：当日精选之4种顶刊与工作论文（共6篇）"
   },
   "leads": [
     {
-      "category": "英文·管理",
-      "title_zh": "算法厌恶再探：反馈不对称的实证",
-      "title_en": "Revisiting the Cause of Algorithm Aversion: Algorithm Feedback Asymmetry in the Field and Lab",
-      "authors": "Wilson Lin · Song‐Hee Kim · Jordan D. Tong",
-      "source": "Management Science · 2026年12月",
-      "url": "https://doi.org/10.1287/mnsc.2025.01338",
-      "question": "人们为何在算法表现更优时仍回避算法，反馈不对称能否解释这一现象？",
-      "method": "结合逾221,000次胰岛素剂量决策的田野数据与实验，检验犯错后信心变化。",
-      "finding": "研究将算法厌恶置于反馈不对称框架下：面对同样错误，人们对算法的信心下降快于对自身判断的信心；田野与实验相互印证，为理解人机决策差异提供证据。",
-      "implication": "将算法采纳问题从单纯准确率比较推进到反馈学习机制，为医疗与平台场景的人机协同设计提供依据。",
+      "category": "英文·经济",
+      "title_zh": "预防性错配：贫困劳动者的求职折衷",
+      "title_en": "Precautionary Mismatch",
+      "authors": "Jincheng (Eric) Huang · Xincheng Qiu",
+      "source": "Review of Economic Studies · 2026年12月",
+      "url": "https://doi.org/10.1093/restud/rdag143",
+      "question": "贫困劳动者为何更易接受不匹配职位，这种预防性求职如何损耗整体劳动生产率？",
+      "method": "构建双边异质、搜寻摩擦与不完全市场模型，校准美国经济并分解错配的生产率损失。",
+      "finding": "较贫困劳动者与职位错配更甚；预防性储蓄动机促其更快退出失业、接受更广职位。错配使总劳动生产率约降百分之三，其中预防性错配约占五分之一。",
+      "implication": "将求职行为与自我保险相连，为失业保障缓解技能错配、改善配置效率提供结构依据。",
       "keywords": [
-        "算法厌恶",
-        "反馈不对称",
-        "人机决策"
+        "预防性储蓄",
+        "职位错配",
+        "劳动生产率"
       ],
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
+      "journal_issn": "0034-6527",
+      "journal_name": "Review of Economic Studies"
     },
     {
       "category": "英文·金融",
-      "title_zh": "以服务促放贷：影子银行传导",
-      "title_en": "Lending by Servicing: Monetary Policy Transmission through Shadow Banks",
-      "authors": "Isha Agarwal · Malin Hu · Raluca A. Roman · Keling Zheng",
-      "source": "Review of Financial Studies · 2026年12月",
-      "url": "https://doi.org/10.1093/rfs/hhag111",
-      "question": "抵押贷款服务资产如何改变影子银行对货币政策紧缩的融资与放贷反应？",
-      "method": "构建以抵押贷款服务为核心的传导框架，比较不同服务敞口影子银行的融资与信贷。",
-      "finding": "利率上升降低提前还款，提升服务资产抵押价值与服务现金流，形成对利率冲击的自然对冲；服务敞口更大的影子银行因而能获得更多资金，并在货币紧缩后维持放贷。",
-      "implication": "把贷款服务纳入货币政策传导机制，揭示非银机构资产负债表缓冲紧缩冲击的新路径。",
+      "title_zh": "投资者行动主义与绿色转型之路",
+      "title_en": "Investor activism and the green transition",
+      "authors": "Sebastian Gryglewicz · Simon Mayer · Erwan Morellec",
+      "source": "Journal of Financial Economics · 2026年12月",
+      "url": "https://doi.org/10.1016/j.jfineco.2026.104427",
+      "question": "投资者行动主义如何介入企业绿色转型，并影响治理压力与低碳决策之间的关系？",
+      "method": "围绕投资者行动主义与绿色转型提炼研究议题；原摘要未公开，不延伸具体数据、识别策略或效应。",
+      "finding": "论文将投资者行动主义置于绿色转型框架，关注外部治理力量与企业转型决策的联系；因原摘要未公开，具体机制、样本与结论仍待正文核验。",
+      "implication": "为理解股东参与能否转化为绿色治理动力提供新入口，也提示评价转型须辨明行动机制。",
       "keywords": [
-        "影子银行",
-        "贷款服务",
-        "政策传导"
+        "股东行动",
+        "绿色转型",
+        "公司治理"
       ],
-      "journal_issn": "0893-9454",
-      "journal_name": "Review of Financial Studies"
+      "journal_issn": "0304-405X",
+      "journal_name": "Journal of Financial Economics"
     },
     {
-      "category": "英文·经济",
-      "title_zh": "劳动力市场政策的宏观动态",
-      "title_en": "The Macroeconomic Dynamics of Labor Market Policies",
-      "authors": "Erik G. Hurst · Patrick J. Kehoe · Elena Pastorino · Thomas Winberry",
-      "source": "Journal of Political Economy · 2026年12月",
-      "url": "https://doi.org/10.1086/743915",
-      "question": "劳动者异质性与企业买方垄断如何共同塑造劳动政策的动态分配效应？",
-      "method": "建立含劳动者异质性、腻子黏土调整摩擦与企业买方垄断的动态宏观框架。",
-      "finding": "该框架调和了投入替代弹性短期较低、长期较高的张力，尤其适用于同学历组内不同技能劳动者，并据此评估再分配等劳动市场政策随时间展开的分配影响。",
-      "implication": "将技能差异、调整摩擦与买方垄断纳入统一动态分析，为劳动政策评估提供跨期分配视角。",
+      "category": "英文·金融",
+      "title_zh": "坏讯银行家：监管声誉与债务传染",
+      "title_en": "Bad News Bankers: Evidence from Pre‐1914 Sovereign Debt Markets on Monitor Reputation and Contagion",
+      "authors": "Sasha Indarte",
+      "source": "Journal of Finance · 2026年12月",
+      "url": "https://doi.org/10.1111/jofi.70111",
+      "question": "主权违约损害承销银行声誉时，风险会否蔓延至其监督的其他证券与发行人？",
+      "method": "利用一九一四年前主权债券市场制度特征及新债券资料，考察承销商作为共同监督者的传染作用。",
+      "finding": "金融机构不仅供给资金，也监督证券发行人。发行人违约会损害监督者声誉，并可能波及共享同一监督者的其他证券；实证显示共同监督者是重要传染来源。",
+      "finding_note": "",
+      "implication": "把金融中介声誉纳入主权风险传播，提示关联敞口不止资金链条，亦藏于共同承销网络。",
       "keywords": [
-        "劳动政策",
-        "买方垄断",
-        "分配效应"
+        "主权债务",
+        "监督声誉",
+        "风险传染"
       ],
-      "journal_issn": "0022-3808",
-      "journal_name": "Journal of Political Economy"
+      "journal_issn": "0022-1082",
+      "journal_name": "Journal of Finance"
     }
   ],
   "briefs": [
     {
-      "category": "mgmt",
-      "title_zh": "几何混合下的开关实验",
-      "title_en": "Switchback Experiments Under Geometric Mixing",
-      "authors": "Yu‐Chen Hu · Stefan Wager",
-      "source": "Management Science · 2026年12月",
-      "tags": [
-        "实验设计",
-        "时间遗留效应"
-      ],
-      "takeaway": "在几何速率混合的马尔可夫系统中，标准开关设计虽能应对跨单元溢出，却易受时间遗留造成的偏误。",
-      "url": "https://doi.org/10.1287/mnsc.2024.05538",
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "知识保护会催生共同持股吗",
-      "title_en": "Does Knowledge Protection Spur Common Ownership?",
-      "authors": "Jiaying Li · Jiajun Tao",
-      "source": "Management Science · 2026年12月",
-      "tags": [
-        "双重差分",
-        "共同持股"
-      ],
-      "takeaway": "州级商业秘密保护限制知识型员工流动，信息摩擦显著提高共同持股，人力资本依赖较高行业更明显。",
-      "url": "https://doi.org/10.1287/mnsc.2025.00184",
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "机器学习企业的成长路径",
-      "title_en": "Growth Paths in Early Machine Learning Ventures: Technical Configuration and Competitive Advantage Over Time",
-      "authors": "Jack Lewis Fraser · Pınar Özcan",
-      "source": "Organization Science · 2026年12月",
-      "tags": [
-        "多案例研究",
-        "技术配置"
-      ],
-      "takeaway": "追踪六家加速器内早期机器学习企业的归纳研究显示，技术属性会约束其专业化与探索阶段。",
-      "url": "https://doi.org/10.1287/orsc.2022.17147",
-      "journal_issn": "1047-7039",
-      "journal_name": "Organization Science"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "党派媒体如何塑造总裁声名",
-      "title_en": "Wrongdoers or Saviors? Chief Executive Officer (CEO) Activism, Media Partisanship, and the Media’s Construction of CEO Infamy and Celebrity",
-      "authors": "G. Alessandra Rizzi · Vilmos F. Misangyi",
-      "source": "Organization Science · 2026年12月",
-      "tags": [
-        "CEO行动主义",
-        "媒体叙事"
-      ],
-      "takeaway": "恶名并非名人的反面：媒体以简单情节将总裁塑为作恶者，而以复杂戏剧叙事塑为拯救者。",
-      "url": "https://doi.org/10.1287/orsc.2024.19062",
-      "journal_issn": "1047-7039",
-      "journal_name": "Organization Science"
-    },
-    {
       "category": "working_papers",
-      "title_zh": "三类医疗保险的差异影响",
-      "title_en": "Differential Impacts of Medicare, Medicaid, and Private Health Insurance",
-      "authors": "Marcus Dillender",
+      "title_zh": "美国劳动力市场究竟如何竞争",
+      "title_en": "Conduct in U.S. Labor Markets",
+      "authors": "Michael Rubens · Bradley Setzler · Chen Yeh",
       "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "行政数据",
-        "医疗保险"
+        "市场行为",
+        "买方垄断"
       ],
-      "takeaway": "科罗拉多州医疗急救数据表明，联邦医保的医疗服务相对价值单位较私人保险高9.5%，较医疗补助高12.3%。",
-      "url": "https://www.nber.org/papers/w36150#fromrss",
+      "takeaway": "构建可逐市场实施的检验框架，区分完全竞争、垄断竞争、寡头竞争及完全或部分合谋。",
+      "url": "https://www.nber.org/papers/w36153#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     },
     {
       "category": "working_papers",
-      "title_zh": "未实现不确定性的时代",
-      "title_en": "The Age of Unrealized Uncertainty",
-      "authors": "Francesco Bianchi · Sydney C. Ludvigson · Sai Ma · Zhi Quan (Bill) Shu",
+      "title_zh": "退税同至：同步转移支付的价格效应",
+      "title_en": "Tax Time: The Price Effects of Synchronized Transfers",
+      "authors": "Erich Muehlegger · David S. Rapson",
       "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "不确定性",
-        "新闻测度"
+        "转移支付",
+        "准自然实验"
       ],
-      "takeaway": "全球金融危机以来，新闻不确定性在实际不确定性较低时仍高企，趋势上行且右偏加深，与统计测度分化。",
-      "url": "https://www.nber.org/papers/w36151#fromrss",
+      "takeaway": "六百二十万笔批发二手车交易显示二至四月溢价百分之四，旧车达六至八；PATH法案 timing 提供识别。",
+      "url": "https://www.nber.org/papers/w36154#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     },
     {
       "category": "working_papers",
-      "title_zh": "专家判断中偏见的人际传递",
-      "title_en": "The Interpersonal Transmission of Bias in Expert Judgement: Theory and Evidence",
-      "authors": "Filipe R. Campante · Davin Chor",
+      "title_zh": "走出课堂：学生罢课的持久后果",
+      "title_en": "Walking Out: The Lasting Consequences of Student-Led School Shutdowns",
+      "authors": "Catalina Morales Lema · Cristina Riquelme · Sergio S. Urzúa",
       "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "专家评议",
-        "从众激励"
+        "教育中断",
+        "长期影响"
       ],
-      "takeaway": "跳台滑雪情境模型显示，评委权衡本国偏袒与偏离同侪成本，从众激励使偏见由内群体传向外群体。",
-      "url": "https://www.nber.org/papers/w36152#fromrss",
+      "takeaway": "研究二〇一一年智利学生占领校园并停课数月，利用同市校内参与差异考察学生主导停课的后果。",
+      "url": "https://www.nber.org/papers/w36155#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     }
@@ -226,19 +163,19 @@
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "开关实验在几何混合的马尔可夫系统中仍须警惕时间遗留偏误；商业秘密保护研究以州级法律变化实施双重差分，为信息摩擦与共同持股提供识别路径。"
+      "body": "结构模型、历史债券资料与逐市场行为检验并置，退税时点又添准实验一笔；今日方法各异，却都在辨认摩擦从何而来。"
     },
     {
       "title": "中国议题焦点",
-      "body": "本期未收中文论文，中国议题宜作方法镜鉴：平台算法采纳可借鉴反馈不对称检验，非银信贷与员工流动研究亦可参照服务资产及信息摩擦框架。"
+      "body": "本批候选未见中文顶刊论文，不另造篇目；劳动错配、共同中介与转移支付涨价，仍可作观察中国就业和金融治理的他山之石。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "JPE、RFS、Management Science与Organization Science同日报新，覆盖劳动政策、影子银行、算法信任、机器学习创业及总裁媒体声名，议题横跨宏微观。"
+      "body": "经济研究评论、金融经济学杂志与金融学杂志各有一篇入选，三篇NBER新作随后；绿色转型文摘要未公开，解读宜留分寸。"
     },
     {
       "title": "编者案头记",
-      "body": "今日诸文最耐读处，在于把制度与技术还原为人之判断：算法因反馈而失信，评委因从众而传偏，新闻中的不确定性亦未必随实际波动退去。"
+      "body": "候选仅六篇，悉数收录，未以虚文补足十四篇之额；宁可版面清简，也要让每个题名、链接与数字都有来处。"
     }
   ],
   "out_png": "newspaper_today.png",
