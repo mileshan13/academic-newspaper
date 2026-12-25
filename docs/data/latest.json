@@ -1,161 +1,220 @@
 {
-  "date_g": "2026年12月24日",
-  "date_iso": "2026-12-24",
-  "weekday": "星期四 · 丙午年仲冬",
-  "issue": "第 020 期",
+  "date_g": "2026年12月25日",
+  "date_iso": "2026-12-25",
+  "weekday": "星期五 · 丙午年仲冬",
+  "issue": "第 021 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 6,
-    "journals_updated": 4,
-    "econ_fin": 3,
-    "mgmt": 0,
-    "cn_top": 0,
-    "working_papers": 3
+    "total": 10,
+    "journals_updated": 8,
+    "econ_fin": 2,
+    "mgmt": 5,
+    "cn_top": 1,
+    "working_papers": 2
   },
-  "headline": "错配与传染交织市场新局",
-  "headline_sub": "从求职储蓄到主权承销，本期透视风险如何沿制度缝隙传导",
-  "hero_img": "illustrations/finance_capital.jpg",
-  "hero_caption": "图：旧港债券与求职人潮交错（复古铜版画）",
+  "headline": "关税、创业与意识的经济逻辑",
+  "headline_sub": "从贸易平衡到家族谱系，顶刊论文重估行为、组织与制度边界",
+  "hero_img": "illustrations/macro_industry.jpg",
+  "hero_caption": "图：关税潮涌下的商船与账册（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "市场摩擦改写资源配置",
-      "body": "从预防性错配到劳动力市场行为检验，研究不再把竞争与匹配视作无摩擦背景。贫困劳动者为自我保险而放宽职位选择，雇主之间则可能呈现寡头或合谋；两条线索共同提示，评价工资与生产率，须同时观察求职约束和市场结构。"
+      "title": "宏观政策回到结构条件",
+      "body": "关税研究不再把逆差变化视作当然结果，而是在两期模型与加总偏好中辨明中性和收窄逆差的条件。碳税论文也把视线移向跨国布局与生产设施，说明环境规制的企业回应并非单一组织属性所能解释。劳动供给研究进一步提醒，税收与转移改革的就业、贫困预测，先受工作回报口径影响。三篇作品共同要求政策判断先厘清结构、资产与衡量。"
     },
     {
-      "title": "金融网络潜藏声誉传染",
-      "body": "早期主权债券研究把承销商置于风险传播中心：违约损伤监督者声誉，并可能殃及其监督的其他证券。绿色转型论文则将目光转向投资者行动主义。前者追问共同中介如何扩散坏讯，后者关注股东参与如何塑造转型，治理与网络由此相接。"
+      "title": "组织韧性藏于早期痕迹",
+      "body": "高成长企业看似能够跨地域扩张、依托知识资产抵御本地扰动，新研究仍追问创始地自然灾害是否留下持久组织痕迹。利益相关者导向则呈现另一面：社会复杂资源虽具价值，却可能因外部评估和购后整合困难而降低成为收购目标的可能。两篇论文把灾害、资源与并购置于组织演化过程，提示韧性既是承受冲击，也包括资源能否被外界识别和转移。"
     },
     {
-      "title": "政策冲击落在真实生活",
-      "body": "同步退税研究显示，转移支付集中于供给调整昂贵的市场，可能化作价格溢价，且不同家庭暴露不一。智利学生主导停课则把教育中断从外加冲击转向集体行动。两项工作论文提醒，政策与抗议的代价，常在交易时点和求学经历中留下长影。"
+      "title": "数据技术重绘行为边界",
+      "body": "自主产品的昵称研究从消费者日常语言寻找控制感，学习幻觉论文则揭示正向趋势如何制造虚假理解，两者都关注人如何解释技术与经验。意识研究以均衡激励重述自然选择问题，族谱自动管道又从扫描版面重建亲属网络。创业税务数据将家庭背景和童年地点纳入企业生成分析，显示新工具不仅扩大样本，也在改变研究者界定行为、关系与机会的方式。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "劳动与匹配",
+        "label": "宏观与贸易",
+        "count": 3
+      },
+      {
+        "label": "组织与战略",
+        "count": 3
+      },
+      {
+        "label": "行为与消费",
         "count": 2
       },
       {
-        "label": "金融与治理",
+        "label": "数据与劳动",
         "count": 2
-      },
-      {
-        "label": "财政与价格",
-        "count": 1
-      },
-      {
-        "label": "教育与冲击",
-        "count": 1
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之4种顶刊与工作论文（共6篇）"
+    "caption": "口径：当日精选之8种顶刊与工作论文（共10篇）"
   },
   "leads": [
     {
       "category": "英文·经济",
-      "title_zh": "预防性错配：贫困劳动者的求职折衷",
-      "title_en": "Precautionary Mismatch",
-      "authors": "Jincheng (Eric) Huang · Xincheng Qiu",
-      "source": "Review of Economic Studies · 2026年12月",
-      "url": "https://doi.org/10.1093/restud/rdag143",
-      "question": "贫困劳动者为何更易接受不匹配职位，这种预防性求职如何损耗整体劳动生产率？",
-      "method": "构建双边异质、搜寻摩擦与不完全市场模型，校准美国经济并分解错配的生产率损失。",
-      "finding": "较贫困劳动者与职位错配更甚；预防性储蓄动机促其更快退出失业、接受更广职位。错配使总劳动生产率约降百分之三，其中预防性错配约占五分之一。",
-      "implication": "将求职行为与自我保险相连，为失业保障缓解技能错配、改善配置效率提供结构依据。",
+      "title_zh": "关税能否真正收窄贸易逆差",
+      "title_en": "How Tariffs Affect Trade Deficits",
+      "authors": "Iván Werning · Arnaud Costinot",
+      "source": "Quarterly Journal of Economics · 2026年12月",
+      "url": "https://doi.org/10.1093/qje/qjag065",
+      "question": "永久性进口关税在一般偏好与技术条件下，何时中性、何时能够减少贸易逆差？",
+      "method": "构建两期贸易模型，以进出口加总偏好刻画静态恩格尔路径并推导条件",
+      "finding": "研究给出关税不影响贸易逆差的中性条件，也识别其能够收窄逆差的情形；核心在于静态恩格尔路径斜率所反映的跨期与加总结构。",
+      "implication": "将关税与逆差的关系从直觉争论推进为可检验条件，提示贸易政策评估须兼顾一般均衡调整。",
       "keywords": [
-        "预防性储蓄",
-        "职位错配",
-        "劳动生产率"
+        "进口关税",
+        "贸易逆差",
+        "两期模型"
       ],
-      "journal_issn": "0034-6527",
-      "journal_name": "Review of Economic Studies"
+      "journal_issn": "0033-5533",
+      "journal_name": "Quarterly Journal of Economics"
     },
     {
-      "category": "英文·金融",
-      "title_zh": "投资者行动主义与绿色转型之路",
-      "title_en": "Investor activism and the green transition",
-      "authors": "Sebastian Gryglewicz · Simon Mayer · Erwan Morellec",
-      "source": "Journal of Financial Economics · 2026年12月",
-      "url": "https://doi.org/10.1016/j.jfineco.2026.104427",
-      "question": "投资者行动主义如何介入企业绿色转型，并影响治理压力与低碳决策之间的关系？",
-      "method": "围绕投资者行动主义与绿色转型提炼研究议题；原摘要未公开，不延伸具体数据、识别策略或效应。",
-      "finding": "论文将投资者行动主义置于绿色转型框架，关注外部治理力量与企业转型决策的联系；因原摘要未公开，具体机制、样本与结论仍待正文核验。",
-      "implication": "为理解股东参与能否转化为绿色治理动力提供新入口，也提示评价转型须辨明行动机制。",
+      "category": "英文·管理",
+      "title_zh": "给自主产品起昵称增进掌控",
+      "title_en": "Nicknaming Strategies for Autonomous Products",
+      "authors": "Jenny Lena Zimmermann · Emanuel de Bellis · Reto Hofstetter · Stefano Puntoni",
+      "source": "Journal of Consumer Research · 2026年12月",
+      "url": "https://doi.org/10.1093/jcr/ucag045",
+      "question": "自主产品接管任务与决策时，消费者能否借助昵称策略恢复控制感并改善态度？",
+      "method": "结合实地调查与网络抓取评论，比较消费者自创昵称和产品态度的关联",
+      "finding": "消费者为扫地机器人等自主产品自创昵称，与更积极的产品态度相联系；研究将昵称视为提升感知控制、改善人机关系的一种策略。",
+      "implication": "把日常命名行为纳入自主技术采纳研究，为产品交互设计与消费者主体感提供新切口。",
       "keywords": [
-        "股东行动",
-        "绿色转型",
-        "公司治理"
+        "自主产品",
+        "昵称策略",
+        "感知控制"
       ],
-      "journal_issn": "0304-405X",
-      "journal_name": "Journal of Financial Economics"
+      "journal_issn": "0093-5301",
+      "journal_name": "Journal of Consumer Research"
     },
     {
-      "category": "英文·金融",
-      "title_zh": "坏讯银行家：监管声誉与债务传染",
-      "title_en": "Bad News Bankers: Evidence from Pre‐1914 Sovereign Debt Markets on Monitor Reputation and Contagion",
-      "authors": "Sasha Indarte",
-      "source": "Journal of Finance · 2026年12月",
-      "url": "https://doi.org/10.1111/jofi.70111",
-      "question": "主权违约损害承销银行声誉时，风险会否蔓延至其监督的其他证券与发行人？",
-      "method": "利用一九一四年前主权债券市场制度特征及新债券资料，考察承销商作为共同监督者的传染作用。",
-      "finding": "金融机构不仅供给资金，也监督证券发行人。发行人违约会损害监督者声誉，并可能波及共享同一监督者的其他证券；实证显示共同监督者是重要传染来源。",
-      "finding_note": "",
-      "implication": "把金融中介声誉纳入主权风险传播，提示关联敞口不止资金链条，亦藏于共同承销网络。",
+      "category": "中文·经济",
+      "title_zh": "中国创业成长的出身与回报",
+      "title_en": "",
+      "authors": "Raj Chetty · Gaia Dossi · Matthew Smith · John Van Reenen · Owen M. Zidar · Eric",
+      "source": "NBER Working Papers · w36158 · 2026年12月",
+      "url": "https://www.nber.org/papers/w36158#fromrss",
+      "question": "家庭背景与童年居住地如何塑造创业倾向，尤其是高成长企业的创办机会？",
+      "method": "链接个人与公司税务申报，构建一千万名企业创办者的匿名数据",
+      "finding": "个人创业倾向，尤其创办高成长企业的倾向，随父母背景和童年居住地显著分化；论文从启动金融资本与早期劳动力市场经历等环节追查创业管道差异。",
+      "implication": "以大规模税务连接数据打开创业机会形成机制，为理解企业生成与代际环境提供新证据。",
       "keywords": [
-        "主权债务",
-        "监督声誉",
-        "风险传染"
+        "创业决定",
+        "家庭背景",
+        "税务数据"
       ],
-      "journal_issn": "0022-1082",
-      "journal_name": "Journal of Finance"
+      "journal_issn": "",
+      "journal_name": "NBER Working Papers"
     }
   ],
   "briefs": [
     {
-      "category": "working_papers",
-      "title_zh": "美国劳动力市场究竟如何竞争",
-      "title_en": "Conduct in U.S. Labor Markets",
-      "authors": "Michael Rubens · Bradley Setzler · Chen Yeh",
-      "source": "NBER Working Papers · 2026年12月",
+      "category": "econ_fin",
+      "title_zh": "意识何以在社会互动中涌现",
+      "title_en": "Why Are We Conscious? A Social Scientific Explanation",
+      "authors": "Chris Bidner · Patrick François",
+      "source": "QJE · 2026年12月",
       "tags": [
-        "市场行为",
-        "买方垄断"
+        "均衡激励",
+        "自然选择"
       ],
-      "takeaway": "构建可逐市场实施的检验框架，区分完全竞争、垄断竞争、寡头竞争及完全或部分合谋。",
-      "url": "https://www.nber.org/papers/w36153#fromrss",
+      "takeaway": "研究转向个体互动的均衡激励，形式化意识概念并说明其在特定条件下经自然选择涌现。",
+      "url": "https://doi.org/10.1093/qje/qjag066",
+      "journal_issn": "0033-5533",
+      "journal_name": "Quarterly Journal of Economics"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "早期灾害冲击留下组织痕迹",
+      "title_en": "Early Environmental Shocks and Organizational Reconfiguration in High-Growth Ventures",
+      "authors": "Sunasir Dutta · Pyung Nahm · Luis Adrian Rios",
+      "source": "Organization Science · 2026年12月",
+      "tags": [
+        "自然灾害",
+        "企业面板"
+      ],
+      "takeaway": "以1985至2010年间创立、后获风投的19984家美国初创企业面板，考察本地灾害能否留下持久组织痕迹。",
+      "url": "https://doi.org/10.1287/orsc.2023.18371",
+      "journal_issn": "1047-7039",
+      "journal_name": "Organization Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "碳税回应取决于资产与布局",
+      "title_en": "How Firms Respond to Carbon Taxation",
+      "authors": "Arzi Adbi · Xiaoteng Wu",
+      "source": "Organization Science · 2026年12月",
+      "tags": [
+        "碳税",
+        "跨国生产"
+      ],
+      "takeaway": "论文考察跨国生产布局与设施实物资产特征如何共同塑造企业对碳税的适应方式。",
+      "url": "https://doi.org/10.1287/orsc.2024.19313",
+      "journal_issn": "1047-7039",
+      "journal_name": "Organization Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "利益相关者导向降低被收购概率",
+      "title_en": "Stakeholder orientation and the odds of being acquired",
+      "authors": "Emanuele Luca Maria Bettinazzi · Olga Voronina Hawn",
+      "source": "Strategic Management Journal · 2026年12月",
+      "tags": [
+        "收购目标",
+        "纵向样本"
+      ],
+      "takeaway": "基于3669家美国上市公司纵向样本，研究从外部估值困难与购后转移整合难题解释利益相关者导向的负向作用。",
+      "url": "https://doi.org/10.1002/smj.70166",
+      "journal_issn": "0143-2095",
+      "journal_name": "Strategic Management Journal"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "外生趋势制造学习幻觉",
+      "title_en": "Mistaking Progress for Understanding: Exogenous Trends and the Illusion of Learning",
+      "authors": "Quentin André · Bart de Langhe",
+      "source": "Management Science · 2026年12月",
+      "tags": [
+        "经验学习",
+        "外生趋势"
+      ],
+      "takeaway": "结果因选择之外的原因持续改善时，正向趋势不仅妨碍学习，还会使人误认已掌握预测线索。",
+      "url": "https://doi.org/10.1287/mnsc.2023.03419",
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
+    },
+    {
+      "category": "working_papers",
+      "title_zh": "自动管道重建扫描族谱世系",
+      "title_en": "An Automated Pipeline for Building Family Trees from Scanned Chinese Genealogies",
+      "authors": "Yue Yu · Carol H. Shiue · Wolfgang Keller",
+      "source": "NBER · w36156 · 2026年12月",
+      "tags": [
+        "数字人文",
+        "族谱识别"
+      ],
+      "takeaway": "中国族谱以版面空间表达亲属关系，自动管道旨在跨越转录难题，将扫描文本转化为可用家族树。",
+      "url": "https://www.nber.org/papers/w36156#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     },
     {
       "category": "working_papers",
-      "title_zh": "退税同至：同步转移支付的价格效应",
-      "title_en": "Tax Time: The Price Effects of Synchronized Transfers",
-      "authors": "Erich Muehlegger · David S. Rapson",
-      "source": "NBER Working Papers · 2026年12月",
+      "title_zh": "重返工作口径重塑弹性估计",
+      "title_en": "Numerators and Denominators: The Return to Work and the Labor Supply Elasticities of Unmarried Mothers",
+      "authors": "Jacob Bastian",
+      "source": "NBER · w36157 · 2026年12月",
       "tags": [
-        "转移支付",
-        "准自然实验"
+        "劳动供给",
+        "税收转移"
       ],
-      "takeaway": "六百二十万笔批发二手车交易显示二至四月溢价百分之四，旧车达六至八；PATH法案 timing 提供识别。",
-      "url": "https://www.nber.org/papers/w36154#fromrss",
-      "journal_issn": "",
-      "journal_name": "NBER Working Papers"
-    },
-    {
-      "category": "working_papers",
-      "title_zh": "走出课堂：学生罢课的持久后果",
-      "title_en": "Walking Out: The Lasting Consequences of Student-Led School Shutdowns",
-      "authors": "Catalina Morales Lema · Cristina Riquelme · Sergio S. Urzúa",
-      "source": "NBER Working Papers · 2026年12月",
-      "tags": [
-        "教育中断",
-        "长期影响"
-      ],
-      "takeaway": "研究二〇一一年智利学生占领校园并停课数月，利用同市校内参与差异考察学生主导停课的后果。",
-      "url": "https://www.nber.org/papers/w36155#fromrss",
+      "takeaway": "未婚母亲劳动供给弹性估计从约0.25到1以上，论文指出很大差异源于工作激励变化的衡量方式。",
+      "url": "https://www.nber.org/papers/w36157#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     }
@@ -163,19 +222,19 @@
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "结构模型、历史债券资料与逐市场行为检验并置，退税时点又添准实验一笔；今日方法各异，却都在辨认摩擦从何而来。"
+      "body": "今日方法之美，在加总偏好、税务连接与族谱版面之间相映。模型辨明政策条件，大样本追踪创业管道，自动识别则把旧籍转为世系，皆令证据更可亲。"
     },
     {
       "title": "中国议题焦点",
-      "body": "本批候选未见中文顶刊论文，不另造篇目；劳动错配、共同中介与转移支付涨价，仍可作观察中国就业和金融治理的他山之石。"
+      "body": "扫描中国族谱的自动管道尤堪注目：数万册长时段家族记录，因亲属关系寓于版面而难入计量研究。新管道若成，将为历史人口与家庭研究添一把钥匙。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "经济研究评论、金融经济学杂志与金融学杂志各有一篇入选，三篇NBER新作随后；绿色转型文摘要未公开，解读宜留分寸。"
+      "body": "本期QJE兼收关税与意识，管理刊则遍及昵称、灾害、碳税、并购和学习。题旨虽远，关怀相近：人如何在制度、组织与技术变迁中理解自身并作出选择。"
     },
     {
       "title": "编者案头记",
-      "body": "候选仅六篇，悉数收录，未以虚文补足十四篇之额；宁可版面清简，也要让每个题名、链接与数字都有来处。"
+      "body": "岁末读这些论文，最喜其不轻信表面进步。逆差未必随关税而变，顺境未必带来真理解，创业机会亦有来处；学术之功，正在替热闹世界留住冷静分寸。"
     }
   ],
   "out_png": "newspaper_today.png",
