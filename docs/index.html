@@ -362,68 +362,440 @@
     white-space: nowrap;
   }
 
-  /* 偏好选项（默认已帮选好，小白可直接跳过） */
-  .pref-grid {
+  /* 高校读者身份单选卡 */
+  .role-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     margin-top: 6px;
-    margin-bottom: 16px;
   }
-  .pref-option {
+  .role-option {
     position: relative;
     cursor: pointer;
   }
-  .pref-option input {
+  .role-option input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
   }
-  .pref-box {
+  .role-box {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 11px;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 10px;
     border: 1px solid var(--line-light);
     background: #faf5e8;
     font-family: var(--font-sans);
-    font-size: 13px;
     color: var(--ink-soft);
     border-radius: var(--radius);
     transition: all 0.16s;
+    height: 100%;
+  }
+  .role-box-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .role-box small {
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--ink-muted);
   }
   .pref-dot {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
     border: 1.5px solid #968362;
     flex-shrink: 0;
     position: relative;
   }
-  .pref-option input:checked + .pref-box {
+  .role-option input:checked + .role-box {
     border-color: var(--seal);
     background: #fff9f2;
-    color: var(--ink);
-    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(168, 43, 34, 0.18);
   }
-  .pref-option input:checked + .pref-box .pref-dot {
+  .role-option input:checked + .role-box .pref-dot {
     border-color: var(--seal);
   }
-  .pref-option input:checked + .pref-box .pref-dot::after {
+  .role-option input:checked + .role-box .pref-dot::after {
     content: "";
     position: absolute;
     inset: 2.5px;
     border-radius: 50%;
     background: var(--seal);
   }
-  .pref-badge {
-    margin-left: auto;
+  .role-preview-tip {
+    margin-top: 7px;
+    padding: 7px 10px;
+    background: #f5ecda;
+    border-left: 3px solid var(--seal);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* 经管 6 大细分方向包快捷点选 */
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 6px;
+    margin-bottom: 14px;
+  }
+  .pack-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 10px;
+    border: 1px solid var(--line-light);
+    background: #faf5e8;
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    text-align: left;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .pack-chip.pack-default {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pack-chip strong {
+    font-size: 12.8px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .pack-chip small {
     font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.38;
+  }
+  .pack-chip:hover {
+    border-color: #9e8156;
+    background: #fffaf0;
+  }
+  .pack-chip.selected {
+    border-color: var(--seal);
+    background: #fff7ee;
+    box-shadow: inset 0 0 0 1px rgba(168, 43, 34, 0.2);
+  }
+  .pack-chip.selected strong {
+    color: var(--seal);
+  }
+  .pack-badge {
+    font-size: 10.5px;
     color: var(--seal);
     background: var(--seal-soft);
     padding: 1px 6px;
     border-radius: 2px;
+    white-space: nowrap;
   }
+  .pack-status-bar {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin: -8px 0 12px;
+  }
+
+  /* 苏格拉底 5 步选题向导入口卡片 */
+  .socratic-entry {
+    margin-bottom: 12px;
+    border: 1.5px solid #968362;
+    background: linear-gradient(180deg, #fbf6e8 0%, #f3e9d2 100%);
+    padding: 11px 13px;
+    border-radius: var(--radius);
+  }
+  .socratic-entry-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .socratic-entry-title {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .socratic-entry-title small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .socratic-launch-btn {
+    padding: 6px 12px;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s;
+  }
+  .socratic-launch-btn:hover {
+    background: var(--seal);
+    border-color: var(--seal);
+    color: #fff;
+  }
+  .saved-topics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 9px;
+  }
+  .saved-topic-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    background: #fffdf6;
+    border: 1px solid #cbb992;
+    border-left: 3px solid var(--seal);
+    font-family: var(--font-sans);
+    font-size: 12px;
+  }
+  .saved-topic-item strong {
+    color: var(--ink);
+    font-size: 12.5px;
+  }
+  .saved-topic-meta {
+    color: var(--ink-muted);
+    font-size: 11.5px;
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+  .saved-topic-rm {
+    border: none;
+    background: none;
+    color: var(--seal);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 3px;
+  }
+
+  /* 苏格拉底 5 步向导弹窗 */
+  .modal-box.wizard {
+    max-width: 640px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 22px 24px 20px;
+  }
+  .wiz-kicker {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--seal);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .wiz-progress {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 10px 0 16px;
+  }
+  .wiz-step-dot {
+    height: 5px;
+    background: #d7c9aa;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .wiz-step-dot.done { background: var(--ink); }
+  .wiz-step-dot.active { background: var(--seal); }
+  .wiz-q-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .wiz-q-desc {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .wiz-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .wiz-chip {
+    padding: 6px 11px;
+    border: 1px solid #b8a57e;
+    background: var(--paper-card);
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+  }
+  .wiz-chip:hover { border-color: var(--seal); color: var(--ink); }
+  .wiz-chip.active {
+    background: var(--seal);
+    border-color: var(--seal);
+    color: #fff;
+    font-weight: 600;
+  }
+  .wiz-chip.noise.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .wiz-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #a99774;
+    background: #fffdf7;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink);
+    border-radius: var(--radius);
+    outline: none;
+  }
+  .wiz-input:focus { border-color: var(--seal); }
+  .wiz-inline-add {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .wiz-subbox {
+    margin-top: 12px;
+    padding: 12px 13px;
+    background: var(--paper-well);
+    border: 1px dashed #a99774;
+    border-radius: var(--radius);
+  }
+  .wiz-sublabel {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .wiz-paper-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 10px 0 12px;
+  }
+  .wiz-paper-card {
+    background: #fffdf6;
+    border: 1px solid #c5b48e;
+    padding: 10px 12px;
+    font-family: var(--font-sans);
+  }
+  .wiz-paper-card.liked { border-color: var(--ok); background: #f2f8f2; }
+  .wiz-paper-card.disliked { border-color: var(--seal); background: #fdf3f1; }
+  .wiz-paper-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .wiz-paper-title:hover { color: var(--seal); }
+  .wiz-paper-meta {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin: 3px 0 6px;
+  }
+  .wiz-paper-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .wiz-vote-btn {
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-family: var(--font-sans);
+    border: 1px solid #baa986;
+    background: var(--paper-card);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .wiz-vote-btn.like.active { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .wiz-vote-btn.dislike.active { background: var(--seal); border-color: var(--seal); color: #fff; }
+  .wiz-noise-suggest {
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px dashed #d5c5a2;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .wiz-profile-preview {
+    background: var(--paper-well);
+    border: 1px solid #b5a37e;
+    padding: 10px 12px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-top: 8px;
+  }
+  .wiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-light);
+    flex-wrap: wrap;
+  }
+  .wiz-footer-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .wiz-btn-primary {
+    padding: 8px 16px;
+    background: var(--seal);
+    color: #fdf8ec;
+    border: 1px solid var(--seal);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .wiz-btn-primary:hover { background: var(--seal-dark); }
+  .wiz-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+  .lead-socratic {
+    margin: 8px 0 4px;
+    padding: 8px 10px;
+    background: var(--paper-well);
+    border: 1px solid #968362;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .lead-socratic strong { color: var(--seal); display: block; margin-bottom: 3px; }
 
   /* 额外期刊点单（默认收起，不打扰小白） */
   .custom-j-wrap {
@@ -1190,7 +1562,8 @@
     .mast-box strong { display: inline; margin: 0; }
     .hero { grid-template-columns: 1fr; gap: 22px; padding: 20px 0 24px; }
     .three-steps, .leads-grid, .briefs-list, .journal-groups, .faq-grid { grid-template-columns: 1fr; }
-    .pref-grid { grid-template-columns: 1fr; }
+    .role-grid, .pack-grid { grid-template-columns: 1fr; }
+    .modal-box.wizard { padding: 18px 14px 16px; }
     .sub-card { padding: 20px 16px 16px; }
     .search-input { width: 100%; }
   }
@@ -1237,27 +1610,27 @@
     <!-- 首屏：零门槛订阅 + 真实样报预览 -->
     <section class="hero">
       <div>
-        <div class="hero-kicker">面向学者、硕博生与商业研究者的免费早报</div>
+        <div class="hero-kicker">面向全国高校经管院系本科生、硕博生与教师的免费学术早报 · v2.5</div>
         <h2 class="hero-title">每天早上 8 点，把经管顶刊精粹装订成一封老报纸，送到你的邮箱</h2>
         <p class="hero-desc">
-          不用记几十个期刊网址，也不用啃晦涩的长篇英文原文。每天打开常用邮箱，3 分钟看懂跨刊趋势、3 篇四维核心精读与中文速览，感兴趣点一下直达原文。
+          不用记几十个期刊网址，也不用啃晦涩的长篇英文原文。按你的高校身份与经管细分方向自动导读，3 分钟看懂跨刊趋势、3 篇四维核心精读与苏格拉底追问，点一下直达原文。
         </p>
 
-        <!-- 小白友好型订阅卡片 -->
+        <!-- 高校经管读者友好型订阅卡片 -->
         <div class="sub-card" id="subscribeBox">
-          <div class="sub-card-tag">3 秒免费订阅</div>
+          <div class="sub-card-tag">高校经管免费订阅</div>
 
           <form id="subForm" novalidate>
             <div class="step-label">
               <span>第一步：输入您的常用邮箱</span>
-              <span class="hint">支持 QQ / 163 / 学校邮箱 / Gmail</span>
+              <span class="hint">显式支持高校 .edu.cn 邮箱 / QQ / 163 / Outlook / Gmail</span>
             </div>
             <div class="input-row">
               <input
                 type="email"
                 id="emailInput"
                 class="email-input"
-                placeholder="例如：123456@qq.com"
+                placeholder="例如：zhangsan@pku.edu.cn 或 123456@qq.com"
                 autocomplete="email"
                 inputmode="email"
                 required
@@ -1266,12 +1639,14 @@
 
             <!-- 一键补全邮箱后缀 -->
             <div class="suffix-bar" aria-label="快捷补全常用邮箱后缀">
-              <span>点一下补全：</span>
+              <span>一键补全：</span>
               <button type="button" class="suffix-chip" data-suffix="@qq.com">@qq.com</button>
               <button type="button" class="suffix-chip" data-suffix="@163.com">@163.com</button>
-              <button type="button" class="suffix-chip" data-suffix="@gmail.com">@gmail.com</button>
-              <button type="button" class="suffix-chip" data-suffix="@outlook.com">@outlook.com</button>
               <button type="button" class="suffix-chip" data-suffix="@126.com">@126.com</button>
+              <button type="button" class="suffix-chip" data-suffix="@outlook.com">@outlook.com</button>
+              <button type="button" class="suffix-chip" data-suffix="@gmail.com">@gmail.com</button>
+              <button type="button" class="suffix-chip" data-suffix="@foxmail.com">@foxmail.com</button>
+              <span style="font-size:11.5px;color:var(--ink-muted);">· 高校 <code>.edu.cn</code> 请直接输完整地址</span>
             </div>
 
             <!-- 错别字贴心纠错 -->
@@ -1280,45 +1655,94 @@
               <button type="button" class="typo-fix-btn" id="typoFixBtn">一键修正</button>
             </div>
 
-            <div class="step-label" style="margin-top:16px;">
-              <span>第二步：选择偏好的内容（默认已帮您选好）</span>
+            <!-- 第二步：高校读者身份分层 -->
+            <div class="step-label" style="margin-top:15px;">
+              <span>第二步：选择您的高校读者身份</span>
+              <span class="hint">决定邮件导读视角与追问侧重</span>
             </div>
-            <div class="pref-grid">
-              <label class="pref-option">
-                <input type="radio" name="pref" value="all" checked>
-                <span class="pref-box">
-                  <span class="pref-dot"></span>
-                  <span>全经管均衡</span>
-                  <span class="pref-badge">推荐</span>
+            <div class="role-grid">
+              <label class="role-option">
+                <input type="radio" name="role" value="undergrad">
+                <span class="role-box">
+                  <span class="role-box-top"><span class="pref-dot"></span><span>本科生</span></span>
+                  <small>选题启蒙 · 毕设/竞赛视角 · 通俗背景导读</small>
                 </span>
               </label>
-              <label class="pref-option">
-                <input type="radio" name="pref" value="econ_fin">
-                <span class="pref-box">
-                  <span class="pref-dot"></span>
-                  <span>偏经济与金融</span>
+              <label class="role-option">
+                <input type="radio" name="role" value="grad" checked>
+                <span class="role-box">
+                  <span class="role-box-top"><span class="pref-dot"></span><span>硕博研究生</span></span>
+                  <small>顶刊识别策略 · 机制检验 · 苏格拉底找 Gap</small>
                 </span>
               </label>
-              <label class="pref-option">
-                <input type="radio" name="pref" value="mgmt">
-                <span class="pref-box">
-                  <span class="pref-dot"></span>
-                  <span>偏管理与组织</span>
+              <label class="role-option">
+                <input type="radio" name="role" value="faculty">
+                <span class="role-box">
+                  <span class="role-box-top"><span class="pref-dot"></span><span>高校教师/研究员</span></span>
+                  <small>细分顶刊追踪 · 跨刊新文 · 边际学术贡献</small>
                 </span>
               </label>
-              <label class="pref-option">
-                <input type="radio" name="pref" value="cn_top">
-                <span class="pref-box">
-                  <span class="pref-dot"></span>
-                  <span>中文顶刊优先</span>
-                </span>
-              </label>
+            </div>
+            <div class="role-preview-tip" id="rolePreviewTip">
+              <strong>硕博研究生视角：</strong>每日优先突出精读中的识别假设、机制检验与苏格拉底批判追问，助力快速捕捉可延伸的研究 Gap。
+            </div>
+
+            <!-- 第三步：经管 6 大细分方向包 -->
+            <div class="step-label" style="margin-top:14px;">
+              <span>第三步：选择经管细分方向包（选填 · 最多 2 个）</span>
+              <span class="hint">默认全经管均衡，可按院系方向一键点选</span>
+            </div>
+            <div class="pack-grid" id="trackPackGrid">
+              <button type="button" class="pack-chip pack-default selected" data-pack="all_econ_mgmt">
+                <div>
+                  <strong>全经管均衡（默认）</strong>
+                  <small>覆盖经济 / 金融 / 管理 / 中文顶刊与 NBER 全景追踪</small>
+                </div>
+                <span class="pack-badge">默认推荐</span>
+              </button>
+              <button type="button" class="pack-chip" data-pack="econ_macro_policy">
+                <strong>宏观经济与公共政策</strong>
+                <small>AER / Econometrica / JPE / QJE / REStud / 中国工业经济 / NBER</small>
+              </button>
+              <button type="button" class="pack-chip" data-pack="finance_asset">
+                <strong>公司金融与资本市场</strong>
+                <small>JF / JFE / RFS / AER / NBER</small>
+              </button>
+              <button type="button" class="pack-chip" data-pack="mgmt_org_strategy">
+                <strong>战略管理与组织行为</strong>
+                <small>AMJ / AMR / ASQ / OS / SMJ / JOM / 管理科学学报</small>
+              </button>
+              <button type="button" class="pack-chip" data-pack="accounting_gov">
+                <strong>会计审计与公司治理</strong>
+                <small>JAE / JAR / TAR（白名单）+ JF / JFE / 管理科学学报</small>
+              </button>
+              <button type="button" class="pack-chip" data-pack="marketing_ops_is">
+                <strong>营销、运营与数智信息系统</strong>
+                <small>MS / OR / MktSci / JCR + ISR / MISQ / POM / 管理科学学报</small>
+              </button>
+              <button type="button" class="pack-chip" data-pack="econometrics_methods">
+                <strong>计量方法与因果推断</strong>
+                <small>Econometrica / AER / QJE / JPE / REStud / MS + 因果识别</small>
+              </button>
+            </div>
+            <div class="pack-status-bar" id="packStatusBar">当前已选：全经管均衡（默认）</div>
+
+            <!-- 混合轻量版苏格拉底 5 步选题向导入口 -->
+            <div class="socratic-entry">
+              <div class="socratic-entry-head">
+                <div class="socratic-entry-title">
+                  <strong>🧭 苏格拉底 5 步选题向导（选填 · 最多保存 3 个）</strong>
+                  <small>4 步追问界定张力与排除噪音 + 第 5 步 OpenAlex 真实论文实时校准，命中自动置顶红标</small>
+                </div>
+                <button type="button" class="socratic-launch-btn" id="openSocraticBtn">＋ 定制研究选题</button>
+              </div>
+              <div class="saved-topics-list" id="savedTopicsList"></div>
             </div>
 
             <!-- 可选折叠：额外追踪期刊点单（小白默认不展开，有需求的学者可一键搜索添加） -->
             <div class="custom-j-wrap">
               <button type="button" class="custom-j-toggle" id="customJToggle" aria-expanded="false">
-                <span><b>＋ 想额外追踪其他期刊？</b>（选填 · 最多 5 本，发信自动置顶）</span>
+                <span><b>＋ 想额外追踪其他期刊？</b>（选填 · 最多 5 本，OpenAlex 实时搜刊并置顶）</span>
                 <span id="customJArrow">展开 ▾</span>
               </button>
               <div class="custom-j-body" id="customJBody">
@@ -1352,8 +1776,8 @@
 
             <div class="trust-strip">
               <span>永久免费，绝无广告</span>
-              <span>每天仅发 1 封早报</span>
-              <span>邮箱严格保密，随时一键退订</span>
+              <span>每天 08:00 前准时 1 封</span>
+              <span>邮箱与选题严格隔离，随时一键退订</span>
             </div>
           </form>
 
@@ -1362,17 +1786,17 @@
             <div class="success-head">
               <div class="success-seal"><span>订阅</span><span>成功</span></div>
               <div>
-                <h3>欢迎成为《学术快报》读者！</h3>
-                <p>✓ 已为您登记成功，明早 08:00 起准时送达</p>
+                <h3>欢迎成为《学术快报》高校经管读者！</h3>
+                <p>✓ 已为您登记偏好，明早 08:00 前准时送达</p>
               </div>
             </div>
             <div class="receipt-box" id="receiptDetail"></div>
             <div class="demo-note" id="demoNotice" style="display:none;">
-              当前为<strong>前端交互体验版</strong>（尚未绑定线上订阅接口）。接入后端后，您的邮箱将自动加密入库并立即收到一封今日欢迎样报。
+              当前为<strong>前端完整交互演示模式</strong>（<code>API_CONFIG.subscribeUrl</code> 尚未接入线上 Worker）。您的身份、方向包与苏格拉底选题画像已暂存于本地浏览器便于完整体验；部署 Cloudflare Worker 并回填地址后，提交将真实入库并每日推送。
             </div>
             <div class="success-actions">
               <a class="btn-outline" href="#sample-edition">先浏览今日样报 ↓</a>
-              <button type="button" class="btn-outline" id="subAnotherBtn">帮另一位朋友订阅</button>
+              <button type="button" class="btn-outline" id="subAnotherBtn">帮同门 / 同学订阅</button>
             </div>
           </div>
         </div>
@@ -1555,14 +1979,66 @@
   </div>
 </div>
 
+<!-- 弹窗 3：混合轻量版「苏格拉底 5 步选题向导」 -->
+<div class="modal-backdrop" id="socraticModal" role="dialog" aria-modal="true" aria-label="苏格拉底 5 步选题向导">
+  <div class="modal-box wizard">
+    <button type="button" class="modal-close" data-close="socraticModal" aria-label="关闭">&times;</button>
+    <div class="wiz-kicker" id="wizStepKicker">苏格拉底选题向导 · 第 1 / 5 步 · 破题定锚</div>
+    <div class="wiz-progress" id="wizProgress">
+      <div class="wiz-step-dot active"></div>
+      <div class="wiz-step-dot"></div>
+      <div class="wiz-step-dot"></div>
+      <div class="wiz-step-dot"></div>
+      <div class="wiz-step-dot"></div>
+    </div>
+    <div id="wizBody"></div>
+    <div class="error-msg" id="wizError" role="alert"></div>
+    <div class="wiz-footer">
+      <div>
+        <button type="button" class="btn-outline" id="wizBackBtn" style="display:none;">← 上一步</button>
+      </div>
+      <div class="wiz-footer-right">
+        <button type="button" class="btn-outline" id="wizSkipBtn">跳过此步</button>
+        <button type="button" class="wiz-btn-primary" id="wizNextBtn">下一步 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 // =========================================================================
-// 后端接入配置（二次迭代第二步接上阿里云 FC / Cloudflare Workers 网址即可秒级生效）
-// 留空时自动进入「前端完整交互体验模式」，所有交互、校验、回执与退订均可真实点按演示
+// 后端接入配置（部署 backend/cloudflare-worker 后回填你的 Worker 地址即可生效）
+// 留空时自动进入「前端完整交互演示模式」，绝不假装已接通线上后端
 // =========================================================================
 const API_CONFIG = {
-  subscribeUrl: "",   // 例如: "https://your-api.example.com/api/subscribe"
-  unsubscribeUrl: "", // 例如: "https://your-api.example.com/api/unsubscribe"
+  subscribeUrl: "",   // 例如: "https://academic-newspaper-api.<your-subdomain>.workers.dev/api/subscribe"
+  unsubscribeUrl: "", // 例如: "https://academic-newspaper-api.<your-subdomain>.workers.dev/api/unsubscribe"
+  refineTopicUrl: "", // 可选: "https://academic-newspaper-api.<your-subdomain>.workers.dev/api/topic-refine"
+};
+
+const ROLE_META = {
+  undergrad: {
+    label: "本科生",
+    tip: "本科生视角：每日提供通俗背景导读与毕设/大创/竞赛选题切入点提示，降低顶刊阅读门槛。",
+  },
+  grad: {
+    label: "硕博研究生",
+    tip: "硕博研究生视角：每日优先突出精读中的识别假设、机制检验与苏格拉底批判追问，助力快速捕捉可延伸的研究 Gap。",
+  },
+  faculty: {
+    label: "高校教师/研究员",
+    tip: "高校教师/研究员视角：聚焦细分顶刊最新 Online First、跨刊方法演进与边际学术贡献，方便速览与组会选题。",
+  },
+};
+
+const TRACK_PACK_META = {
+  all_econ_mgmt: { label: "全经管均衡（默认）", pref: "all" },
+  econ_macro_policy: { label: "宏观经济与公共政策", pref: "econ_fin" },
+  finance_asset: { label: "公司金融与资本市场", pref: "econ_fin" },
+  mgmt_org_strategy: { label: "战略管理与组织行为", pref: "mgmt" },
+  accounting_gov: { label: "会计审计与公司治理", pref: "econ_fin" },
+  marketing_ops_is: { label: "营销、运营与数智信息系统", pref: "mgmt" },
+  econometrics_methods: { label: "计量方法与因果推断", pref: "econ_fin" },
 };
 
 const PREF_LABELS = {
@@ -1579,12 +2055,23 @@ const CAT_NAMES = {
   working_papers: "NBER 工作论文",
 };
 
-// 常见邮箱拼写纠错表（专为非技术用户防手误）
+// 经管核心 18 刊 + FT50/UTD24 白名单 ISSN（供第 5 步 OpenAlex 实时真实文献反向校准限定期刊范围）
+const ECON_MGMT_CALIBRATION_ISSNS = [
+  "0002-8282", "0012-9682", "0022-3808", "0033-5533", "0034-6527",
+  "0022-1082", "0304-405X", "0893-9454", "0025-1909", "1047-7039",
+  "0001-8392", "0001-4273", "0363-7425", "0143-2095", "0149-2063",
+  "0030-364X", "0732-2399", "0093-5301", "0165-4101", "0021-8456",
+  "0001-4826", "1047-7047", "0276-7783", "1059-1478", "0022-2429",
+  "0034-6535", "0022-1090", "0048-7333",
+];
+
+// 常见邮箱拼写纠错表（含高校 .edu 常见手误）
 const DOMAIN_TYPOS = {
   "qq.con": "qq.com", "qq.cm": "qq.com", "qq.om": "qq.com", "qq.co": "qq.com", "q.com": "qq.com",
-  "163.con": "163.com", "163.cm": "163.com", "126.con": "126.com",
+  "163.con": "163.com", "163.cm": "163.com", "126.con": "126.com", "126.cm": "126.com",
   "gmial.com": "gmail.com", "gamil.com": "gmail.com", "gmail.con": "gmail.com", "gmai.com": "gmail.com",
   "outlok.com": "outlook.com", "outlook.con": "outlook.com",
+  "foxmail.con": "foxmail.com", "foxmial.com": "foxmail.com",
 };
 
 const EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
@@ -1681,9 +2168,14 @@ function renderEdition(ed) {
   document.getElementById("stTotal").textContent = st.total || (ed.leads.length + ed.briefs.length);
   document.getElementById("stJournals").textContent = st.journals_updated || 10;
 
-  // 渲染 3 篇重点精读
+  // 渲染 3 篇重点精读（兼容展示苏格拉底追问与定制选题红标）
   const leadsGrid = document.getElementById("leadsGrid");
-  leadsGrid.innerHTML = (ed.leads || []).map(ld => `
+  leadsGrid.innerHTML = (ed.leads || []).map(ld => {
+    const sqs = Array.isArray(ld.socratic_questions) ? ld.socratic_questions.filter(Boolean).slice(0, 2) : [];
+    const sqHtml = sqs.length
+      ? `<div class="lead-socratic"><strong>◆ 苏格拉底追问</strong>${sqs.map((q, i) => `<div>Q${i + 1}. ${esc(q)}</div>`).join("")}</div>`
+      : "";
+    return `
     <article class="lead-card">
       <div class="lead-cat">【${esc(ld.category)}】</div>
       <h3 class="lead-title">${esc(ld.title_zh)}</h3>
@@ -1693,12 +2185,13 @@ function renderEdition(ed) {
       <div class="lead-dim"><strong>数据方法：</strong>${esc(ld.method)}</div>
       <div class="lead-dim"><strong>核心发现：</strong>${esc(ld.finding)}</div>
       <div class="lead-dim"><strong>边际启示：</strong>${esc(ld.implication)}</div>
+      ${sqHtml}
       <div class="lead-foot">
         <div class="kw-list">${(ld.keywords || []).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</div>
         ${ld.url ? `<a class="read-link" href="${esc(ld.url)}" target="_blank" rel="noopener">直达原文 ↗</a>` : ""}
       </div>
-    </article>
-  `).join("");
+    </article>`;
+  }).join("");
 
   renderBriefs();
 }
@@ -1764,12 +2257,24 @@ document.querySelectorAll(".suffix-chip").forEach(btn => {
 function checkTypo() {
   const val = emailInput.value.trim();
   const parts = val.split("@");
-  if (parts.length === 2 && DOMAIN_TYPOS[parts[1].toLowerCase()]) {
-    suggestedEmail = parts[0] + "@" + DOMAIN_TYPOS[parts[1].toLowerCase()];
+  if (parts.length === 2) {
+    const dom = parts[1].toLowerCase();
+    if (DOMAIN_TYPOS[dom]) {
+      suggestedEmail = parts[0] + "@" + DOMAIN_TYPOS[dom];
+    } else if (/\.edu\.cm$/.test(dom)) {
+      suggestedEmail = parts[0] + "@" + dom.replace(/\.edu\.cm$/, ".edu.cn");
+    } else if (/\.edu\.con$/.test(dom)) {
+      suggestedEmail = parts[0] + "@" + dom.replace(/\.edu\.con$/, ".edu.cn");
+    } else {
+      suggestedEmail = "";
+    }
+  } else {
+    suggestedEmail = "";
+  }
+  if (suggestedEmail) {
     typoText.textContent = `您是不是想输入 ${suggestedEmail}？`;
     typoBanner.classList.add("show");
   } else {
-    suggestedEmail = "";
     typoBanner.classList.remove("show");
   }
 }
@@ -1896,6 +2401,845 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest(".j-search-box")) journalDropdown.classList.remove("open");
 });
 
+// 高校读者身份动态提示
+const rolePreviewTip = document.getElementById("rolePreviewTip");
+document.querySelectorAll('input[name="role"]').forEach(radio => {
+  radio.addEventListener("change", () => {
+    const meta = ROLE_META[radio.value] || ROLE_META.grad;
+    rolePreviewTip.innerHTML = `<strong>${esc(meta.label)}视角：</strong>${esc(meta.tip.replace(/^[^：]+：/, ""))}`;
+  });
+});
+
+// 经管 6 大细分方向包快捷点选（最多 2 个，默认全经管均衡）
+let selectedTrackPacks = ["all_econ_mgmt"];
+const packStatusBar = document.getElementById("packStatusBar");
+const packButtons = Array.from(document.querySelectorAll("#trackPackGrid .pack-chip"));
+
+function renderTrackPackSelection() {
+  packButtons.forEach(btn => {
+    btn.classList.toggle("selected", selectedTrackPacks.includes(btn.dataset.pack));
+  });
+  const labels = selectedTrackPacks.map(k => (TRACK_PACK_META[k] || { label: k }).label);
+  packStatusBar.textContent = `当前已选：${labels.join(" + ")}`;
+}
+
+packButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.pack;
+    errorMsg.classList.remove("show");
+    if (key === "all_econ_mgmt") {
+      selectedTrackPacks = ["all_econ_mgmt"];
+      renderTrackPackSelection();
+      return;
+    }
+    let next = selectedTrackPacks.filter(k => k !== "all_econ_mgmt");
+    if (next.includes(key)) {
+      next = next.filter(k => k !== key);
+    } else {
+      if (next.length >= 2) {
+        errorMsg.textContent = "细分方向包最多同时选择 2 个，可先点一下已选项取消后再换选。";
+        errorMsg.classList.add("show");
+        return;
+      }
+      next.push(key);
+    }
+    selectedTrackPacks = next.length ? next : ["all_econ_mgmt"];
+    renderTrackPackSelection();
+  });
+});
+
+function deriveLegacyPreference(packs) {
+  if (!packs.length || packs.includes("all_econ_mgmt")) return "all";
+  const prefs = new Set(packs.map(p => (TRACK_PACK_META[p] || { pref: "all" }).pref));
+  if (prefs.size === 1) return Array.from(prefs)[0];
+  return "all";
+}
+
+// =========================================================================
+// 混合轻量版「苏格拉底 5 步选题向导」：
+//   1-4 步自适应追问树 + 第 5 步 OpenAlex 实时真实文献反向校准
+//   末轮可选调用 /api/topic-refine，未配置/限流/失败时无缝使用前端确定性规则生成
+// =========================================================================
+const SOCRATIC_PRESETS = [
+  {
+    id: "ai_labor_firm",
+    label: "AI 与劳动 / 企业转型",
+    enTerms: ["generative AI", "AI adoption", "algorithmic management", "human-AI", "automation labor"],
+    zhTerms: ["人工智能", "大模型", "算法管理", "数字化转型"],
+    tensions: [
+      "AI 提效的同时，是压缩了中低技能岗位，还是反而缩小了新手与专家的绩效差距？",
+      "算法介入组织决策后，员工为何出现责任规避、算法厌恶或技能退化？",
+      "企业部署大模型究竟靠组织流程重构兑现回报，还是仅带来短期估值溢价？",
+    ],
+    noiseOptions: [
+      { label: "纯大模型预训练/算力芯片", term: "pretraining" },
+      { label: "计算机视觉/图像识别评测", term: "computer vision" },
+      { label: "纯医疗影像诊断", term: "medical imaging" },
+      { label: "纯硬件架构与算力基建", term: "GPU architecture" },
+      { label: "加密货币与算力挖矿", term: "cryptocurrency" },
+    ],
+  },
+  {
+    id: "green_finance_esg",
+    label: "绿色金融与双碳转型",
+    enTerms: ["green finance", "climate risk", "ESG", "carbon pricing", "sustainable finance"],
+    zhTerms: ["绿色金融", "碳排放", "ESG", "双碳转型"],
+    tensions: [
+      "提高高碳企业融资成本的绿色信贷，是否反而挤出了转型期企业的清洁技术创新？",
+      "ESG 评级分歧与“漂绿”披露，究竟如何影响机构投资者定价与企业真实减排？",
+      "碳交易市场与碳税在地方竞争下，是否存在跨区域污染转移与合规套利？",
+    ],
+    noiseOptions: [
+      { label: "纯大气物理与气候模拟", term: "atmospheric physics" },
+      { label: "光伏/电池化学材料工程", term: "photovoltaic material" },
+      { label: "农业气象与土壤生态", term: "agrometeorology" },
+      { label: "地质勘探与矿产工艺", term: "geological survey" },
+      { label: "纯能源热力学系统", term: "thermodynamics" },
+    ],
+  },
+  {
+    id: "platform_algo_gov",
+    label: "数字平台与算法治理",
+    enTerms: ["digital platform", "algorithmic pricing", "two-sided market", "content moderation", "platform competition"],
+    zhTerms: ["数字平台", "算法定价", "双边市场", "平台治理"],
+    tensions: [
+      "平台自营入场与算法推荐，究竟扩大了长尾需求还是系统性挤出了第三方商家？",
+      "算法动态定价会否在无显性协议下自发形成合谋，监管介入边界何在？",
+      "反垄断与数据互联互通政策，如何在保护中小商户与维持网络外部性间权衡？",
+    ],
+    noiseOptions: [
+      { label: "推荐系统底层神经网络工程", term: "collaborative filtering" },
+      { label: "纯网络安全与密码学协议", term: "cryptography" },
+      { label: "硬件操作系统与物联网协议", term: "operating system" },
+      { label: "纯社交情绪分类器评测", term: "sentiment benchmark" },
+    ],
+  },
+  {
+    id: "supply_chain_trade",
+    label: "供应链韧性与贸易重构",
+    enTerms: ["supply chain resilience", "global value chain", "trade shock", "tariff", "reshoring"],
+    zhTerms: ["供应链韧性", "产业链", "关税冲击", "贸易重构"],
+    tensions: [
+      "地缘摩擦与关税冲击下，企业转向近岸/友岸外包究竟增强了韧性还是放大了成本脆弱性？",
+      "核心节点的信用与库存冲击，如何沿着多层供应网络产生非线性放大效应？",
+      "数字化追溯与弹性契约能否替代冗余库存，降低极端断链风险？",
+    ],
+    noiseOptions: [
+      { label: "纯物流车辆路径优化算法", term: "vehicle routing" },
+      { label: "无人机/仓储机器人硬件", term: "warehouse robot" },
+      { label: "纯食品冷链生物保鲜", term: "cold chain microbiology" },
+      { label: "港口土木工程基建", term: "port engineering" },
+    ],
+  },
+  {
+    id: "causal_econometrics",
+    label: "因果识别与计量前沿",
+    enTerms: ["difference-in-differences", "causal inference", "regression discontinuity", "synthetic control", "instrumental variable"],
+    zhTerms: ["双重差分", "因果识别", "断点回归", "合成控制"],
+    tensions: [
+      "交错处理或连续处理情境下，传统 TWFE 估计量的权重扭曲该如何诊断与修正？",
+      "高维特征与大模型嵌入因果推断（DML/合成控制）时，有限样本推断何时失效？",
+      "微观准自然实验识别出的局部处理效应，如何向宏观一般均衡外推？",
+    ],
+    noiseOptions: [
+      { label: "纯临床生物医学随机试验", term: "clinical trial" },
+      { label: "基因组学与流行病统计", term: "genomics" },
+      { label: "纯图像生成因果表征", term: "visual representation" },
+      { label: "天体物理与粒子统计", term: "astrophysics" },
+    ],
+  },
+  {
+    id: "corp_gov_incentive",
+    label: "公司治理与高管激励",
+    enTerms: ["corporate governance", "executive compensation", "board independence", "shareholder activism", "audit quality"],
+    zhTerms: ["公司治理", "高管激励", "董事会", "审计质量"],
+    tensions: [
+      "短期业绩考核与股权激励，为何常在提升账面盈利的同时诱发创新短视或盈余管理？",
+      "机构共同持股与独立董事网络，究竟强化了外部监督还是弱化了产品市场竞争？",
+      "国企混改与家族传承中，控制权配置如何影响长期资本配置与组织韧性？",
+    ],
+    noiseOptions: [
+      { label: "纯法律条文注释与法理史", term: "jurisprudence" },
+      { label: "个人家庭理财与消费信贷", term: "household budgeting" },
+      { label: "纯会计软件 ERP 系统开发", term: "ERP software" },
+      { label: "政府预算会计核算实务", term: "bookkeeping" },
+    ],
+  },
+];
+
+// 通用中文经管词 -> 英文 OpenAlex 检索词映射（用于自由输入议题时的无 LLM 实时校准）
+const ZH_TO_EN_DICT = [
+  ["人工智能", "artificial intelligence"], ["大模型", "large language model"], ["算法", "algorithmic"],
+  ["劳动", "labor market"], ["就业", "employment"], ["工资", "wages"], ["技能", "skill"],
+  ["绿色", "green finance"], ["碳", "carbon"], ["气候", "climate"], ["环保", "environmental"],
+  ["ESG", "ESG"], ["金融", "finance"], ["银行", "banking"], ["信贷", "credit"], ["货币", "monetary policy"],
+  ["数字货币", "digital currency"], ["稳定币", "stablecoin"], ["资产定价", "asset pricing"],
+  ["平台", "platform"], ["电商", "e-commerce"], ["直播", "livestreaming"], ["定价", "pricing"],
+  ["供应链", "supply chain"], ["贸易", "trade"], ["关税", "tariff"], ["出口", "export"], ["出海", "multinational"],
+  ["创新", "innovation"], ["研发", "R&D"], ["专利", "patent"], ["创业", "entrepreneurship"],
+  ["治理", "corporate governance"], ["高管", "executive"], ["激励", "incentive"], ["董事会", "board"],
+  ["审计", "audit"], ["会计", "accounting"], ["盈余", "earnings"], ["信息披露", "disclosure"],
+  ["组织", "organization"], ["团队", "team"], ["领导", "leadership"], ["战略", "strategy"],
+  ["消费", "consumer"], ["营销", "marketing"], ["广告", "advertising"], ["品牌", "brand"],
+  ["因果", "causal inference"], ["双重差分", "difference-in-differences"], ["计量", "econometric"],
+  ["实验", "field experiment"], ["文本", "text analysis"], ["生产率", "productivity"],
+  ["收入差距", "inequality"], ["共同富裕", "redistribution"], ["国企", "state-owned"], ["民企", "private firm"],
+  ["教育", "education"], ["人力资本", "human capital"], ["房价", "housing"], ["财政", "fiscal policy"],
+];
+
+const LEVEL_OPTIONS = ["宏观政策与市场层面", "企业战略与公司治理", "组织内部与个体行为"];
+const REGION_OPTIONS = ["中国情境优先", "全球与欧美样本", "中外比较均衡（不限）"];
+const METHOD_OPTIONS = [
+  "因果识别（DID/RDD/IV）",
+  "田野或实验室实验",
+  "结构估计模型",
+  "理论博弈与机制设计",
+  "大模型与文本分析",
+  "不限方法（问题优先）",
+];
+
+let selectedTopics = [];
+let wizState = null;
+
+function createInitialWizState() {
+  return {
+    step: 1,
+    presetId: "",
+    topicName: "",
+    tension: "",
+    customTension: "",
+    includeTerms: [],
+    excludeTerms: [],
+    levels: ["企业战略与公司治理"],
+    region: "中外比较均衡（不限）",
+    methods: ["因果识别（DID/RDD/IV）"],
+    priority: "must",
+    loadingPapers: false,
+    paperError: "",
+    papers: [],
+    votes: {}, // paperId -> "like" | "dislike"
+    saving: false,
+  };
+}
+
+function getPresetById(id) {
+  return SOCRATIC_PRESETS.find(p => p.id === id) || null;
+}
+
+function inferSearchTerms(topicName, presetId, methods) {
+  const preset = getPresetById(presetId);
+  const terms = [];
+  const pushUnique = (val) => {
+    const s = String(val || "").trim();
+    if (!s) return;
+    if (!terms.some(x => x.toLowerCase() === s.toLowerCase())) terms.push(s);
+  };
+  if (preset) {
+    preset.enTerms.forEach(pushUnique);
+    preset.zhTerms.forEach(pushUnique);
+  }
+  const raw = String(topicName || "").trim();
+  if (raw) {
+    pushUnique(raw);
+    for (const [zh, en] of ZH_TO_EN_DICT) {
+      if (raw.toLowerCase().includes(zh.toLowerCase())) pushUnique(en);
+    }
+    const enWords = raw.match(/[A-Za-z][A-Za-z0-9\-]{2,}/g) || [];
+    enWords.forEach(pushUnique);
+  }
+  if (Array.isArray(methods)) {
+    if (methods.some(m => m.includes("因果识别"))) pushUnique("causal");
+    if (methods.some(m => m.includes("实验"))) pushUnique("experiment");
+    if (methods.some(m => m.includes("结构估计"))) pushUnique("structural model");
+    if (methods.some(m => m.includes("大模型"))) pushUnique("text analysis");
+  }
+  if (!terms.some(t => /[A-Za-z]/.test(t))) {
+    pushUnique("economics");
+    pushUnique("empirical");
+  }
+  return terms.slice(0, 10);
+}
+
+function extractNoiseCandidatesFromPaper(paper) {
+  const stopWords = new Set([
+    "economics", "business", "management", "finance", "empirical", "evidence", "analysis",
+    "study", "effect", "effects", "impact", "market", "firms", "firm", "policy", "data",
+    "model", "theory", "using", "from", "with", "under", "into", "over", "role", "china",
+  ]);
+  const cands = [];
+  const push = (w) => {
+    const clean = String(w || "").trim();
+    if (!clean || clean.length < 3 || clean.length > 36) return;
+    if (stopWords.has(clean.toLowerCase())) return;
+    if (!cands.some(x => x.toLowerCase() === clean.toLowerCase())) cands.push(clean);
+  };
+  (paper.concepts || []).forEach(push);
+  const titleWords = String(paper.title || "").split(/[^A-Za-z0-9\-]+/);
+  for (const w of titleWords) {
+    if (w.length >= 5) push(w.toLowerCase());
+    if (cands.length >= 5) break;
+  }
+  return cands.slice(0, 4);
+}
+
+function decodeOpenAlexInvIndex(inv) {
+  if (!inv || typeof inv !== "object") return "";
+  const pairs = [];
+  for (const [word, positions] of Object.entries(inv)) {
+    if (!Array.isArray(positions)) continue;
+    for (const pos of positions) pairs.push([pos, word]);
+  }
+  pairs.sort((a, b) => a[0] - b[0]);
+  return pairs.map(p => p[1]).join(" ").slice(0, 260);
+}
+
+function buildDeterministicTopicProfile(st, role) {
+  const cleanName = String(st.topicName || "").trim().slice(0, 48);
+  const tensionTxt = String(st.customTension || st.tension || "").trim();
+  const contextParts = [];
+  if (st.levels.length) contextParts.push(st.levels.join(" / "));
+  if (st.region) contextParts.push(st.region);
+  const contextPref = contextParts.join(" · ") || "经管综合实证";
+  const methods = st.methods.length ? st.methods.slice(0, 6) : ["不限方法（问题优先）"];
+  const includeTerms = inferSearchTerms(cleanName, st.presetId, methods);
+
+  // 从用户点赞的校准文献中提取 1-2 个强化关键词
+  const likedPapers = st.papers.filter(p => st.votes[p.id] === "like");
+  for (const lp of likedPapers.slice(0, 2)) {
+    const firstConcept = (lp.concepts || [])[0];
+    if (firstConcept && includeTerms.length < 10 && !includeTerms.some(t => t.toLowerCase() === firstConcept.toLowerCase())) {
+      includeTerms.push(firstConcept);
+    }
+  }
+
+  const coreQuestion = (
+    tensionTxt
+      ? tensionTxt
+      : `围绕「${cleanName}」，识别${contextPref}情境下的核心因果机制与异质性边界`
+  ).slice(0, 180);
+
+  const exclPreview = st.excludeTerms.length ? `；排除 ${st.excludeTerms.slice(0, 4).join(" / ")} 等偏离噪音` : "";
+  const roleHint = role === "undergrad"
+    ? "兼顾清晰研究脉络与可上手选题视角"
+    : role === "faculty"
+      ? "突出细分顶刊边际学术贡献与跨刊方法创新"
+      : "重点关注识别假设、竞争性机制与研究 Gap";
+
+  const screeningRubric = (
+    `优先保留聚焦「${cleanName}」、贴合${contextPref}且采用${methods.slice(0, 2).join("/")}的经管顶刊文献，${roleHint}${exclPreview}。`
+  ).slice(0, 240);
+
+  const safeId = (
+    st.presetId ||
+    `custom_${cleanName.replace(/[^A-Za-z0-9\u4e00-\u9fff]+/g, "_").slice(0, 18)}_${Date.now().toString(36).slice(-4)}`
+  ).replace(/[^A-Za-z0-9_\-]/g, "_").slice(0, 48);
+
+  return {
+    id: safeId || `topic_${Date.now().toString(36)}`,
+    topic_name: cleanName,
+    core_question: coreQuestion,
+    include_terms: includeTerms.slice(0, 10),
+    exclude_terms: st.excludeTerms.slice(0, 10),
+    context_pref: contextPref.slice(0, 80),
+    method_pref: methods.slice(0, 6),
+    priority: st.priority === "must" ? "must" : "normal",
+    screening_rubric: screeningRubric,
+  };
+}
+
+async function fetchOpenAlexCalibrationPapers() {
+  if (!wizState) return;
+  wizState.loadingPapers = true;
+  wizState.paperError = "";
+  renderWizardStep();
+
+  const terms = inferSearchTerms(wizState.topicName, wizState.presetId, wizState.methods);
+  const enTerms = terms.filter(t => /[A-Za-z]/.test(t)).slice(0, 4);
+  const searchQuery = enTerms.length ? enTerms.join(" ") : "economics management";
+  const nowYear = new Date().getFullYear();
+  const fromYear = Math.max(2023, nowYear - 2);
+  const issnFilter = ECON_MGMT_CALIBRATION_ISSNS.join("|");
+  const url =
+    `https://api.openalex.org/works?` +
+    `filter=primary_location.source.issn:${encodeURIComponent(issnFilter)},publication_year:${fromYear}-${nowYear}` +
+    `&search=${encodeURIComponent(searchQuery)}&per-page=15`;
+
+  try {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(`OpenAlex HTTP ${resp.status}`);
+    const data = await resp.json();
+    const exclLower = wizState.excludeTerms.map(x => x.toLowerCase()).filter(Boolean);
+    const picked = [];
+    for (const w of data.results || []) {
+      const title = String(w.title || w.display_name || "").trim();
+      if (!title || title.length < 10) continue;
+      const abstract = decodeOpenAlexInvIndex(w.abstract_inverted_index);
+      const hay = `${title} ${abstract}`.toLowerCase();
+      if (exclLower.some(ex => hay.includes(ex))) continue;
+      const src = (w.primary_location && w.primary_location.source) || {};
+      const journal = src.display_name || "经管核心期刊";
+      const doiUrl = w.doi || (w.primary_location && w.primary_location.landing_page_url) || "";
+      const concepts = (w.concepts || [])
+        .filter(c => c && c.display_name && Number(c.level || 0) >= 1)
+        .slice(0, 4)
+        .map(c => c.display_name);
+      picked.push({
+        id: w.id || doiUrl || title,
+        title,
+        journal,
+        year: w.publication_year || nowYear,
+        url: doiUrl,
+        abstract,
+        concepts,
+      });
+      if (picked.length >= 5) break;
+    }
+    wizState.papers = picked;
+    if (!picked.length) {
+      wizState.paperError = "当前排除词较严格或关键词较冷门，近 2 年核心经管刊中未筛出匹配样例，您可微调排除词重新拉取，或直接保存选题画像。";
+    }
+  } catch {
+    wizState.papers = [];
+    wizState.paperError = "暂无法实时连通 OpenAlex 文献接口（离线或网络受限），已自动保留本地确定性选题规则，您仍可直接确认保存。";
+  } finally {
+    wizState.loadingPapers = false;
+    renderWizardStep();
+  }
+}
+
+function renderSavedTopics() {
+  const wrap = document.getElementById("savedTopicsList");
+  const launchBtn = document.getElementById("openSocraticBtn");
+  launchBtn.textContent = selectedTopics.length >= 3
+    ? "已满 3 个选题"
+    : `＋ 定制研究选题（${selectedTopics.length}/3）`;
+  launchBtn.disabled = selectedTopics.length >= 3;
+
+  if (!selectedTopics.length) {
+    wrap.innerHTML = "";
+    return;
+  }
+  wrap.innerHTML = selectedTopics.map((t, idx) => `
+    <div class="saved-topic-item">
+      <div>
+        <div>
+          <strong>${esc(t.topic_name)}</strong>
+          <span class="pack-badge" style="margin-left:5px;">${t.priority === "must" ? "高优先置顶" : "常规追踪"}</span>
+        </div>
+        <div class="saved-topic-meta">${esc(t.core_question)}</div>
+        ${t.exclude_terms && t.exclude_terms.length ? `<div class="saved-topic-meta">排除噪音：${esc(t.exclude_terms.join(" / "))}</div>` : ""}
+      </div>
+      <button type="button" class="saved-topic-rm" data-rm-topic="${idx}" aria-label="删除选题 ${esc(t.topic_name)}">&times;</button>
+    </div>
+  `).join("");
+  wrap.querySelectorAll("[data-rm-topic]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedTopics.splice(Number(btn.dataset.rmTopic), 1);
+      renderSavedTopics();
+    });
+  });
+}
+
+function renderWizardStep() {
+  if (!wizState) return;
+  const stepNames = [
+    "第 1 / 5 步 · 破题定锚",
+    "第 2 / 5 步 · 反向划界（排除噪音）",
+    "第 3 / 5 步 · 分析层面与情境",
+    "第 4 / 5 步 · 方法论与证据偏好",
+    "第 5 / 5 步 · OpenAlex 实时真实文献校准",
+  ];
+  document.getElementById("wizStepKicker").textContent = `苏格拉底选题向导 · ${stepNames[wizState.step - 1]}`;
+  document.querySelectorAll("#wizProgress .wiz-step-dot").forEach((dot, idx) => {
+    dot.classList.toggle("done", idx + 1 < wizState.step);
+    dot.classList.toggle("active", idx + 1 === wizState.step);
+  });
+
+  const backBtn = document.getElementById("wizBackBtn");
+  const skipBtn = document.getElementById("wizSkipBtn");
+  const nextBtn = document.getElementById("wizNextBtn");
+  const wizErr = document.getElementById("wizError");
+  wizErr.classList.remove("show");
+  backBtn.style.display = wizState.step > 1 ? "inline-block" : "none";
+  skipBtn.style.display = wizState.step >= 2 && wizState.step <= 4 ? "inline-block" : "none";
+  nextBtn.disabled = wizState.saving;
+  nextBtn.textContent = wizState.step === 5
+    ? (wizState.saving ? "正在生成并保存…" : "✓ 确认保存此选题")
+    : "下一步 →";
+
+  const body = document.getElementById("wizBody");
+  const preset = getPresetById(wizState.presetId);
+  const currentRole = (document.querySelector('input[name="role"]:checked') || { value: "grad" }).value;
+
+  if (wizState.step === 1) {
+    const tensions = preset ? preset.tensions : [
+      "政策或技术冲击在提升效率的同时，引发了哪些反直觉的分配或行为扭曲？",
+      "既有理论的边界条件在中国或新兴市场情境下为何出现失效？",
+      "不同制度或激励结构下，竞争性机制究竟哪一条主导了实证结果？",
+    ];
+    body.innerHTML = `
+      <div class="wiz-q-title">您当前最想追踪哪一个经管研究议题？</div>
+      <div class="wiz-q-desc">可点选下方高频经管破题方向，或直接输入您正在做的毕设、学位论文或课题方向。</div>
+      <div class="wiz-chips">
+        ${SOCRATIC_PRESETS.map(p => `
+          <button type="button" class="wiz-chip ${wizState.presetId === p.id ? "active" : ""}" data-wiz-preset="${p.id}">
+            ${esc(p.label)}
+          </button>`).join("")}
+      </div>
+      <input type="text" id="wizTopicInput" class="wiz-input" placeholder="或自由输入议题，如：数字人民币与商业银行竞争 / 跨境电商合规" value="${esc(wizState.topicName)}" maxlength="48">
+      <div class="wiz-subbox" id="wizTensionBox" style="display:${wizState.topicName.trim() ? "block" : "none"};">
+        <div class="wiz-sublabel">苏格拉底追问：在「<span id="wizTopicEcho">${esc(wizState.topicName)}</span>」中，您最想深挖哪一个反直觉张力？</div>
+        <div class="wiz-chips">
+          ${tensions.map((t, i) => `
+            <button type="button" class="wiz-chip ${wizState.tension === t ? "active" : ""}" data-wiz-tension="${i}">
+              ${esc(t)}
+            </button>`).join("")}
+        </div>
+        <input type="text" id="wizCustomTension" class="wiz-input" placeholder="也可一句话写下您自己的核心疑问（选填）" value="${esc(wizState.customTension)}" maxlength="140">
+      </div>
+    `;
+    body.querySelectorAll("[data-wiz-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = getPresetById(btn.dataset.wizPreset);
+        if (!p) return;
+        wizState.presetId = p.id;
+        wizState.topicName = p.label;
+        wizState.tension = p.tensions[0];
+        wizState.customTension = "";
+        renderWizardStep();
+      });
+    });
+    const topicInput = document.getElementById("wizTopicInput");
+    topicInput.addEventListener("input", () => {
+      wizState.topicName = topicInput.value;
+      const matchedPreset = SOCRATIC_PRESETS.find(p => p.label === wizState.topicName.trim());
+      wizState.presetId = matchedPreset ? matchedPreset.id : "";
+      const box = document.getElementById("wizTensionBox");
+      box.style.display = wizState.topicName.trim() ? "block" : "none";
+      document.getElementById("wizTopicEcho").textContent = wizState.topicName.trim();
+    });
+    body.querySelectorAll("[data-wiz-tension]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        wizState.tension = tensions[Number(btn.dataset.wizTension)] || "";
+        wizState.customTension = "";
+        renderWizardStep();
+      });
+    });
+    const ct = document.getElementById("wizCustomTension");
+    if (ct) {
+      ct.addEventListener("input", () => {
+        wizState.customTension = ct.value;
+      });
+    }
+  } else if (wizState.step === 2) {
+    const noiseList = preset ? preset.noiseOptions : [
+      { label: "纯计算机/工程算法评测", term: "benchmark" },
+      { label: "纯医学/临床生物实验", term: "clinical trial" },
+      { label: "纯硬件制造工艺", term: "hardware" },
+      { label: "加密货币价格投机", term: "cryptocurrency" },
+      { label: "纯法条注释或历史综述", term: "literature review" },
+    ];
+    body.innerHTML = `
+      <div class="wiz-q-title">哪些“沾边但不想看”的噪音方向需要自动屏蔽？</div>
+      <div class="wiz-q-desc">先划出不看的边界，能大幅减少跨学科同名词汇干扰。点选即可加入排除列表（<code>exclude_terms</code>）。</div>
+      <div class="wiz-chips">
+        ${noiseList.map(n => `
+          <button type="button" class="wiz-chip noise ${wizState.excludeTerms.includes(n.term) ? "active" : ""}" data-noise-term="${esc(n.term)}">
+            ✕ ${esc(n.label)} (${esc(n.term)})
+          </button>`).join("")}
+      </div>
+      <div class="wiz-inline-add">
+        <input type="text" id="wizExclInput" class="wiz-input" placeholder="自由输入额外排除词（中英文均可，如 算力芯片 / bitcoin）" maxlength="40">
+        <button type="button" class="btn-outline" id="wizAddExclBtn" style="white-space:nowrap;">+ 排除</button>
+      </div>
+      <div class="selected-j-tags">
+        ${wizState.excludeTerms.length
+          ? wizState.excludeTerms.map((term, idx) => `
+              <span class="sel-j-tag">
+                <span>排除：${esc(term)}</span>
+                <button type="button" data-rm-excl="${idx}" aria-label="移除排除词">&times;</button>
+              </span>`).join("")
+          : `<span style="font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);">暂未设置排除词（可点击上方常见噪音或跳过）</span>`}
+      </div>
+    `;
+    body.querySelectorAll("[data-noise-term]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.noiseTerm;
+        if (wizState.excludeTerms.includes(t)) {
+          wizState.excludeTerms = wizState.excludeTerms.filter(x => x !== t);
+        } else if (wizState.excludeTerms.length < 10) {
+          wizState.excludeTerms.push(t);
+        }
+        renderWizardStep();
+      });
+    });
+    const addExcl = () => {
+      const inp = document.getElementById("wizExclInput");
+      const val = inp.value.trim();
+      if (val && wizState.excludeTerms.length < 10 && !wizState.excludeTerms.some(x => x.toLowerCase() === val.toLowerCase())) {
+        wizState.excludeTerms.push(val);
+        renderWizardStep();
+      }
+    };
+    document.getElementById("wizAddExclBtn").addEventListener("click", addExcl);
+    document.getElementById("wizExclInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); addExcl(); }
+    });
+    body.querySelectorAll("[data-rm-excl]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        wizState.excludeTerms.splice(Number(btn.dataset.rmExcl), 1);
+        renderWizardStep();
+      });
+    });
+  } else if (wizState.step === 3) {
+    body.innerHTML = `
+      <div class="wiz-q-title">您更关注哪一层面的分析与样本情境？</div>
+      <div class="wiz-q-desc">分析层面可多选，样本情境可单选，帮助每日筛选更贴合您的数据与论文语境。</div>
+      <div class="wiz-sublabel">1. 分析层面（可多选）</div>
+      <div class="wiz-chips">
+        ${LEVEL_OPTIONS.map(lv => `
+          <button type="button" class="wiz-chip ${wizState.levels.includes(lv) ? "active" : ""}" data-wiz-level="${esc(lv)}">
+            ${esc(lv)}
+          </button>`).join("")}
+      </div>
+      <div class="wiz-sublabel" style="margin-top:10px;">2. 样本与制度情境（单选）</div>
+      <div class="wiz-chips">
+        ${REGION_OPTIONS.map(rg => `
+          <button type="button" class="wiz-chip ${wizState.region === rg ? "active" : ""}" data-wiz-region="${esc(rg)}">
+            ${esc(rg)}
+          </button>`).join("")}
+      </div>
+    `;
+    body.querySelectorAll("[data-wiz-level]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lv = btn.dataset.wizLevel;
+        if (wizState.levels.includes(lv)) {
+          wizState.levels = wizState.levels.filter(x => x !== lv);
+        } else {
+          wizState.levels.push(lv);
+        }
+        renderWizardStep();
+      });
+    });
+    body.querySelectorAll("[data-wiz-region]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        wizState.region = btn.dataset.wizRegion;
+        renderWizardStep();
+      });
+    });
+  } else if (wizState.step === 4) {
+    body.innerHTML = `
+      <div class="wiz-q-title">您偏好的方法论与实证证据类型？</div>
+      <div class="wiz-q-desc">可多选偏好的研究方法，并设置该选题在每日邮件中的置顶优先级。</div>
+      <div class="wiz-sublabel">1. 方法论偏好（可多选）</div>
+      <div class="wiz-chips">
+        ${METHOD_OPTIONS.map(m => `
+          <button type="button" class="wiz-chip ${wizState.methods.includes(m) ? "active" : ""}" data-wiz-method="${esc(m)}">
+            ${esc(m)}
+          </button>`).join("")}
+      </div>
+      <div class="wiz-sublabel" style="margin-top:10px;">2. 推送优先级</div>
+      <div class="wiz-chips">
+        <button type="button" class="wiz-chip ${wizState.priority === "must" ? "active" : ""}" data-wiz-prio="must">高优先（命中即重点置顶）</button>
+        <button type="button" class="wiz-chip ${wizState.priority === "normal" ? "active" : ""}" data-wiz-prio="normal">常规追踪（与大盘均衡呈现）</button>
+      </div>
+    `;
+    body.querySelectorAll("[data-wiz-method]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const m = btn.dataset.wizMethod;
+        if (m.startsWith("不限方法")) {
+          wizState.methods = [m];
+        } else {
+          wizState.methods = wizState.methods.filter(x => !x.startsWith("不限方法"));
+          if (wizState.methods.includes(m)) {
+            wizState.methods = wizState.methods.filter(x => x !== m);
+          } else {
+            wizState.methods.push(m);
+          }
+        }
+        renderWizardStep();
+      });
+    });
+    body.querySelectorAll("[data-wiz-prio]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        wizState.priority = btn.dataset.wizPrio;
+        renderWizardStep();
+      });
+    });
+  } else if (wizState.step === 5) {
+    const previewProfile = buildDeterministicTopicProfile(wizState, currentRole);
+    let papersHtml = "";
+    if (wizState.loadingPapers) {
+      papersHtml = `<div class="wiz-subbox" style="text-align:center;font-family:var(--font-sans);font-size:13px;color:var(--ink-soft);">正在直连 OpenAlex 拉取近 2 年经管核心顶刊真实文献进行反向校准…</div>`;
+    } else if (wizState.papers.length) {
+      papersHtml = `<div class="wiz-paper-list">${wizState.papers.map((p, idx) => {
+        const v = wizState.votes[p.id] || "";
+        const noiseCands = v === "dislike" ? extractNoiseCandidatesFromPaper(p) : [];
+        return `
+          <div class="wiz-paper-card ${v === "like" ? "liked" : v === "dislike" ? "disliked" : ""}">
+            <div>
+              ${p.url
+                ? `<a class="wiz-paper-title" href="${esc(p.url)}" target="_blank" rel="noopener">${idx + 1}. ${esc(p.title)} ↗</a>`
+                : `<span class="wiz-paper-title">${idx + 1}. ${esc(p.title)}</span>`}
+            </div>
+            <div class="wiz-paper-meta">${esc(p.journal)} · ${esc(p.year)}${p.abstract ? `<br>${esc(p.abstract.slice(0, 140))}…` : ""}</div>
+            <div class="wiz-paper-actions">
+              <button type="button" class="wiz-vote-btn like ${v === "like" ? "active" : ""}" data-vote="like" data-pid="${esc(p.id)}">👍 想看（匹配）</button>
+              <button type="button" class="wiz-vote-btn dislike ${v === "dislike" ? "active" : ""}" data-vote="dislike" data-pid="${esc(p.id)}">👎 跑偏（补充排除）</button>
+            </div>
+            ${v === "dislike" ? `
+              <div class="wiz-noise-suggest">
+                <span>点击一键排除噪音词：</span>
+                ${noiseCands.map(nc => `
+                  <button type="button" class="j-pick-chip" data-add-cal-excl="${esc(nc)}">+ 排除 ${esc(nc)}</button>`).join("")}
+              </div>` : ""}
+          </div>`;
+      }).join("")}</div>`;
+    } else {
+      papersHtml = `<div class="wiz-subbox" style="font-family:var(--font-sans);font-size:12.5px;color:var(--ink-soft);">${esc(wizState.paperError || "暂无校准样例。")}</div>`;
+    }
+
+    body.innerHTML = `
+      <div class="wiz-q-title">用近 2 年顶刊真实论文做一次反向校准</div>
+      <div class="wiz-q-desc" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span>标记「想看」或「跑偏」可立即收紧排除词；不满意可随时重新拉取验证。</span>
+        <button type="button" class="btn-outline" id="wizRefreshPapersBtn" style="padding:4px 10px;font-size:12px;">🔄 重新拉取校准文献</button>
+      </div>
+      ${papersHtml}
+      <div class="wiz-profile-preview">
+        <div><strong>即将保存的选题画像（Topic Profile）：</strong>${esc(previewProfile.topic_name)}</div>
+        <div><strong>核心追问：</strong>${esc(previewProfile.core_question)}</div>
+        <div><strong>关键词：</strong>${esc(previewProfile.include_terms.slice(0, 6).join(" · "))}</div>
+        <div><strong>排除噪音：</strong>${esc(previewProfile.exclude_terms.length ? previewProfile.exclude_terms.join(" / ") : "无")}</div>
+        <div><strong>筛选标尺：</strong>${esc(previewProfile.screening_rubric)}</div>
+      </div>
+    `;
+
+    document.getElementById("wizRefreshPapersBtn").addEventListener("click", () => {
+      fetchOpenAlexCalibrationPapers();
+    });
+    body.querySelectorAll("[data-vote]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const pid = btn.dataset.pid;
+        const vote = btn.dataset.vote;
+        wizState.votes[pid] = wizState.votes[pid] === vote ? "" : vote;
+        renderWizardStep();
+      });
+    });
+    body.querySelectorAll("[data-add-cal-excl]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const term = btn.dataset.addCalExcl;
+        if (term && wizState.excludeTerms.length < 10 && !wizState.excludeTerms.some(x => x.toLowerCase() === term.toLowerCase())) {
+          wizState.excludeTerms.push(term);
+          renderWizardStep();
+        }
+      });
+    });
+  }
+}
+
+async function finalizeAndSaveWizardTopic() {
+  if (!wizState || wizState.saving) return;
+  const currentRole = (document.querySelector('input[name="role"]:checked') || { value: "grad" }).value;
+  const profile = buildDeterministicTopicProfile(wizState, currentRole);
+
+  if (API_CONFIG.refineTopicUrl) {
+    wizState.saving = true;
+    renderWizardStep();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    try {
+      const likedTitles = wizState.papers.filter(p => wizState.votes[p.id] === "like").map(p => p.title).slice(0, 3);
+      const dislikedTitles = wizState.papers.filter(p => wizState.votes[p.id] === "dislike").map(p => p.title).slice(0, 3);
+      const resp = await fetch(API_CONFIG.refineTopicUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic_name: profile.topic_name,
+          tension: wizState.customTension || wizState.tension,
+          include_terms: profile.include_terms,
+          exclude_terms: profile.exclude_terms,
+          context_pref: profile.context_pref,
+          method_pref: profile.method_pref,
+          role: currentRole,
+          liked_titles: likedTitles,
+          disliked_titles: dislikedTitles,
+        }),
+        signal: controller.signal,
+      });
+      if (resp.ok) {
+        const res = await resp.json().catch(() => ({}));
+        if (res && res.ok && !res.fallback) {
+          if (res.core_question) profile.core_question = String(res.core_question).slice(0, 180);
+          if (res.screening_rubric) profile.screening_rubric = String(res.screening_rubric).slice(0, 240);
+        }
+      }
+    } catch {
+      // 网络失败或限流时无缝使用前端确定性规则生成的 profile，零报错
+    } finally {
+      clearTimeout(timer);
+      wizState.saving = false;
+    }
+  }
+
+  const dupIdx = selectedTopics.findIndex(t => t.topic_name.toLowerCase() === profile.topic_name.toLowerCase());
+  if (dupIdx >= 0) {
+    selectedTopics[dupIdx] = profile;
+  } else if (selectedTopics.length < 3) {
+    selectedTopics.push(profile);
+  }
+  renderSavedTopics();
+  closeModal("socraticModal");
+}
+
+document.getElementById("openSocraticBtn").addEventListener("click", () => {
+  if (selectedTopics.length >= 3) return;
+  wizState = createInitialWizState();
+  openModal("socraticModal");
+  renderWizardStep();
+});
+
+document.getElementById("wizBackBtn").addEventListener("click", () => {
+  if (!wizState || wizState.step <= 1) return;
+  wizState.step -= 1;
+  renderWizardStep();
+});
+
+document.getElementById("wizSkipBtn").addEventListener("click", () => {
+  if (!wizState || wizState.step >= 5) return;
+  wizState.step += 1;
+  if (wizState.step === 5) {
+    fetchOpenAlexCalibrationPapers();
+  } else {
+    renderWizardStep();
+  }
+});
+
+document.getElementById("wizNextBtn").addEventListener("click", () => {
+  if (!wizState) return;
+  const wizErr = document.getElementById("wizError");
+  if (wizState.step === 1) {
+    if (!wizState.topicName.trim()) {
+      wizErr.textContent = "请先点选一个高频经管议题，或自由输入您的研究主题。";
+      wizErr.classList.add("show");
+      return;
+    }
+    wizState.step = 2;
+    renderWizardStep();
+    return;
+  }
+  if (wizState.step < 5) {
+    wizState.step += 1;
+    if (wizState.step === 5) {
+      fetchOpenAlexCalibrationPapers();
+    } else {
+      renderWizardStep();
+    }
+    return;
+  }
+  finalizeAndSaveWizardTopic();
+});
+
 // 订阅提交
 const subForm = document.getElementById("subForm");
 const submitBtn = document.getElementById("submitBtn");
@@ -1906,16 +3250,18 @@ const demoNotice = document.getElementById("demoNotice");
 subForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const email = emailInput.value.trim();
-  const pref = (subForm.querySelector('input[name="pref"]:checked') || { value: "all" }).value;
+  const role = (subForm.querySelector('input[name="role"]:checked') || { value: "grad" }).value;
+  const track_packs = [...selectedTrackPacks];
+  const preference = deriveLegacyPreference(track_packs);
 
   if (!email) {
-    errorMsg.textContent = "请先输入您的邮箱地址（例如 123456@qq.com）。";
+    errorMsg.textContent = "请先输入您的邮箱地址（如高校 .edu.cn 邮箱或 123456@qq.com）。";
     errorMsg.classList.add("show");
     emailInput.focus();
     return;
   }
   if (!EMAIL_RE.test(email)) {
-    errorMsg.textContent = "邮箱格式似乎不太对，请检查是否包含 @ 和后缀（如 @qq.com / @163.com）。";
+    errorMsg.textContent = "邮箱格式似乎不太对，请检查是否包含 @ 和正确后缀（如 .edu.cn / @qq.com / @163.com）。";
     errorMsg.classList.add("show");
     emailInput.focus();
     return;
@@ -1925,34 +3271,49 @@ subForm.addEventListener("submit", async (e) => {
   submitBtn.disabled = true;
   submitBtn.innerHTML = "<span>正在为您登记订阅…</span>";
 
+  const payload = {
+    email,
+    role,
+    track_packs,
+    preference,
+    custom_journals: selectedJournals,
+    custom_topics: selectedTopics,
+  };
+
   try {
     let isDemo = false;
     if (API_CONFIG.subscribeUrl) {
       const resp = await fetch(API_CONFIG.subscribeUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, preference: pref, custom_journals: selectedJournals }),
+        body: JSON.stringify(payload),
       });
       const res = await resp.json().catch(() => ({}));
       if (!resp.ok) throw new Error(res.message || "提交失败，请稍后重试。");
     } else {
-      // 交互演示模式：存入 localStorage 便于测试订阅与退订闭环
-      await new Promise(r => setTimeout(r, 420));
+      // 前端完整交互演示模式：存入 localStorage 便于体验订阅、选题画像与退订闭环
+      await new Promise(r => setTimeout(r, 380));
       isDemo = true;
       const saved = JSON.parse(localStorage.getItem("academic_demo_subs") || "[]");
       const filtered = saved.filter(x => (typeof x === "string" ? x : x.email) !== email.toLowerCase());
-      filtered.push({ email: email.toLowerCase(), preference: pref, custom_journals: selectedJournals });
+      filtered.push({ ...payload, email: email.toLowerCase() });
       localStorage.setItem("academic_demo_subs", JSON.stringify(filtered));
     }
 
-    const customLine = selectedJournals.length
-      ? `<div><strong>额外加追：</strong>${selectedJournals.map(j => esc(j.name)).join("、")}（有更新将在邮件顶部置顶展示）</div>`
+    const packNames = track_packs.map(k => (TRACK_PACK_META[k] || { label: k }).label).join(" + ");
+    const customJLine = selectedJournals.length
+      ? `<div><strong>额外加追期刊：</strong>${selectedJournals.map(j => esc(j.name)).join("、")}</div>`
+      : "";
+    const customTLine = selectedTopics.length
+      ? `<div><strong>苏格拉底定制选题：</strong>${selectedTopics.map(t => esc(t.topic_name)).join("、")}（命中将为您专属置顶红标）</div>`
       : "";
     receiptDetail.innerHTML =
       `<div><strong>订阅邮箱：</strong>${esc(email)}</div>` +
-      `<div><strong>阅读偏好：</strong>${esc(PREF_LABELS[pref] || PREF_LABELS.all)}</div>` +
-      customLine +
-      `<div><strong>送达时间：</strong>每天早上 08:00（北京时间），每天仅 1 封</div>`;
+      `<div><strong>高校身份：</strong>${esc((ROLE_META[role] || ROLE_META.grad).label)}</div>` +
+      `<div><strong>经管方向包：</strong>${esc(packNames)}</div>` +
+      customTLine +
+      customJLine +
+      `<div><strong>送达时间：</strong>每天早上 08:00 前（北京时间），每天仅 1 封</div>`;
     demoNotice.style.display = isDemo ? "block" : "none";
     subForm.style.display = "none";
     successPanel.classList.add("show");
@@ -1970,7 +3331,11 @@ document.getElementById("subAnotherBtn").addEventListener("click", () => {
   subForm.style.display = "block";
   emailInput.value = "";
   selectedJournals = [];
+  selectedTopics = [];
+  selectedTrackPacks = ["all_econ_mgmt"];
   renderSelectedJournals();
+  renderSavedTopics();
+  renderTrackPackSelection();
   typoBanner.classList.remove("show");
   emailInput.focus();
 });
@@ -2055,7 +3420,9 @@ document.getElementById("unsubForm").addEventListener("submit", async (e) => {
       return;
     }
   } else {
-    const saved = JSON.parse(localStorage.getItem("academic_demo_subs") || "[]").filter(x => x !== email.toLowerCase());
+    const saved = JSON.parse(localStorage.getItem("academic_demo_subs") || "[]").filter(
+      x => (typeof x === "string" ? x : x.email) !== email.toLowerCase()
+    );
     localStorage.setItem("academic_demo_subs", JSON.stringify(saved));
   }
   msg.style.color = "var(--ok)";

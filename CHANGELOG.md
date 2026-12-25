@@ -1,5 +1,27 @@
 # 更新日志 · Changelog
 
+## 2026-12-25 — v2.5「高校经管种子推广版：身份分层 + 6 大方向包 + 苏格拉底 5 步向导 + 双发信通道」
+
+本期面向全国高校经管院系（50–200 人种子推广阶段）完成前后端、云端共享池与双发信通道的**完整代码升级**（其中 Cloudflare Worker 后端与 Resend 发信通道为**代码已就绪、待部署/待配置 Secret**）：
+
+- **统一高校身份分层 + 经管 6 大细分方向包契约**：
+  - 在公开门户（`docs/index.html`）、Cloudflare Worker（`backend/cloudflare-worker/worker.js`）、云端抓取（`fetch_and_summarize.py`）与个性化发信（`send_briefing.py`）全链路对齐 3 类高校读者身份（`undergrad` / `grad` / `faculty`）与 6 大经管细分方向包（`econ_macro_policy` / `finance_asset` / `mgmt_org_strategy` / `accounting_gov` / `marketing_ops_is` / `econometrics_methods`，默认 `all_econ_mgmt` 全经管均衡）。
+- **公开门户升级（`docs/index.html`）**：
+  - 新增高校读者身份单选卡（实时预览对应导读视角）、经管 6 大方向包快捷点选（最多 2 个，与 OpenAlex 实时搜刊共存），邮箱补全显式支持 `.edu.cn` 并补齐 `@foxmail.com` 及 `.edu.cm/.edu.con` 拼写纠错；
+  - 新增**混合轻量版「苏格拉底 5 步选题向导」**：1–4 步自适应追问树（破题定锚与反直觉张力、反向划界排除噪音、分析层面与中外情境、方法论与优先级）+ 第 5 步浏览器直连 OpenAlex 拉取近 2 年核心经管真实文献做 👍/👎 反向校准（零 LLM 成本）；支持末轮可选调用 `/api/topic-refine`，无后端 Key 或限流时无缝使用前端确定性规则生成 `Topic Profile`；最多保存 3 个定制选题；
+  - `API_CONFIG` 未配置时继续保持清晰的「前端完整交互演示模式」，绝不假装已接通线上后端。
+- **Cloudflare Worker 后端升级（`backend/cloudflare-worker/` · 代码已就绪、待部署）**：
+  - `/api/subscribe` 严格校验 `role`、`track_packs`（≤2）、`custom_journals`（≤5）、`custom_topics`（≤3 且限制单字段与总长度防 KV 滥用）；
+  - `/api/internal/subscribers` 升级返回含身份与选题的活跃订阅者列表、合并方向包白名单补充刊的 `custom_journal_pool`，以及按热度与优先级收敛至最多 12 条的 `custom_topic_pool`；
+  - 新增 `/api/topic-refine` 末轮可选轻量精炼接口（KV 单 IP 每日限流 5 次，超限返回 HTTP 429 + `{fallback: true}`，未配置 `REFINE_LLM_API_KEY` 直接返回 `{ok: true, fallback: true}`）；
+  - `wrangler.toml` Cron 调整为 `58 23 * * *`（北京时间每日 07:58，预留 2 分钟运行时间确保 08:00 前送达早八收件箱）；同步升级 [`backend/DEPLOY.md`](backend/DEPLOY.md)。
+- **云端共享池与双发信通道（`fetch_and_summarize.py` + `send_briefing.py` + `.github/workflows/daily_briefing.yml`）**：
+  - `fetch_and_summarize.py` 同步拉取并合并去重 `custom_topic_pool` 与方向包白名单补充刊（会计 JAE/JAR/TAR、营销信息系统 ISR/MISQ/POM），仍维持每日 1 次大模型调用；
+  - `send_briefing.py` 升级 `personalize_html_for_subscriber()` 实现逐封零成本个性化（身份导读语 + 定制选题红标 + 自定义期刊 + 细分方向包专属置顶），多人场景下严格隔离不同订阅者的私有选题互不串台且不重复堆叠；
+  - 新增 `--provider auto | gmail | resend` 双发信通道，纯标准库实现 Resend `/emails` HTTP API 投递（支持 CID 内联图 + PNG/HTML 附件），并在工作流中预留 `RESEND_API_KEY` 与 `RESEND_FROM` 可选 Secret（**代码已就绪、待配置 Secret**）。
+
+---
+
 ## 2026-12-22 — v2.1「苏格拉底选题定制 · 阶段 1 单人 MVP」
 
 本期完成**阶段 1 单人版苏格拉底选题定制**与空类防占位修复的完整代码实现（配置 GitHub Secret `CUSTOM_TOPICS` 或本地 `topics.json` 即可启用；未配置时 100% 向后兼容）：
@@ -12,7 +34,8 @@
   - 邮件原生 HTML 紧接报头新增复古「定制选题直击」置顶区块（与模式 A「为您特别追踪」自动去重防堆叠），精读卡片底部新增复古印墨细线框「苏格拉底追问」；
   - 头版 PNG 报目栏在 `topic_matched > 0` 时展示朱红「选题命中 X 篇」角标，严守 PNG + HTML ≤ 520 KB 预算；
   - 离线交互 HTML 新增「定制选题（N）」筛选按钮、朱红选题徽章、`relevance_note` 与 `socratic_questions`；纯文本回退同步输出。
-- **未上线说明**：**阶段 2（门户 Web 苏格拉底对话与 Cloudflare Worker 多人定制后端）仍未部署**；公开静态门户 <https://mileshan13.github.io/academic-newspaper/> 仅维持每日样报自动同步。
+
+---
 
 ## 2026-12-09 — v2.0「复古订阅门户 + 模式 A 架构」
 
@@ -20,10 +43,7 @@
 
 - **复古报刊订阅门户**（`docs/index.html`，GitHub Pages 在线阅报）：常用邮箱一键补全、拼写防手误、OpenAlex 实时搜刊自动获取 ISSN、一键退订。
 - **模式 A 架构**：公共期刊池扩容 + 个人「为您特别追踪」置顶栏；合并全部订阅者加追的额外期刊统一抓取、仅调用 1 次大模型，成本恒定；发信时逐封隐私定制专属置顶区与一键退订链接。
-- **Cloudflare Workers + KV 后端**（`backend/cloudflare-worker/`，**代码已就绪、尚未部署**）：隐私 KV 订阅库 + 每天 08:00 精准触发 `workflow_dispatch`，解决 GitHub 原生 `schedule` 偶发延迟/丢单问题。
-- **公开订阅门户**：静态门户已上线 <https://mileshan13.github.io/academic-newspaper/>（今日样报自动同步）；**订阅/退订后端未接通**——`docs/index.html` 的 `API_CONFIG` 仍为空，需部署 Worker 后回填地址。
+- **Cloudflare Workers + KV 后端**（`backend/cloudflare-worker/`，**代码已就绪、尚未部署**）：隐私 KV 订阅库 + 精准触发 `workflow_dispatch`，解决 GitHub 原生 `schedule` 偶发延迟/丢单问题。
 - **隐私与安全**：公开仓库完成脱敏（零个人邮箱/密钥）；订阅者真实邮箱经 GitHub Secrets（`RECIPIENTS`）注入；`sent_dates` 当日幂等锁 + 错峰双保险定时（07:37 / 08:17 CST）。
-
-> ⚠️ **待办**：按 [`backend/DEPLOY.md`](backend/DEPLOY.md) 部署 Cloudflare Worker + KV，并将 Worker 地址回填 `docs/index.html` 与 GitHub Secrets（`SUBSCRIBER_API_URL` / `SUBSCRIBER_API_TOKEN`）。
 
 详见 [`README.md`](README.md) 与 [`backend/DEPLOY.md`](backend/DEPLOY.md)。

@@ -76,6 +76,73 @@ EXPANDED_WHITELIST_ISSNS = {
     "0170-8406": ("Organization Studies", "OrgStud", "mgmt"),
 }
 
+# 高校经管种子推广版 v2.5 统一契约：3 类高校读者身份 + 6 大细分方向包（与 Worker / 门户 / send_briefing 对齐）
+VALID_ROLES = ("undergrad", "grad", "faculty")
+MAX_SHARED_TOPIC_POOL = 12
+
+TRACK_PACKS = {
+    "all_econ_mgmt": {
+        "label": "全经管均衡",
+        "core_issns": tuple(ECON_FIN_ISSN_MAP.keys()) + tuple(MGMT_ISSN_MAP.keys()),
+        "supplement_issns": (),
+        "cn_journals": ("中国工业经济", "管理科学学报"),
+        "include_nber": True,
+        "keywords": (),
+    },
+    "econ_macro_policy": {
+        "label": "宏观经济与公共政策",
+        "core_issns": ("0002-8282", "0012-9682", "0022-3808", "0033-5533", "0034-6527"),
+        "supplement_issns": (),
+        "cn_journals": ("中国工业经济",),
+        "include_nber": True,
+        "keywords": (),
+    },
+    "finance_asset": {
+        "label": "公司金融与资本市场",
+        "core_issns": ("0022-1082", "0304-405X", "0893-9454", "0002-8282"),
+        "supplement_issns": (),
+        "cn_journals": (),
+        "include_nber": True,
+        "keywords": (),
+    },
+    "mgmt_org_strategy": {
+        "label": "战略管理与组织行为",
+        "core_issns": ("0001-4273", "0363-7425", "0001-8392", "1047-7039", "0143-2095", "0149-2063"),
+        "supplement_issns": (),
+        "cn_journals": ("管理科学学报",),
+        "include_nber": False,
+        "keywords": (),
+    },
+    "accounting_gov": {
+        "label": "会计审计与公司治理",
+        "core_issns": ("0022-1082", "0304-405X"),
+        "supplement_issns": ("0165-4101", "0021-8456", "0001-4826"),
+        "cn_journals": ("管理科学学报",),
+        "include_nber": False,
+        "keywords": (),
+    },
+    "marketing_ops_is": {
+        "label": "营销、运营与数智信息系统",
+        "core_issns": ("0025-1909", "0030-364X", "0732-2399", "0093-5301"),
+        "supplement_issns": ("1047-7047", "0276-7783", "1059-1478"),
+        "cn_journals": ("管理科学学报",),
+        "include_nber": False,
+        "keywords": (),
+    },
+    "econometrics_methods": {
+        "label": "计量方法与因果推断",
+        "core_issns": ("0012-9682", "0002-8282", "0033-5533", "0022-3808", "0034-6527", "0025-1909"),
+        "supplement_issns": (),
+        "cn_journals": (),
+        "include_nber": False,
+        "keywords": (
+            "causal", "difference-in-differences", "did", "regression discontinuity", "rdd",
+            "instrumental variable", "synthetic control", "econometric", "identification",
+            "因果", "双重差分", "断点回归", "工具变量", "合成控制", "计量", "识别策略",
+        ),
+    },
+}
+
 # 预置 1930s 复古铜版主题画库
 ILLUSTRATION_THEMES = {
     "ai_tech": {
@@ -138,6 +205,90 @@ def _normalize_str_list(val):
     return []
 
 
+def _normalize_topic_entry(t, idx=1):
+    if not isinstance(t, dict):
+        return None
+    topic_name = str(t.get("topic_name") or "").strip()[:48]
+    if not topic_name:
+        return None
+    priority = str(t.get("priority") or "normal").strip().lower()
+    if priority not in ("must", "normal"):
+        priority = "normal"
+    return {
+        "id": str(t.get("id") or f"topic_{idx}").strip()[:48],
+        "topic_name": topic_name,
+        "core_question": str(t.get("core_question") or "").strip()[:180],
+        "include_terms": _normalize_str_list(t.get("include_terms"))[:12],
+        "exclude_terms": _normalize_str_list(t.get("exclude_terms"))[:12],
+        "context_pref": str(t.get("context_pref") or "").strip()[:80],
+        "method_pref": _normalize_str_list(t.get("method_pref"))[:6],
+        "priority": priority,
+        "screening_rubric": str(t.get("screening_rubric") or "").strip()[:240],
+    }
+
+
+def merge_topic_configs(base_cfg, remote_topics, max_topics=MAX_SHARED_TOPIC_POOL):
+    """合并本地/Secret CUSTOM_TOPICS 与模式 A 云端去重聚合选题池，上限收敛至 max_topics 条保证每日大模型成本恒定。"""
+    cfg = dict(base_cfg or _empty_topics_config())
+    merged_map = {}
+    order = []
+
+    def _upsert(raw_t):
+        norm = _normalize_topic_entry(raw_t, idx=len(order) + 1)
+        if not norm:
+            return
+        key = norm["topic_name"].lower()
+        if key not in merged_map:
+            if len(order) >= max_topics:
+                return
+            merged_map[key] = norm
+            order.append(key)
+        else:
+            cur = merged_map[key]
+            if norm["priority"] == "must":
+                cur["priority"] = "must"
+            if not cur["core_question"] and norm["core_question"]:
+                cur["core_question"] = norm["core_question"]
+            if not cur["screening_rubric"] and norm["screening_rubric"]:
+                cur["screening_rubric"] = norm["screening_rubric"]
+            if not cur["context_pref"] and norm["context_pref"]:
+                cur["context_pref"] = norm["context_pref"]
+            cur["include_terms"] = _normalize_str_list(cur["include_terms"] + norm["include_terms"])[:12]
+            cur["exclude_terms"] = _normalize_str_list(cur["exclude_terms"] + norm["exclude_terms"])[:12]
+            cur["method_pref"] = _normalize_str_list(cur["method_pref"] + norm["method_pref"])[:6]
+
+    for t in (cfg.get("topics") or []):
+        _upsert(t)
+    for t in (remote_topics or []):
+        _upsert(t)
+
+    cfg["topics"] = [merged_map[k] for k in order]
+    return cfg
+
+
+def collect_track_pack_supplement_issns(subscribers):
+    """当活跃订阅者选中需要白名单补充刊的细分方向包（如会计/营销信息系统）时，自动收集对应 ISSN 并入共享拉取池。"""
+    sup_map = {}
+    default_issns = set(ECON_FIN_ISSN_MAP.keys()) | set(MGMT_ISSN_MAP.keys())
+    for sub in subscribers or []:
+        if not isinstance(sub, dict):
+            continue
+        packs = sub.get("track_packs") or []
+        if isinstance(packs, str):
+            packs = [packs]
+        for pk in packs:
+            meta = TRACK_PACKS.get(str(pk).strip())
+            if not meta:
+                continue
+            for issn in meta.get("supplement_issns") or ():
+                up = issn.upper()
+                if up in default_issns or up in sup_map:
+                    continue
+                if up in EXPANDED_WHITELIST_ISSNS:
+                    sup_map[up] = EXPANDED_WHITELIST_ISSNS[up]
+    return sup_map
+
+
 def load_custom_topics(topics_path=None):
     """加载苏格拉底定制选题配置：优先读环境变量 CUSTOM_TOPICS，其次读本地 topics.json。
     兼容完整对象格式与直接传入 topics 列表；未配置或为空时返回空配置，确保 100% 向后兼容。
@@ -186,24 +337,9 @@ def load_custom_topics(topics_path=None):
 
     norm_topics = []
     for idx, t in enumerate(raw_topics, 1):
-        if not isinstance(t, dict):
-            continue
-        topic_name = str(t.get("topic_name") or "").strip()
-        if not topic_name:
-            continue
-        norm_topics.append(
-            {
-                "id": str(t.get("id") or f"topic_{idx}").strip(),
-                "topic_name": topic_name,
-                "core_question": str(t.get("core_question") or "").strip(),
-                "include_terms": _normalize_str_list(t.get("include_terms")),
-                "exclude_terms": _normalize_str_list(t.get("exclude_terms")),
-                "context_pref": str(t.get("context_pref") or "").strip(),
-                "method_pref": _normalize_str_list(t.get("method_pref")),
-                "priority": str(t.get("priority") or "normal").strip().lower(),
-                "screening_rubric": str(t.get("screening_rubric") or "").strip(),
-            }
-        )
+        norm = _normalize_topic_entry(t, idx=idx)
+        if norm:
+            norm_topics.append(norm)
     cfg["topics"] = norm_topics
     return cfg
 
@@ -659,11 +795,11 @@ def item_dedup_key(item):
 
 
 def pull_remote_subscribers():
-    """模式 A：从云端订阅 API 拉取活跃读者与去重后的自定义期刊池（未配置时优雅跳过）。"""
+    """模式 A（v2.5）：从云端订阅 API 拉取活跃读者、去重自定义期刊池（含方向包白名单补充刊）与共享选题池（未配置时优雅跳过）。"""
     api_base = (os.environ.get("SUBSCRIBER_API_URL") or "").strip().rstrip("/")
     api_token = (os.environ.get("SUBSCRIBER_API_TOKEN") or "").strip()
     if not api_base or not api_token:
-        return [], {}
+        return [], {}, []
     url = f"{api_base}/api/internal/subscribers"
     try:
         req = urllib.request.Request(
@@ -675,18 +811,51 @@ def pull_remote_subscribers():
         subs = data.get("subscribers") or []
         custom_map = {}
         default_issns = set(ECON_FIN_ISSN_MAP.keys()) | set(MGMT_ISSN_MAP.keys())
+
+        # 1) 合并云端 custom_journal_pool
         for item in data.get("custom_journal_pool") or []:
+            if not isinstance(item, dict):
+                continue
             issn = (item.get("issn") or "").strip().upper()
             name = (item.get("name") or "").strip()
-            if issn and name and issn not in default_issns:
-                custom_map[issn] = (name, name[:18])
+            if not issn or not name or issn in default_issns:
+                continue
+            if issn in EXPANDED_WHITELIST_ISSNS:
+                custom_map[issn] = EXPANDED_WHITELIST_ISSNS[issn]
+            else:
+                abbr = (item.get("abbr") or name[:18]).strip()
+                cat = item.get("category") if item.get("category") in ("econ_fin", "mgmt") else "mgmt"
+                custom_map[issn] = (name, abbr, cat)
+
+        # 2) 按活跃订阅者选中的经管细分方向包自动补齐所需白名单补充刊（如会计 JAE/JAR/TAR、营销信息系统 ISR/MISQ/POM）
+        for issn, meta in collect_track_pack_supplement_issns(subs).items():
+            if issn not in custom_map:
+                custom_map[issn] = meta
+
+        # 3) 解析共享选题池（优先用 Worker 聚合后的 custom_topic_pool，否则从订阅者 custom_topics 本地汇聚）
+        raw_topic_pool = data.get("custom_topic_pool")
+        if not isinstance(raw_topic_pool, list):
+            raw_topic_pool = []
+            for s in subs:
+                if isinstance(s, dict):
+                    raw_topic_pool.extend(s.get("custom_topics") or [])
+        remote_topics = merge_topic_configs(_empty_topics_config(), raw_topic_pool, max_topics=MAX_SHARED_TOPIC_POOL)["topics"]
+
         with open(SUBSCRIBERS_CACHE_PATH, "w", encoding="utf-8") as fh:
-            json.dump({"api_base": api_base, "subscribers": subs}, fh, ensure_ascii=False, indent=2)
-        print(f"      已同步云端订阅名单：{len(subs)} 位读者，额外加追期刊 {len(custom_map)} 种")
-        return subs, custom_map
+            json.dump(
+                {"api_base": api_base, "subscribers": subs, "custom_topic_pool": remote_topics},
+                fh,
+                ensure_ascii=False,
+                indent=2,
+            )
+        print(
+            f"      已同步云端订阅名单：{len(subs)} 位读者，"
+            f"共享加追期刊 {len(custom_map)} 种，共享定制选题 {len(remote_topics)} 项"
+        )
+        return subs, custom_map, remote_topics
     except Exception as exc:
         print(f"[WARN] 拉取云端订阅名单失败（将回退本地/Secret 配置）: {exc}", file=sys.stderr)
-        return [], {}
+        return [], {}, []
 
 
 def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic_cfg=None):
@@ -768,7 +937,7 @@ def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic
 
 
 def fetch_all_candidates(sent_keys, custom_issn_map=None, topic_cfg=None):
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
         futs = [
             pool.submit(fetch_openalex_batch, ECON_FIN_ISSN_MAP, "econ_fin", 35),
             pool.submit(fetch_openalex_batch, MGMT_ISSN_MAP, "mgmt", 35),
@@ -777,8 +946,23 @@ def fetch_all_candidates(sent_keys, custom_issn_map=None, topic_cfg=None):
             pool.submit(fetch_jmsc_cn, 8),
         ]
         if custom_issn_map:
-            # 模式 A 公共期刊池扩容：把所有订阅者加追的额外期刊一次性批量拉回
-            futs.append(pool.submit(fetch_openalex_batch, custom_issn_map, "mgmt", 20))
+            # 模式 A 公共期刊池扩容：按学科大类拆分（兼容 2 元组与 3 元组），一次性批量拉回
+            econ_custom = {}
+            mgmt_custom = {}
+            for issn, val in custom_issn_map.items():
+                if isinstance(val, (tuple, list)) and len(val) >= 3:
+                    name, abbr, cat = val[0], val[1], val[2]
+                else:
+                    name, abbr = val[0], val[1]
+                    cat = EXPANDED_WHITELIST_ISSNS[issn][2] if issn in EXPANDED_WHITELIST_ISSNS else "mgmt"
+                if cat == "econ_fin":
+                    econ_custom[issn] = (name, abbr)
+                else:
+                    mgmt_custom[issn] = (name, abbr)
+            if econ_custom:
+                futs.append(pool.submit(fetch_openalex_batch, econ_custom, "econ_fin", 20))
+            if mgmt_custom:
+                futs.append(pool.submit(fetch_openalex_batch, mgmt_custom, "mgmt", 20))
         all_items = []
         for fut in concurrent.futures.as_completed(futs):
             try:
@@ -1281,12 +1465,14 @@ def main():
 
     print(f"[1/3] 正在从 OpenAlex / NBER RSS / 中文顶刊官网抓取最新文献 ({dt.strftime('%Y-%m-%d')})...")
     topic_cfg = load_custom_topics()
+    _, custom_issn_map, remote_topics = pull_remote_subscribers()
+    if remote_topics:
+        topic_cfg = merge_topic_configs(topic_cfg, remote_topics, max_topics=MAX_SHARED_TOPIC_POOL)
     if topic_cfg.get("topics"):
         print(
             f"      已加载定制选题配置：{len(topic_cfg['topics'])} 项"
-            f"（跨刊白名单：{'已启用' if topic_cfg.get('expand_whitelist') else '未启用/预留'}）"
+            f"（含云端共享池 {len(remote_topics)} 项；跨刊白名单：{'已启用' if topic_cfg.get('expand_whitelist') else '未启用/预留'}）"
         )
-    _, custom_issn_map = pull_remote_subscribers()
     candidates = fetch_all_candidates(
         hist.get("sent_keys"), custom_issn_map=custom_issn_map, topic_cfg=topic_cfg
     )

@@ -586,5 +586,385 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
             self.assertNotIn("<div class='socratic-box'>", o2)
 
 
+class TestUniversityV25PromotionUpgrade(unittest.TestCase):
+    """高校经管种子推广版 v2.5 自动化测试：契约校验、模式 A 多人聚合与隔离、Resend/Gmail 双通道。"""
+
+    def test_roles_and_six_track_packs_contract_alignment(self):
+        expected_roles = {"undergrad", "grad", "faculty"}
+        expected_packs = {
+            "all_econ_mgmt",
+            "econ_macro_policy",
+            "finance_asset",
+            "mgmt_org_strategy",
+            "accounting_gov",
+            "marketing_ops_is",
+            "econometrics_methods",
+        }
+        self.assertEqual(set(fas.VALID_ROLES), expected_roles)
+        self.assertEqual(set(sb.ROLE_GUIDES.keys()), expected_roles)
+        self.assertEqual(set(fas.TRACK_PACKS.keys()), expected_packs)
+        self.assertEqual(set(sb.TRACK_PACKS.keys()), expected_packs)
+
+        # Verify accounting_gov and marketing_ops_is supplement ISSNs map into EXPANDED_WHITELIST_ISSNS
+        self.assertEqual(
+            set(fas.TRACK_PACKS["accounting_gov"]["supplement_issns"]),
+            {"0165-4101", "0021-8456", "0001-4826"},
+        )
+        self.assertEqual(
+            set(fas.TRACK_PACKS["marketing_ops_is"]["supplement_issns"]),
+            {"1047-7047", "0276-7783", "1059-1478"},
+        )
+        for pk in ("accounting_gov", "marketing_ops_is"):
+            for issn in fas.TRACK_PACKS[pk]["supplement_issns"]:
+                self.assertIn(issn, fas.EXPANDED_WHITELIST_ISSNS)
+
+        # Verify worker.js and docs/index.html also contain all contract keys
+        with open(os.path.join(ROOT, "backend", "cloudflare-worker", "worker.js"), encoding="utf-8") as fh:
+            worker_src = fh.read()
+        with open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8") as fh:
+            portal_src = fh.read()
+        for r in expected_roles:
+            self.assertIn(r, worker_src)
+            self.assertIn(r, portal_src)
+        for pk in expected_packs:
+            self.assertIn(pk, worker_src)
+            self.assertIn(pk, portal_src)
+        self.assertIn("/api/topic-refine", worker_src)
+        self.assertIn("refineTopicUrl", portal_src)
+
+    def test_mode_a_remote_pool_aggregation_and_topic_cap(self):
+        # 1) Track pack supplement ISSNs automatically merged when subscribers pick accounting_gov / marketing_ops_is
+        subs = [
+            {
+                "email": "u1@pku.edu.cn",
+                "role": "undergrad",
+                "track_packs": ["accounting_gov"],
+                "custom_journals": [],
+                "custom_topics": [],
+            },
+            {
+                "email": "u2@tsinghua.edu.cn",
+                "role": "grad",
+                "track_packs": ["marketing_ops_is"],
+                "custom_journals": [{"name": "Nature", "issn": "0028-0836"}],
+                "custom_topics": [],
+            },
+        ]
+        sup_map = fas.collect_track_pack_supplement_issns(subs)
+        self.assertIn("0165-4101", sup_map)  # JAE (econ_fin)
+        self.assertEqual(sup_map["0165-4101"][2], "econ_fin")
+        self.assertIn("0276-7783", sup_map)  # MISQ (mgmt)
+        self.assertEqual(sup_map["0276-7783"][2], "mgmt")
+
+        # 2) Remote topic pool merges with local CUSTOM_TOPICS, deduplicates, and caps at 12
+        base_cfg = _sample_topic_cfg(expand_whitelist=False)
+        remote_topics = [
+            {
+                "id": "dup_ai",
+                "topic_name": "AI辅助决策与组织问责",
+                "include_terms": ["delegation"],
+                "exclude_terms": ["blockchain"],
+                "priority": "normal",
+            }
+        ] + [
+            {
+                "id": f"rt_{i}",
+                "topic_name": f"云端选题_{i}",
+                "include_terms": [f"term_{i}"],
+                "exclude_terms": [],
+                "priority": "normal",
+            }
+            for i in range(1, 20)
+        ]
+        merged = fas.merge_topic_configs(base_cfg, remote_topics, max_topics=12)
+        self.assertEqual(len(merged["topics"]), 12)
+        self.assertEqual(merged["topics"][0]["topic_name"], "AI辅助决策与组织问责")
+        self.assertIn("delegation", merged["topics"][0]["include_terms"])
+        self.assertIn("blockchain", merged["topics"][0]["exclude_terms"])
+        self.assertEqual(merged["topics"][0]["priority"], "must")
+
+        # 3) pull_remote_subscribers mock parses subscribers, journal pool (with track supplements), and topic pool
+        fake_payload = {
+            "ok": True,
+            "subscribers": subs,
+            "custom_journal_pool": [{"name": "Nature", "issn": "0028-0836"}],
+            "custom_topic_pool": remote_topics[:3],
+        }
+
+        class _FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps(fake_payload, ensure_ascii=False).encode("utf-8")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cache_file = os.path.join(tmpdir, "active_subscribers.json")
+            with mock.patch.object(fas, "SUBSCRIBERS_CACHE_PATH", cache_file), \
+                 mock.patch.dict(os.environ, {"SUBSCRIBER_API_URL": "https://worker.test", "SUBSCRIBER_API_TOKEN": "tok"}, clear=False), \
+                 mock.patch.object(fas.urllib.request, "urlopen", return_value=_FakeResp()):
+                out_subs, custom_map, out_topics = fas.pull_remote_subscribers()
+            self.assertEqual(len(out_subs), 2)
+            self.assertIn("0028-0836", custom_map)
+            self.assertIn("0165-4101", custom_map)  # auto-added from accounting_gov
+            self.assertIn("0276-7783", custom_map)  # auto-added from marketing_ops_is
+            self.assertEqual(len(out_topics), 3)
+            self.assertTrue(os.path.exists(cache_file))
+
+    def test_mode_a_per_subscriber_isolation_roles_packs_and_topics(self):
+        edition = {
+            "date_g": "2026年12月25日",
+            "date_iso": "2026-12-25",
+            "weekday": "星期五 · 丙午年仲冬",
+            "issue": "第 021 期",
+            "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
+            "stats": {
+                "total": 4,
+                "journals_updated": 4,
+                "econ_fin": 2,
+                "mgmt": 2,
+                "cn_top": 0,
+                "working_papers": 0,
+                "topic_matched": 2,
+                "active_topics": ["绿色金融与碳定价", "AI算法管理与组织问责"],
+            },
+            "headline": "绿色信贷、人机问责与审计治理",
+            "headline_sub": "横跨资本市场、组织行为与会计审计的顶刊新证",
+            "hero_img": "illustrations/finance_capital.jpg",
+            "hero_caption": "图：资本配置与组织治理图景（复古铜版画）",
+            "trend_title": "头版 · 跨刊趋势观察",
+            "trend_paras": [
+                {"title": "制度激励决定技术与政策落地", "body": "本期跨刊文献共同指向微观激励相容的重要性。"}
+            ],
+            "chart": {"title": "本期经管议题分布", "bars": [{"label": "金融与会计", "count": 2}, {"label": "管理与AI", "count": 2}]},
+            "leads": [
+                {
+                    "category": "英文·金融",
+                    "title_zh": "绿色资本监管与高碳企业转型信贷配置",
+                    "title_en": "Green Capital Requirements and Carbon Transition Credit",
+                    "authors": "Alice Green · Bob Eco",
+                    "source": "Journal of Finance · 2026年12月",
+                    "url": "https://doi.org/10.1111/jofi.2026.01",
+                    "journal_issn": "0022-1082",
+                    "journal_name": "Journal of Finance",
+                    "question": "提高高碳企业风险权重会否挤出转型期清洁投资？",
+                    "method": "利用银团信贷微观面板与政策外生冲击构建双重差分识别。",
+                    "finding": "绿色资本监管增强了气候政策承诺，但对转型企业存在阶段性信贷挤压。",
+                    "implication": "提示绿色金融政策需区分棕色退出与转型升级。",
+                    "keywords": ["绿色金融", "碳定价", "双重差分"],
+                    "matched_topics": ["绿色金融与碳定价"],
+                    "relevance_note": "直接回应绿色信贷与碳转型的资本配置权衡。",
+                    "socratic_questions": ["在银行主导的中国金融体系下，绿色信贷贴息能否抵消挤压效应？"],
+                },
+                {
+                    "category": "英文·管理",
+                    "title_zh": "人机协同决策中的算法管理与员工问责",
+                    "title_en": "Algorithmic Management and Employee Accountability",
+                    "authors": "Carol Org · Dave Mgmt",
+                    "source": "Academy of Management Journal · 2026年12月",
+                    "url": "https://doi.org/10.5465/amj.2026.02",
+                    "journal_issn": "0001-4273",
+                    "journal_name": "Academy of Management Journal",
+                    "question": "算法评分介入团队考核后如何重塑员工责任承担？",
+                    "method": "依托多门店随机田野实验追踪决策与复核行为。",
+                    "finding": "算法介入提升了标准化效率，但在高不确定场景下诱发责任模糊。",
+                    "implication": "为组织内人机分工与问责制度提供微观证据。",
+                    "keywords": ["算法管理", "组织问责", "田野实验"],
+                    "matched_topics": ["AI算法管理与组织问责"],
+                    "relevance_note": "聚焦算法管理介入人类决策时的激励与问责机制。",
+                    "socratic_questions": ["强科层制组织是否会放大算法责任转移现象？"],
+                },
+            ],
+            "briefs": [
+                {
+                    "category": "econ_fin",
+                    "title_zh": "审计委员会独立性与上市公司盈余质量",
+                    "title_en": "Audit Committee Independence and Earnings Quality",
+                    "authors": "Eve Acc · Frank Gov",
+                    "source": "JAE 2026.12",
+                    "tags": ["审计治理", "盈余质量"],
+                    "takeaway": "独立审计专家比例上升显著降低重述概率并改善信息披露透明度。",
+                    "url": "https://doi.org/10.1016/j.jacceco.2026.03",
+                    "journal_issn": "0165-4101",
+                    "journal_name": "Journal of Accounting and Economics",
+                    "matched_topics": [],
+                    "relevance_note": "",
+                },
+                {
+                    "category": "mgmt",
+                    "title_zh": "连续处理双重差分法的新估计量与识别边界",
+                    "title_en": "Continuous Treatment Difference-in-Differences Estimators",
+                    "authors": "Grace Metric",
+                    "source": "Econometrica 2026.12",
+                    "tags": ["双重差分", "因果识别"],
+                    "takeaway": "系统证明连续处理剂量下传统 TWFE 的权重偏误并给出稳健识别条件。",
+                    "url": "https://doi.org/10.3982/ecta.2026.04",
+                    "journal_issn": "0012-9682",
+                    "journal_name": "Econometrica",
+                    "matched_topics": [],
+                    "relevance_note": "",
+                },
+            ],
+            "footer_cols": [{"title": "编者案头记", "body": "面向高校经管师生的每日学术晨读。"}],
+        }
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_gmail = os.path.join(tmpdir, "email_gmail.html")
+            ngen.build_gmail_html(edition, out_gmail)
+            with open(out_gmail, encoding="utf-8") as fh:
+                base_html = fh.read()
+
+        # 3 distinct university subscribers: undergrad, grad, faculty
+        sub_undergrad = {
+            "email": "ug@fudan.edu.cn",
+            "role": "undergrad",
+            "track_packs": ["finance_asset"],
+            "preference": "econ_fin",
+            "custom_journals": [],
+            "custom_topics": [
+                {
+                    "id": "green",
+                    "topic_name": "绿色金融与碳定价",
+                    "include_terms": ["green capital", "绿色金融"],
+                    "exclude_terms": ["photovoltaic"],
+                    "priority": "must",
+                }
+            ],
+            "unsub_token": "tok_ug",
+        }
+        sub_grad = {
+            "email": "phd@pku.edu.cn",
+            "role": "grad",
+            "track_packs": ["mgmt_org_strategy", "econometrics_methods"],
+            "preference": "all",
+            "custom_journals": [],
+            "custom_topics": [
+                {
+                    "id": "ai_org",
+                    "topic_name": "AI算法管理与组织问责",
+                    "include_terms": ["algorithmic management", "算法管理"],
+                    "exclude_terms": ["pretraining"],
+                    "priority": "must",
+                }
+            ],
+            "unsub_token": "tok_phd",
+        }
+        sub_faculty = {
+            "email": "prof@tsinghua.edu.cn",
+            "role": "faculty",
+            "track_packs": ["accounting_gov"],
+            "preference": "econ_fin",
+            "custom_journals": [{"name": "Journal of Accounting and Economics", "issn": "0165-4101"}],
+            "custom_topics": [],
+            "unsub_token": "tok_prof",
+        }
+
+        html_ug = sb.personalize_html_for_subscriber(base_html, sub_undergrad, edition, "https://worker.test")
+        html_grad = sb.personalize_html_for_subscriber(base_html, sub_grad, edition, "https://worker.test")
+        html_prof = sb.personalize_html_for_subscriber(base_html, sub_faculty, edition, "https://worker.test")
+
+        # 1) Role guides match each persona strictly
+        self.assertIn("本科生导读", html_ug)
+        self.assertNotIn("硕博研究生导读", html_ug)
+        self.assertIn("硕博研究生导读", html_grad)
+        self.assertNotIn("本科生导读", html_grad)
+        self.assertIn("高校教师 / 研究员导读", html_prof)
+
+        # 2) Strict topic isolation: zero cross-subscriber leakage & zero global duplicate pin block
+        self.assertNotIn("<!-- 定制选题直击 -->", html_ug)
+        self.assertIn("选题·绿色金融与碳定价", html_ug)
+        self.assertNotIn("AI算法管理与组织问责", html_ug)
+
+        self.assertNotIn("<!-- 定制选题直击 -->", html_grad)
+        self.assertIn("选题·AI算法管理与组织问责", html_grad)
+        self.assertIn("方向·计量因果", html_grad)
+        self.assertNotIn("绿色金融与碳定价", html_grad)
+
+        self.assertNotIn("<!-- 定制选题直击 -->", html_prof)
+        self.assertIn("审计委员会独立性与上市公司盈余质量", html_prof[html_prof.index("为您特别追踪"):html_prof.index("<!-- 重点精读")])
+        self.assertNotIn("绿色金融与碳定价", html_prof)
+        self.assertNotIn("AI算法管理与组织问责", html_prof)
+
+        # 3) Distinct unsubscribe tokens per subscriber
+        self.assertIn("token=tok_ug", html_ug)
+        self.assertNotIn("token=tok_phd", html_ug)
+        self.assertIn("token=tok_phd", html_grad)
+        self.assertIn("token=tok_prof", html_prof)
+
+    def test_dual_provider_routing_and_resend_payload_construction(self):
+        # Provider routing
+        self.assertEqual(sb.resolve_delivery_provider("auto", "", ""), "gmail")
+        self.assertEqual(sb.resolve_delivery_provider("auto", "re_test_123", ""), "gmail")
+        self.assertEqual(sb.resolve_delivery_provider("auto", "re_test_123", "brief@example.edu.cn"), "resend")
+        self.assertEqual(sb.resolve_delivery_provider("gmail", "re_test_123", "brief@example.edu.cn"), "gmail")
+        self.assertEqual(sb.resolve_delivery_provider("resend", "", ""), "resend")
+
+        # Resend from formatting
+        self.assertEqual(sb.format_resend_from("brief@example.com"), "学术快报 <brief@example.com>")
+        self.assertEqual(sb.format_resend_from("学术快报 <brief@example.com>"), "学术快报 <brief@example.com>")
+
+        # Payload construction with CID inline images + PNG/HTML attachments
+        cid_blobs = [
+            ("hero_illus", "hero_inline.jpg", "jpeg", b"\xff\xd8\xffFAKEJPG"),
+            ("topic_chart", "chart_inline.png", "png", b"\x89PNGFAKECHART"),
+        ]
+        att_blobs = [
+            ("newspaper_today.png", b"\x89PNGFAKEPAPER"),
+            ("briefing_today.html", b"<html><body>Briefing</body></html>"),
+        ]
+        payload = sb.build_resend_payload(
+            "brief@example.com",
+            "student@pku.edu.cn",
+            "【学术快报】2026-12-25",
+            "Plain text edition",
+            "<html><img src='cid:hero_illus'><img src='cid:topic_chart'></html>",
+            cid_blobs,
+            att_blobs,
+        )
+        self.assertEqual(payload["from"], "学术快报 <brief@example.com>")
+        self.assertEqual(payload["to"], ["student@pku.edu.cn"])
+        self.assertEqual(len(payload["attachments"]), 4)
+        inline_atts = [a for a in payload["attachments"] if "content_id" in a]
+        file_atts = [a for a in payload["attachments"] if "content_id" not in a]
+        self.assertEqual(len(inline_atts), 2)
+        self.assertEqual({a["content_id"] for a in inline_atts}, {"hero_illus", "topic_chart"})
+        self.assertEqual(len(file_atts), 2)
+        self.assertEqual(file_atts[0]["content_type"], "image/png")
+        self.assertEqual(file_atts[1]["content_type"], "text/html")
+
+        # Mocked HTTP send_via_resend (no real email sent)
+        captured = {}
+
+        class _FakeResendResp:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b'{"id":"email_mock_001"}'
+
+        def _fake_urlopen(req, timeout=30):
+            captured["url"] = req.full_url
+            captured["auth"] = req.get_header("Authorization")
+            captured["ua"] = req.get_header("User-agent")
+            captured["body"] = json.loads(req.data.decode("utf-8"))
+            return _FakeResendResp()
+
+        with mock.patch.object(sb.urllib.request, "urlopen", side_effect=_fake_urlopen):
+            res = sb.send_via_resend("re_secret_mock", payload)
+        self.assertEqual(res["id"], "email_mock_001")
+        self.assertEqual(captured["url"], "https://api.resend.com/emails")
+        self.assertEqual(captured["auth"], "Bearer re_secret_mock")
+        self.assertEqual(captured["ua"], "AcademicNewspaper/2.5")
+        self.assertEqual(captured["body"]["to"], ["student@pku.edu.cn"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

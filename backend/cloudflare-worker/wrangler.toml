@@ -2,14 +2,18 @@ name = "academic-newspaper-api"
 main = "worker.js"
 compatibility_date = "2026-01-01"
 
-# 每天北京时间 08:00（UTC 00:00）精准调用 GitHub workflow_dispatch，彻底杜绝 GitHub schedule 丢单
+# 每天北京时间 07:58（UTC 23:58）精准触发 GitHub workflow_dispatch，
+# 预留约 2 分钟抓取、精读与排印时间，确保 08:00 前准点到达高校早八收件箱
 [triggers]
-crons = ["0 0 * * *"]
+crons = ["58 23 * * *"]
 
 [vars]
 GITHUB_REPO = "mileshan13/academic-newspaper"
 GITHUB_WORKFLOW = "daily_briefing.yml"
 ALLOWED_ORIGIN = "*"
+# 可选：若在 Cloudflare Secrets 配置了 REFINE_LLM_API_KEY，可按需覆盖下方默认精炼模型
+# REFINE_LLM_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+# REFINE_LLM_MODEL = "qwen-turbo"
 
 # 在 Cloudflare 控制台或 `wrangler kv namespace create SUBSCRIBERS_KV` 后填入真实 id
 [[kv_namespaces]]

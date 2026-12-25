@@ -1707,6 +1707,7 @@ def build_gmail_html(C, out_gmail_html):
             f"&#9733; 定制选题直击 &middot; 本期命中 {len(topic_hits)} 篇</td></tr>\n"
             f"  {''.join(th_rows)}\n"
             "  </table>\n"
+            "  <!-- /定制选题直击 -->\n"
         )
     else:
         topic_pin_block = ""
@@ -1767,15 +1768,15 @@ def build_gmail_html(C, out_gmail_html):
                 )
         mt_list = [str(x).strip() for x in (ld.get("matched_topics") or []) if str(x).strip()]
         mt_spans = "".join(
-            f"<span style='display:inline-block;padding:2px 7px;margin-left:5px;font-size:11px;font-weight:700;"
-            f"color:#faf2dc;background-color:#a22e24;'>{esc(tp)}</span>"
+            f"<!-- topic-chip:{esc(tp)} --><span style='display:inline-block;padding:2px 7px;margin-left:5px;font-size:11px;font-weight:700;"
+            f"color:#faf2dc;background-color:#a22e24;'>{esc(tp)}</span><!-- /topic-chip -->"
             for tp in mt_list
         )
         rel_note = (ld.get("relevance_note") or "").strip()
         rel_box = (
-            f"<div style='margin:0 0 8px 0;padding:6px 10px;background-color:#f3e7d0;"
+            f"<!-- topic-rel:{esc('|'.join(mt_list))} --><div style='margin:0 0 8px 0;padding:6px 10px;background-color:#f3e7d0;"
             f"border-left:3px solid #a22e24;font-size:12.8px;line-height:1.6;color:#4c3f2c;font-family:{font_serif};'>"
-            f"<strong style='color:#a22e24;'>选题关联：</strong>{esc(rel_note)}</div>"
+            f"<strong style='color:#a22e24;'>选题关联：</strong>{esc(rel_note)}</div><!-- /topic-rel -->"
             if (mt_list and rel_note) else ""
         )
         socratic_qs = [str(q).strip() for q in (ld.get("socratic_questions") or []) if str(q).strip()][:2]
@@ -1862,8 +1863,8 @@ def build_gmail_html(C, out_gmail_html):
             mt_div = (
                 "<div style='margin-bottom:4px;'>"
                 + "".join(
-                    f"<span style='display:inline-block;padding:1px 6px;margin:0 4px 2px 0;font-size:11px;"
-                    f"font-weight:700;color:#faf2dc;background-color:#a22e24;'>{esc(tp)}</span>"
+                    f"<!-- topic-chip:{esc(tp)} --><span style='display:inline-block;padding:1px 6px;margin:0 4px 2px 0;font-size:11px;"
+                    f"font-weight:700;color:#faf2dc;background-color:#a22e24;'>{esc(tp)}</span><!-- /topic-chip -->"
                     for tp in mt_list
                 )
                 + "</div>"
@@ -1871,9 +1872,9 @@ def build_gmail_html(C, out_gmail_html):
             )
             rel_note = (b.get("relevance_note") or "").strip()
             rel_div = (
-                f"<div style='margin-top:4px;padding:4px 8px;background-color:#f3e7d0;"
+                f"<!-- topic-rel:{esc('|'.join(mt_list))} --><div style='margin-top:4px;padding:4px 8px;background-color:#f3e7d0;"
                 f"border-left:3px solid #a22e24;font-size:12.5px;line-height:1.55;color:#4c3f2c;font-family:{font_serif};'>"
-                f"<strong style='color:#a22e24;'>选题关联：</strong>{esc(rel_note)}</div>"
+                f"<strong style='color:#a22e24;'>选题关联：</strong>{esc(rel_note)}</div><!-- /topic-rel -->"
                 if (mt_list and rel_note) else ""
             )
             tag_div = f"<div style='margin-top:5px;'>{tag_spans}</div>" if tag_spans else ""
