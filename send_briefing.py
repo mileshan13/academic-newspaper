@@ -58,7 +58,7 @@ ROLE_GUIDES = {
     },
 }
 
-# 经管 6 大细分方向包契约（与 Worker / 门户 / fetch_and_summarize 对齐）
+# 经管 6 大细分方向包契约（对齐 40 英文顶刊 + 9 中文顶刊 + NBER/arXiv，与 Worker / 门户 / fetch_and_summarize 一致）
 TRACK_PACKS = {
     "all_econ_mgmt": {
         "label": "全经管均衡",
@@ -71,48 +71,97 @@ TRACK_PACKS = {
     "econ_macro_policy": {
         "label": "宏观经济与公共政策",
         "short": "宏观政策",
-        "issns": {"0002-8282", "0012-9682", "0022-3808", "0033-5533", "0034-6527"},
-        "journal_keywords": ("american economic review", "aer", "econometrica", "political economy", "jpe", "quarterly journal of economics", "qje", "review of economic studies", "restud", "中国工业经济"),
+        "issns": {
+            "0002-8282", "0012-9682", "0022-3808", "0033-5533", "0034-6527",
+            "0034-6535", "1542-4766", "0304-3932", "0047-2727", "0734-306X",
+            "1945-7782", "1945-7731", "0304-3878", "0022-1996",
+        },
+        "journal_keywords": (
+            "american economic review", "aer", "econometrica", "political economy", "jpe",
+            "quarterly journal of economics", "qje", "review of economic studies", "restud",
+            "review of economics and statistics", "restat", "european economic association", "jeea",
+            "monetary economics", "jme", "public economics", "jpube", "labor economics", "jole",
+            "aej:applied", "aej:policy", "arxiv econ.gn", "arxiv econ.th",
+            "管理世界", "中国工业经济", "财贸经济", "财经研究", "经济理论与经济管理",
+        ),
         "include_nber": True,
         "topic_keywords": (),
     },
     "finance_asset": {
         "label": "公司金融与资本市场",
         "short": "金融资本",
-        "issns": {"0022-1082", "0304-405X", "0893-9454", "0002-8282"},
-        "journal_keywords": ("journal of finance", "jf ", "jfe", "financial economics", "review of financial studies", "rfs", "american economic review", "aer", "金融研究"),
+        "issns": {"0022-1082", "0304-405X", "0893-9454", "0022-1090", "0002-8282", "1572-3097"},
+        "journal_keywords": (
+            "journal of finance", "jf ", "jfe", "financial economics",
+            "review of financial studies", "rfs", "financial and quantitative analysis", "jfqa",
+            "review of finance", "american economic review", "aer",
+            "arxiv q-fin", "金融研究", "财贸经济", "财经研究",
+        ),
         "include_nber": True,
         "topic_keywords": (),
     },
     "mgmt_org_strategy": {
         "label": "战略管理与组织行为",
         "short": "战略组织",
-        "issns": {"0001-4273", "0363-7425", "0001-8392", "1047-7039", "0143-2095", "0149-2063"},
-        "journal_keywords": ("academy of management", "amj", "amr", "administrative science", "asq", "organization science", "strategic management", "smj", "journal of management", "jom", "管理科学学报"),
+        "issns": {
+            "0001-4273", "0363-7425", "0001-8392", "1047-7039",
+            "0143-2095", "0149-2063", "0047-2506", "0048-7333", "0170-8406",
+            "0883-9026", "0022-2380",
+        },
+        "journal_keywords": (
+            "academy of management", "amj", "amr", "administrative science", "asq",
+            "organization science", "strategic management", "smj", "journal of management", "jom",
+            "international business studies", "jibs", "research policy", "organization studies",
+            "管理世界", "南开管理评论", "管理科学学报", "外国经济与管理",
+        ),
         "include_nber": False,
         "topic_keywords": (),
     },
     "accounting_gov": {
         "label": "会计审计与公司治理",
         "short": "会计治理",
-        "issns": {"0165-4101", "0021-8456", "0001-4826", "0022-1082", "0304-405X"},
-        "journal_keywords": ("accounting and economics", "jae", "accounting research", "jar", "accounting review", "tar", "journal of finance", "financial economics", "jfe", "管理科学学报"),
+        "issns": {
+            "0165-4101", "0021-8456", "0001-4826", "0022-1082", "0304-405X",
+            "0022-1090", "0823-9150", "1380-6653",
+        },
+        "journal_keywords": (
+            "accounting and economics", "jae", "accounting research", "jar",
+            "accounting review", "tar", "contemporary accounting", "review of accounting studies",
+            "journal of finance", "financial economics", "jfe", "jfqa",
+            "管理世界", "财经研究", "南开管理评论", "管理科学学报",
+        ),
         "include_nber": False,
         "topic_keywords": ("accounting", "audit", "earnings", "disclosure", "corporate governance", "会计", "审计", "盈余", "信息披露", "公司治理"),
     },
     "marketing_ops_is": {
         "label": "营销、运营与数智信息系统",
         "short": "营销运营IS",
-        "issns": {"0025-1909", "0030-364X", "0732-2399", "0093-5301", "1047-7047", "0276-7783", "1059-1478"},
-        "journal_keywords": ("management science", "operations research", "marketing science", "mktsci", "consumer research", "jcr", "information systems research", "isr", "mis quarterly", "misq", "production and operations", "pom", "管理科学学报"),
+        "issns": {
+            "0025-1909", "0030-364X", "0732-2399", "0093-5301", "0022-2429",
+            "0022-2437", "1047-7047", "0276-7783", "1059-1478", "1523-4614",
+            "0742-1222", "0272-6963", "0092-0703",
+        },
+        "journal_keywords": (
+            "management science", "operations research", "marketing science", "mktsci",
+            "consumer research", "jcr", "journal of marketing", "marketing research", "jmr",
+            "information systems research", "isr", "mis quarterly", "misq",
+            "production and operations", "pom", "manufacturing & service", "m&som",
+            "管理科学学报", "外国经济与管理", "南开管理评论",
+        ),
         "include_nber": False,
         "topic_keywords": (),
     },
     "econometrics_methods": {
         "label": "计量方法与因果推断",
         "short": "计量因果",
-        "issns": {"0012-9682", "0002-8282", "0033-5533", "0022-3808", "0034-6527", "0025-1909"},
-        "journal_keywords": ("econometrica",),
+        "issns": {
+            "0012-9682", "0304-4076", "0735-0015", "0002-8282", "0033-5533",
+            "0022-3808", "0034-6527", "0034-6535", "1945-7782", "0025-1909",
+        },
+        "journal_keywords": (
+            "econometrica", "journal of econometrics", "business & economic statistics",
+            "business and economic statistics", "jbes", "arxiv econ.em",
+        ),
         "include_nber": False,
         "topic_keywords": (
             "causal", "difference-in-differences", "did", "regression discontinuity", "rdd",
@@ -430,8 +479,10 @@ def _paper_matches_track_pack(paper, pack_key):
     hay = paper.get("haystack") or ""
 
     if pack_key == "econometrics_methods":
-        # 计量方法方向包：命中计量识别关键词，或 Econometrica 顶刊
-        if issn == "0012-9682" or "econometrica" in jname or "econometrica" in src_low:
+        # 计量方法方向包：命中计量顶刊（Econometrica / JoE / JBES / arXiv econ.EM）或计量识别关键词
+        if issn in ("0012-9682", "0304-4076", "0735-0015") or any(
+            jk in jname or jk in src_low for jk in meta["journal_keywords"]
+        ):
             return True
         return any(kw in hay for kw in meta["topic_keywords"])
 

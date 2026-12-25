@@ -1578,7 +1578,7 @@
     <div class="top-utility">
       <div class="status-pill">
         <span class="pulse-dot"></span>
-        <span>每日北京时间 <strong>08:00</strong> 自动投递 · 覆盖 28+ 中英文经管顶刊</span>
+        <span>每日北京时间 <strong>08:00</strong> 自动投递 · 覆盖 49 种中英文经管顶刊 + NBER / arXiv 日更</span>
       </div>
       <div class="utility-actions">
         <a class="utility-link" href="#sample-edition">先看今日样报</a>
@@ -1702,27 +1702,27 @@
               </button>
               <button type="button" class="pack-chip" data-pack="econ_macro_policy">
                 <strong>宏观经济与公共政策</strong>
-                <small>AER / Econometrica / JPE / QJE / REStud / 中国工业经济 / NBER</small>
+                <small>AER / Econometrica / JPE / QJE / REStud / REStat / JEEA / JME / JPubE / JOLE / AEJ / 管理世界 / 中国工业经济 / 财贸经济</small>
               </button>
               <button type="button" class="pack-chip" data-pack="finance_asset">
                 <strong>公司金融与资本市场</strong>
-                <small>JF / JFE / RFS / AER / NBER</small>
+                <small>JF / JFE / RFS / JFQA / AER / 金融研究 / 财贸经济 / 财经研究 / NBER / arXiv q-fin</small>
               </button>
               <button type="button" class="pack-chip" data-pack="mgmt_org_strategy">
                 <strong>战略管理与组织行为</strong>
-                <small>AMJ / AMR / ASQ / OS / SMJ / JOM / 管理科学学报</small>
+                <small>AMJ / AMR / ASQ / OS / SMJ / JOM / JIBS / RP / OrgStud / 管理世界 / 南开管理评论 / 管理科学学报 / 外国经济与管理</small>
               </button>
               <button type="button" class="pack-chip" data-pack="accounting_gov">
                 <strong>会计审计与公司治理</strong>
-                <small>JAE / JAR / TAR（白名单）+ JF / JFE / 管理科学学报</small>
+                <small>JAE / JAR / TAR（主池直追）+ JF / JFE / JFQA / 管理世界 / 财经研究 / 南开管理评论</small>
               </button>
               <button type="button" class="pack-chip" data-pack="marketing_ops_is">
                 <strong>营销、运营与数智信息系统</strong>
-                <small>MS / OR / MktSci / JCR + ISR / MISQ / POM / 管理科学学报</small>
+                <small>MS / OR / MktSci / JCR / JM / JMR / ISR / MISQ / POM / M&amp;SOM / 管理科学学报 / 外国经济与管理</small>
               </button>
               <button type="button" class="pack-chip" data-pack="econometrics_methods">
                 <strong>计量方法与因果推断</strong>
-                <small>Econometrica / AER / QJE / JPE / REStud / MS + 因果识别</small>
+                <small>Econometrica / JoE / JBES / AER / QJE / JPE / REStud / REStat / AEJ:Applied / arXiv econ.EM</small>
               </button>
             </div>
             <div class="pack-status-bar" id="packStatusBar">当前已选：全经管均衡（默认）</div>
@@ -1757,11 +1757,11 @@
                   <div class="j-dropdown" id="journalDropdown"></div>
                 </div>
                 <div class="j-quick-picks">
-                  <span>热门加追：</span>
-                  <button type="button" class="j-pick-chip" data-name="Journal of Accounting Research" data-issn="0021-8456">+ JAR (会计)</button>
-                  <button type="button" class="j-pick-chip" data-name="MIS Quarterly" data-issn="0276-7783">+ MISQ (信息系统)</button>
-                  <button type="button" class="j-pick-chip" data-name="Journal of Marketing" data-issn="0022-2429">+ JM (营销)</button>
-                  <button type="button" class="j-pick-chip" data-name="Journal of Public Economics" data-issn="0047-2727">+ JPubE (公共经济)</button>
+                  <span>热门加追（40本主池之外）：</span>
+                  <button type="button" class="j-pick-chip" data-name="Review of Finance" data-issn="1572-3097">+ RoF (金融)</button>
+                  <button type="button" class="j-pick-chip" data-name="Contemporary Accounting Research" data-issn="0823-9150">+ CAR (会计)</button>
+                  <button type="button" class="j-pick-chip" data-name="Journal of Management Information Systems" data-issn="0742-1222">+ JMIS (信管)</button>
+                  <button type="button" class="j-pick-chip" data-name="Journal of Environmental Economics and Management" data-issn="0095-0696">+ JEEM (环境经济)</button>
                   <button type="button" class="j-pick-chip" data-name="Nature" data-issn="0028-0836">+ Nature</button>
                 </div>
                 <div class="selected-j-tags" id="selectedJournalTags"></div>
@@ -1875,7 +1875,7 @@
             <button type="button" class="cat-pill" data-cat="econ_fin">英文·经济金融</button>
             <button type="button" class="cat-pill" data-cat="mgmt">英文·管理学</button>
             <button type="button" class="cat-pill" data-cat="cn_top">中文·经管顶刊</button>
-            <button type="button" class="cat-pill" data-cat="working_papers">NBER 工作论文</button>
+            <button type="button" class="cat-pill" data-cat="working_papers">NBER / arXiv 工作论文</button>
           </div>
           <input type="search" id="briefSearch" class="search-input" placeholder="输入关键词搜索论文（如 AI、货币、供应链）">
         </div>
@@ -1883,36 +1883,46 @@
       </div>
     </section>
 
-    <!-- 涵盖期刊名录墙 -->
+    <!-- 涵盖期刊名录墙（与 fetch_and_summarize.py 实测接入清单 100% 一致） -->
     <section class="section">
       <div class="sec-header">
-        <h2 class="sec-title">长期追踪的权威期刊与数据源</h2>
-        <span class="sec-note">每日自动巡检最新录用与 Online First，跨日去重绝不重复推送</span>
+        <h2 class="sec-title">长期追踪的权威期刊与数据源（共 49 刊 + 2 大工作论文库）</h2>
+        <span class="sec-note">全部实测可达，每日自动巡检最新录用与 Online First，跨日去重绝不重复推送</span>
       </div>
       <div class="journal-groups">
         <div class="j-group">
-          <h4>英文 · 经济学与金融顶刊（8 种）</h4>
+          <h4>英文 · 经济、计量、金融与会计顶刊（21 种）</h4>
           <div class="j-tags">
             <span class="j-tag">AER</span><span class="j-tag">Econometrica</span><span class="j-tag">JPE</span>
-            <span class="j-tag">QJE</span><span class="j-tag">REStud</span><span class="j-tag">Journal of Finance</span>
-            <span class="j-tag">JFE</span><span class="j-tag">RFS</span>
+            <span class="j-tag">QJE</span><span class="j-tag">REStud</span><span class="j-tag">REStat</span>
+            <span class="j-tag">JEEA</span><span class="j-tag">JME</span><span class="j-tag">JPubE</span>
+            <span class="j-tag">JOLE</span><span class="j-tag">JoE</span><span class="j-tag">JBES</span>
+            <span class="j-tag">AEJ:Applied</span><span class="j-tag">AEJ:Policy</span>
+            <span class="j-tag">JF</span><span class="j-tag">JFE</span><span class="j-tag">RFS</span>
+            <span class="j-tag">JFQA</span><span class="j-tag">JAE</span><span class="j-tag">JAR</span><span class="j-tag">TAR</span>
           </div>
         </div>
         <div class="j-group">
-          <h4>英文 · 管理学与商科顶刊（10 种）</h4>
+          <h4>英文 · 管理、营销、运营与信管顶刊（19 种）</h4>
           <div class="j-tags">
             <span class="j-tag">Management Science</span><span class="j-tag">Organization Science</span>
             <span class="j-tag">ASQ</span><span class="j-tag">AMJ</span><span class="j-tag">AMR</span>
-            <span class="j-tag">SMJ</span><span class="j-tag">Journal of Management</span>
-            <span class="j-tag">Operations Research</span><span class="j-tag">Marketing Science</span><span class="j-tag">JCR</span>
+            <span class="j-tag">SMJ</span><span class="j-tag">JOM</span><span class="j-tag">JIBS</span>
+            <span class="j-tag">Research Policy</span><span class="j-tag">OrgStud</span>
+            <span class="j-tag">Operations Research</span><span class="j-tag">Marketing Science</span>
+            <span class="j-tag">JCR</span><span class="j-tag">JM</span><span class="j-tag">JMR</span>
+            <span class="j-tag">ISR</span><span class="j-tag">MISQ</span><span class="j-tag">POM</span>
+            <span class="j-tag">M&amp;SOM</span>
           </div>
         </div>
         <div class="j-group">
-          <h4>中文经管顶刊 &amp; 工作论文</h4>
+          <h4>中文经管顶刊（9 种官网直连）&amp; 工作论文</h4>
           <div class="j-tags">
-            <span class="j-tag">经济研究</span><span class="j-tag">管理世界</span><span class="j-tag">中国工业经济</span>
-            <span class="j-tag">管理科学学报</span><span class="j-tag">金融研究</span><span class="j-tag">经济学（季刊）</span>
-            <span class="j-tag">NBER Working Papers</span>
+            <span class="j-tag">管理世界</span><span class="j-tag">中国工业经济</span><span class="j-tag">财贸经济</span>
+            <span class="j-tag">金融研究</span><span class="j-tag">经济理论与经济管理</span>
+            <span class="j-tag">管理科学学报</span><span class="j-tag">南开管理评论</span>
+            <span class="j-tag">财经研究</span><span class="j-tag">外国经济与管理</span>
+            <span class="j-tag">NBER Working Papers</span><span class="j-tag">arXiv Econ &amp; Q-Fin</span>
           </div>
         </div>
       </div>
@@ -2055,14 +2065,13 @@ const CAT_NAMES = {
   working_papers: "NBER 工作论文",
 };
 
-// 经管核心 18 刊 + FT50/UTD24 白名单 ISSN（供第 5 步 OpenAlex 实时真实文献反向校准限定期刊范围）
+// 经管 40 本英文主池核心顶刊 ISSN（与 fetch_and_summarize.py 100% 一致，供第 5 步 OpenAlex 实时文献反向校准）
 const ECON_MGMT_CALIBRATION_ISSNS = [
-  "0002-8282", "0012-9682", "0022-3808", "0033-5533", "0034-6527",
-  "0022-1082", "0304-405X", "0893-9454", "0025-1909", "1047-7039",
-  "0001-8392", "0001-4273", "0363-7425", "0143-2095", "0149-2063",
-  "0030-364X", "0732-2399", "0093-5301", "0165-4101", "0021-8456",
-  "0001-4826", "1047-7047", "0276-7783", "1059-1478", "0022-2429",
-  "0034-6535", "0022-1090", "0048-7333",
+  "0002-8282", "0012-9682", "0022-3808", "0033-5533", "0034-6527", "0034-6535", "1542-4766",
+  "0304-3932", "0047-2727", "0734-306X", "0304-4076", "0735-0015", "1945-7782", "1945-7731",
+  "0022-1082", "0304-405X", "0893-9454", "0022-1090", "0165-4101", "0021-8456", "0001-4826",
+  "1047-7039", "0001-8392", "0001-4273", "0363-7425", "0143-2095", "0149-2063", "0047-2506", "0048-7333", "0170-8406",
+  "0025-1909", "0030-364X", "0732-2399", "0093-5301", "0022-2429", "0022-2437", "1047-7047", "0276-7783", "1059-1478", "1523-4614",
 ];
 
 // 常见邮箱拼写纠错表（含高校 .edu 常见手误）

@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""学术快报 · 云端自动抓取与大模型精读管线（GitHub Actions 专用 / 跨平台）
-数据源（全经管四线均衡 · 零 429 限流）：
-1. 英文经济/金融 8 大顶刊：OpenAlex 批量 ISSN 接口（单次请求，零限流，含真实 DOI 与摘要）
-2. 英文管理学 10 大顶刊：OpenAlex 批量 ISSN 接口（单次请求，零限流，含真实 DOI 与摘要）
-3. 中文经管顶刊：直连《中国工业经济》与《管理科学学报》官方目录及摘要页（自动抓最新卷期与直达链接）
-4. 工作论文日更：NBER 官方 RSS（https://www.nber.org/rss/new.xml）
-5. 基于 sent_history.json 自动去重，调用 OpenAI 兼容大模型（默认 DashScope kimi-k3.1-pro）
-   生成 v4.1 老报纸全经管均衡版 newspaper_content.json，自动匹配 1930s 复古铜版主题插画。
+"""学术快报 v2.6 · 云端全维度经管顶刊与工作论文抓取管线（GitHub Actions 专用 / 跨平台）
+数据源（面向高校经管 6 大细分方向 · 全部实测可达 · 零 429 限流）：
+1. 英文经济/计量/金融/会计 21 大顶刊（OpenAlex 3 组并发批量 ISSN，单批 ≤ 7 刊防挤占）
+2. 英文管理/战略/组织/营销/运营/信息系统 19 大顶刊（OpenAlex 2 组并发批量 ISSN，单批 ≤ 10 刊）
+3. 中文经管 9 大顶刊官网直连（《管理世界》《中国工业经济》《财贸经济》《金融研究》
+   《经济理论与经济管理》《管理科学学报》《南开管理评论》《财经研究》《外国经济与管理》）
+4. 工作论文日更双源：NBER 官方 RSS + arXiv Economics & Quantitative Finance 官方 RSS（单日限额防淹没）
+5. 基于 sent_history.json 自动去重，调用 OpenAI 兼容大模型（默认 DashScope kimi-k3.1-pro，每日仅 1 次调用）
+   生成老报纸全经管均衡版 newspaper_content.json，自动匹配 1930s 复古铜版主题插画。
 """
 import argparse
 import concurrent.futures
@@ -30,53 +31,115 @@ OUT_JSON = os.path.join(BASE, "newspaper_content.json")
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 OA_MAILTO = (os.environ.get("GMAIL_ADDRESS") or "").strip() or "academic-briefing@users.noreply.github.com"
 
-# 英文经济学/金融 8 大顶刊（OpenAlex 批量 ISSN）
-ECON_FIN_ISSN_MAP = {
+# ---- 英文经管 40 大顶刊默认主池（按 5 组并发批量查询 OpenAlex，每批 ≤ 10 本避免 URL 过长与 per-page 挤占）----
+
+# 批次 1：英文经济学综合 7 大顶刊（Top 5 + REStat + JEEA）
+ECON_TOP_ISSN_MAP = {
     "0002-8282": ("American Economic Review", "AER"),
     "0012-9682": ("Econometrica", "Econometrica"),
     "0022-3808": ("Journal of Political Economy", "JPE"),
     "0033-5533": ("Quarterly Journal of Economics", "QJE"),
     "0034-6527": ("Review of Economic Studies", "REStud"),
+    "0034-6535": ("Review of Economics and Statistics", "REStat"),
+    "1542-4766": ("Journal of the European Economic Association", "JEEA"),
+}
+
+# 批次 2：英文宏观/公共/劳动/计量与政策 7 大顶刊
+ECON_FIELD_METRICS_ISSN_MAP = {
+    "0304-3932": ("Journal of Monetary Economics", "JME"),
+    "0047-2727": ("Journal of Public Economics", "JPubE"),
+    "0734-306X": ("Journal of Labor Economics", "JOLE"),
+    "0304-4076": ("Journal of Econometrics", "JoE"),
+    "0735-0015": ("Journal of Business & Economic Statistics", "JBES"),
+    "1945-7782": ("American Economic Journal: Applied Economics", "AEJ:Applied"),
+    "1945-7731": ("American Economic Journal: Economic Policy", "AEJ:Policy"),
+}
+
+# 批次 3：英文金融 4 刊 + 会计 3 大顶刊
+FIN_ACCT_ISSN_MAP = {
     "0022-1082": ("Journal of Finance", "JF"),
     "0304-405X": ("Journal of Financial Economics", "JFE"),
     "0893-9454": ("Review of Financial Studies", "RFS"),
+    "0022-1090": ("Journal of Financial and Quantitative Analysis", "JFQA"),
+    "0165-4101": ("Journal of Accounting and Economics", "JAE"),
+    "0021-8456": ("Journal of Accounting Research", "JAR"),
+    "0001-4826": ("The Accounting Review", "TAR"),
 }
 
-# 英文管理学 10 大顶刊（OpenAlex 批量 ISSN）
-MGMT_ISSN_MAP = {
-    "0025-1909": ("Management Science", "MS"),
+# 批次 4：英文战略、组织行为与技术创新 9 大顶刊
+MGMT_ORG_ISSN_MAP = {
     "1047-7039": ("Organization Science", "OS"),
     "0001-8392": ("Administrative Science Quarterly", "ASQ"),
     "0001-4273": ("Academy of Management Journal", "AMJ"),
     "0363-7425": ("Academy of Management Review", "AMR"),
     "0143-2095": ("Strategic Management Journal", "SMJ"),
     "0149-2063": ("Journal of Management", "JOM"),
+    "0047-2506": ("Journal of International Business Studies", "JIBS"),
+    "0048-7333": ("Research Policy", "RP"),
+    "0170-8406": ("Organization Studies", "OrgStud"),
+}
+
+# 批次 5：英文管理科学、营销、运营与数智信息系统 10 大顶刊
+MGMT_MKT_OPS_IS_ISSN_MAP = {
+    "0025-1909": ("Management Science", "MS"),
     "0030-364X": ("Operations Research", "OR"),
     "0732-2399": ("Marketing Science", "MktSci"),
     "0093-5301": ("Journal of Consumer Research", "JCR"),
+    "0022-2429": ("Journal of Marketing", "JM"),
+    "0022-2437": ("Journal of Marketing Research", "JMR"),
+    "1047-7047": ("Information Systems Research", "ISR"),
+    "0276-7783": ("MIS Quarterly", "MISQ"),
+    "1059-1478": ("Production and Operations Management", "POM"),
+    "1523-4614": ("Manufacturing & Service Operations Management", "M&SOM"),
 }
 
-# 预留跨刊白名单（FT50 / UTD24 / 经管核心补充刊，排除已在 18 刊中的重复项；默认 expand_whitelist=False 不启用）
+# 向后兼容的学科总映射（21 经金会计 + 19 管理营销运营信管 = 40 本英文顶刊）
+ECON_FIN_ISSN_MAP = {
+    **ECON_TOP_ISSN_MAP,
+    **ECON_FIELD_METRICS_ISSN_MAP,
+    **FIN_ACCT_ISSN_MAP,
+}
+MGMT_ISSN_MAP = {
+    **MGMT_ORG_ISSN_MAP,
+    **MGMT_MKT_OPS_IS_ISSN_MAP,
+}
+
+ENGLISH_OPENALEX_BATCHES = (
+    ("econ_top", ECON_TOP_ISSN_MAP, "econ_fin", 35),
+    ("econ_field_metrics", ECON_FIELD_METRICS_ISSN_MAP, "econ_fin", 35),
+    ("fin_acct", FIN_ACCT_ISSN_MAP, "econ_fin", 35),
+    ("mgmt_org", MGMT_ORG_ISSN_MAP, "mgmt", 35),
+    ("mgmt_mkt_ops_is", MGMT_MKT_OPS_IS_ISSN_MAP, "mgmt", 40),
+)
+
+# 预留下一梯队跨刊白名单（20 本 FT50 / 交叉学科高质量刊，与上方 40 本主池零重叠；默认 expand_whitelist=False 不启用）
 EXPANDED_WHITELIST_ISSNS = {
-    "0165-4101": ("Journal of Accounting and Economics", "JAE", "econ_fin"),
-    "0021-8456": ("Journal of Accounting Research", "JAR", "econ_fin"),
-    "0001-4826": ("The Accounting Review", "TAR", "econ_fin"),
-    "0022-1090": ("Journal of Financial and Quantitative Analysis", "JFQA", "econ_fin"),
-    "0034-6535": ("Review of Economics and Statistics", "REStat", "econ_fin"),
-    "1047-7047": ("Information Systems Research", "ISR", "mgmt"),
-    "0276-7783": ("MIS Quarterly", "MISQ", "mgmt"),
-    "0022-2429": ("Journal of Marketing", "JM", "mgmt"),
-    "0022-2437": ("Journal of Marketing Research", "JMR", "mgmt"),
-    "1059-1478": ("Production and Operations Management", "POM", "mgmt"),
-    "1523-4614": ("Manufacturing & Service Operations Management", "M&SOM", "mgmt"),
-    "0047-2506": ("Journal of International Business Studies", "JIBS", "mgmt"),
-    "0048-7333": ("Research Policy", "RP", "mgmt"),
+    "1572-3097": ("Review of Finance", "RoF", "econ_fin"),
+    "0823-9150": ("Contemporary Accounting Research", "CAR", "econ_fin"),
+    "1380-6653": ("Review of Accounting Studies", "RAST", "econ_fin"),
+    "0095-0696": ("Journal of Environmental Economics and Management", "JEEM", "econ_fin"),
+    "0921-8009": ("Ecological Economics", "EcoEcon", "econ_fin"),
+    "0304-3878": ("Journal of Development Economics", "JDE", "econ_fin"),
+    "0022-1996": ("Journal of International Economics", "JIE", "econ_fin"),
+    "0741-6261": ("The RAND Journal of Economics", "RAND", "econ_fin"),
+    "1945-7707": ("American Economic Journal: Macroeconomics", "AEJ:Macro", "econ_fin"),
+    "1945-7669": ("American Economic Journal: Microeconomics", "AEJ:Micro", "econ_fin"),
     "0883-9026": ("Journal of Business Venturing", "JBV", "mgmt"),
+    "1042-2587": ("Entrepreneurship Theory and Practice", "ETP", "mgmt"),
     "0272-6963": ("Journal of Operations Management", "JOpM", "mgmt"),
-    "0170-8406": ("Organization Studies", "OrgStud", "mgmt"),
+    "0021-9010": ("Journal of Applied Psychology", "JAP", "mgmt"),
+    "0031-5826": ("Personnel Psychology", "PPsych", "mgmt"),
+    "0742-1222": ("Journal of Management Information Systems", "JMIS", "mgmt"),
+    "0022-2380": ("Journal of Management Studies", "JMS", "mgmt"),
+    "0167-4544": ("Journal of Business Ethics", "JBE", "mgmt"),
+    "0092-0703": ("Journal of the Academy of Marketing Science", "JAMS", "mgmt"),
+    "1941-6520": ("Academy of Management Annals", "AMA", "mgmt"),
 }
 
-# 高校经管种子推广版 v2.5 统一契约：3 类高校读者身份 + 6 大细分方向包（与 Worker / 门户 / send_briefing 对齐）
+# arXiv 经济学与量化金融官方 RSS 分类
+ARXIV_ECON_QFIN_CATS = ("econ.GN", "econ.EM", "econ.TH", "q-fin.EC", "q-fin.MF", "q-fin.GN")
+
+# 高校经管种子推广版统一契约：3 类高校读者身份 + 6 大细分方向包（与 Worker / 门户 / send_briefing 对齐）
 VALID_ROLES = ("undergrad", "grad", "faculty")
 MAX_SHARED_TOPIC_POOL = 12
 
@@ -85,55 +148,71 @@ TRACK_PACKS = {
         "label": "全经管均衡",
         "core_issns": tuple(ECON_FIN_ISSN_MAP.keys()) + tuple(MGMT_ISSN_MAP.keys()),
         "supplement_issns": (),
-        "cn_journals": ("中国工业经济", "管理科学学报"),
+        "cn_journals": (
+            "管理世界", "中国工业经济", "财贸经济", "金融研究",
+            "经济理论与经济管理", "管理科学学报", "南开管理评论", "财经研究", "外国经济与管理",
+        ),
         "include_nber": True,
         "keywords": (),
     },
     "econ_macro_policy": {
         "label": "宏观经济与公共政策",
-        "core_issns": ("0002-8282", "0012-9682", "0022-3808", "0033-5533", "0034-6527"),
-        "supplement_issns": (),
-        "cn_journals": ("中国工业经济",),
+        "core_issns": (
+            "0002-8282", "0012-9682", "0022-3808", "0033-5533", "0034-6527",
+            "0034-6535", "1542-4766", "0304-3932", "0047-2727", "0734-306X",
+            "1945-7782", "1945-7731",
+        ),
+        "supplement_issns": ("0304-3878", "0022-1996"),
+        "cn_journals": ("管理世界", "中国工业经济", "财贸经济", "财经研究", "经济理论与经济管理"),
         "include_nber": True,
         "keywords": (),
     },
     "finance_asset": {
         "label": "公司金融与资本市场",
-        "core_issns": ("0022-1082", "0304-405X", "0893-9454", "0002-8282"),
-        "supplement_issns": (),
-        "cn_journals": (),
+        "core_issns": ("0022-1082", "0304-405X", "0893-9454", "0022-1090", "0002-8282"),
+        "supplement_issns": ("1572-3097",),
+        "cn_journals": ("金融研究", "财贸经济", "财经研究"),
         "include_nber": True,
         "keywords": (),
     },
     "mgmt_org_strategy": {
         "label": "战略管理与组织行为",
-        "core_issns": ("0001-4273", "0363-7425", "0001-8392", "1047-7039", "0143-2095", "0149-2063"),
-        "supplement_issns": (),
-        "cn_journals": ("管理科学学报",),
+        "core_issns": (
+            "0001-4273", "0363-7425", "0001-8392", "1047-7039",
+            "0143-2095", "0149-2063", "0047-2506", "0048-7333", "0170-8406",
+        ),
+        "supplement_issns": ("0883-9026", "0022-2380"),
+        "cn_journals": ("管理世界", "南开管理评论", "管理科学学报", "外国经济与管理"),
         "include_nber": False,
         "keywords": (),
     },
     "accounting_gov": {
         "label": "会计审计与公司治理",
-        "core_issns": ("0022-1082", "0304-405X"),
-        "supplement_issns": ("0165-4101", "0021-8456", "0001-4826"),
-        "cn_journals": ("管理科学学报",),
+        "core_issns": ("0165-4101", "0021-8456", "0001-4826", "0022-1082", "0304-405X", "0022-1090"),
+        "supplement_issns": ("0823-9150", "1380-6653"),
+        "cn_journals": ("管理世界", "财经研究", "南开管理评论", "管理科学学报"),
         "include_nber": False,
         "keywords": (),
     },
     "marketing_ops_is": {
         "label": "营销、运营与数智信息系统",
-        "core_issns": ("0025-1909", "0030-364X", "0732-2399", "0093-5301"),
-        "supplement_issns": ("1047-7047", "0276-7783", "1059-1478"),
-        "cn_journals": ("管理科学学报",),
+        "core_issns": (
+            "0025-1909", "0030-364X", "0732-2399", "0093-5301", "0022-2429",
+            "0022-2437", "1047-7047", "0276-7783", "1059-1478", "1523-4614",
+        ),
+        "supplement_issns": ("0742-1222", "0272-6963", "0092-0703"),
+        "cn_journals": ("管理科学学报", "外国经济与管理", "南开管理评论"),
         "include_nber": False,
         "keywords": (),
     },
     "econometrics_methods": {
         "label": "计量方法与因果推断",
-        "core_issns": ("0012-9682", "0002-8282", "0033-5533", "0022-3808", "0034-6527", "0025-1909"),
+        "core_issns": (
+            "0012-9682", "0304-4076", "0735-0015", "0002-8282", "0033-5533",
+            "0022-3808", "0034-6527", "0034-6535", "1945-7782", "0025-1909",
+        ),
         "supplement_issns": (),
-        "cn_journals": (),
+        "cn_journals": ("中国工业经济", "管理世界", "财经研究"),
         "include_nber": False,
         "keywords": (
             "causal", "difference-in-differences", "did", "regression discontinuity", "rdd",
@@ -531,9 +610,20 @@ def http_get_json(url, timeout=22):
 
 
 def http_get_text(url, timeout=18):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": USER_AGENT, "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"},
+    )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+        raw = resp.read()
+        ct = resp.headers.get("Content-Type", "")
+        text = raw.decode("utf-8", errors="replace")
+        if "gb" in ct.lower() or "charset=gb" in text[:1000].lower():
+            try:
+                text = raw.decode("gb18030", errors="replace")
+            except Exception:
+                pass
+        return text
 
 
 def decode_openalex_abstract(inv_idx):
@@ -547,7 +637,8 @@ def decode_openalex_abstract(inv_idx):
 
 
 def fetch_openalex_batch(issn_map, category, per_page=35):
-    issns = "|".join(issn_map.keys())
+    norm_map = {k.upper(): v for k, v in issn_map.items()}
+    issns = "|".join(norm_map.keys())
     year = bj_now().year
     url = (
         f"https://api.openalex.org/works?"
@@ -574,9 +665,10 @@ def fetch_openalex_batch(issn_map, category, per_page=35):
             j_abbr = j_name
             matched_issn = (src.get("issn_l") or (src_issns[0] if src_issns else "") or "").upper()
             for s_issn in src_issns:
-                if s_issn in issn_map:
-                    j_name, j_abbr = issn_map[s_issn]
-                    matched_issn = s_issn.upper()
+                s_up = (s_issn or "").upper()
+                if s_up in norm_map:
+                    j_name, j_abbr = norm_map[s_up][:2]
+                    matched_issn = s_up
                     break
             doi_url = (w.get("doi") or "").strip()
             landing = ((w.get("primary_location") or {}).get("landing_page_url") or "").strip()
@@ -643,51 +735,125 @@ def fetch_nber_rss(limit=14):
     return items
 
 
-def fetch_cie_cn(limit=8):
-    """直连《中国工业经济》官网抓最新卷期真实论文与摘要。"""
+def fetch_arxiv_econ_qfin_rss(categories=ARXIV_ECON_QFIN_CATS, limit_per_cat=4, max_total=12):
+    """官方 arXiv RSS（Economics & Quantitative Finance）：零限流、补强计量方法/AI 经济学/量化金融日更。"""
+    dc_creator_tag = "{http://purl.org/dc/elements/1.1/}creator"
+    today_str = bj_now().strftime("%Y-%m-%d")
+
+    def _fetch_cat(cat):
+        out = []
+        try:
+            xml_txt = http_get_text(f"https://rss.arxiv.org/rss/{cat}", timeout=16)
+            root = ET.fromstring(xml_txt)
+            for item in root.findall(".//item")[:limit_per_cat]:
+                title = clean_html_text(item.findtext("title") or "")
+                link = (item.findtext("link") or "").strip()
+                if not title or not link or len(title) < 10:
+                    continue
+                raw_desc = clean_html_text(item.findtext("description") or "")
+                m_abs = re.search(r"Abstract:\s*(.+)$", raw_desc, re.S | re.I)
+                abstract = (m_abs.group(1) if m_abs else raw_desc).strip()[:850]
+                raw_au = clean_html_text(item.findtext(dc_creator_tag) or "")
+                au_parts = [p.strip() for p in re.split(r"[,;]+", raw_au) if p.strip()]
+                authors = (" · ".join(au_parts[:4]) + (" 等" if len(au_parts) > 4 else "")) if au_parts else "arXiv Authors"
+                m_id = re.search(r"/abs/([0-9]{4}\.[0-9]+)", link)
+                aid = f"arXiv:{m_id.group(1)}" if m_id else link
+                out.append(
+                    {
+                        "category": "working_papers",
+                        "journal": "arXiv Economics & Finance",
+                        "journal_abbr": f"arXiv {cat}",
+                        "wp_source": "arxiv",
+                        "source_label": f"arXiv {cat}",
+                        "title": title,
+                        "authors": authors,
+                        "abstract": abstract,
+                        "url": link,
+                        "doi": aid,
+                        "date": today_str,
+                    }
+                )
+        except Exception as exc:
+            print(f"[WARN] arXiv RSS {cat} failed: {exc}", file=sys.stderr)
+        return out
+
     items = []
-    base = "https://ciejournal.ajcass.com"
+    seen = set()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, len(categories))) as pool:
+        for batch in pool.map(_fetch_cat, categories):
+            for it in batch:
+                k = item_dedup_key(it)
+                if k and k not in seen:
+                    seen.add(k)
+                    items.append(it)
+                    if len(items) >= max_total:
+                        return items
+    return items
+
+
+CN_SKIP_WORDS = ("征文", "启事", "通知", "公示", "办法", "投稿", "审稿", "声明", "版权", "下载", "简介", "指南", "大赛", "编委会", "广告", "订阅")
+
+
+def _strip_script_style(raw_html):
+    return re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw_html or "", flags=re.S | re.I)
+
+
+def fetch_ajcass_cn(base_url, journal_name, limit=6):
+    """通用 AJCASS 期刊平台解析器（适用于《中国工业经济》《财贸经济》等社科院系官网）。"""
+    items = []
+    base = base_url.rstrip("/")
     try:
-        body = http_get_text(base + "/", timeout=15)
-        raw_links = re.findall(r'<a[^>]+href="(/Magazine/Show\?id=\d+)"[^>]*>(.*?)</a>', body, re.S)
+        body = http_get_text(base + "/", timeout=14)
+        raw_links = re.findall(r'<a[^>]+href=["\'](/Magazine/Show\?(?:id|ID)=\d+)["\'][^>]*>(.*?)</a>', body, re.S)
         seen = set()
         picked = []
         for href, text in raw_links:
-            t = clean_html_text(text)
-            if not t or "下载" in t or len(t) < 7 or href in seen:
+            t = re.sub(r"^\[\d+\]\s*", "", clean_html_text(text)).strip()
+            if not t or len(t) < 7 or any(w in t for w in CN_SKIP_WORDS):
                 continue
-            seen.add(href)
-            picked.append((base + href, t))
+            full_url = base + href
+            if full_url in seen:
+                continue
+            seen.add(full_url)
+            picked.append((full_url, t))
             if len(picked) >= limit:
                 break
 
         for url, title in picked:
-            authors = "《中国工业经济》作者"
+            authors = f"{journal_name}作者"
             abstract = ""
-            issue_label = f"《中国工业经济》{bj_now().year}年"
+            issue_label = f"{journal_name}{bj_now().year}年"
             try:
-                pg = http_get_text(url, timeout=12)
-                m_abs = re.search(r"摘要[：:]\s*</[^>]+>\s*<[^>]+>(.*?)</", pg, re.S) or re.search(
-                    r'class="[^"]*abs[^"]*"[^>]*>(.*?)</', pg, re.S | re.I
+                pg = http_get_text(url, timeout=11)
+                plain = clean_html_text(_strip_script_style(pg))
+                m_abs = (
+                    re.search(r"【摘要】\s*(.{20,1800}?)(?:【关键词】|【中图分类号】|【基金项目】|【引文|查看全文|$)", plain)
+                    or re.search(r"摘要[：:]\s*</[^>]+>\s*<[^>]+>(.*?)</", pg, re.S)
+                    or re.search(r'class="[^"]*abs[^"]*"[^>]*>(.*?)</', pg, re.S | re.I)
                 )
                 if m_abs:
                     abstract = clean_html_text(m_abs.group(1))[:700]
                 m_meta_desc = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]+)"', pg, re.I)
                 if not abstract and m_meta_desc:
                     abstract = clean_html_text(m_meta_desc.group(1))[:700]
+                m_au_box = re.search(r"【作者】\s*(.{2,80}?)(?:【单位】|【摘要】|【机构】)", plain)
                 m_au = re.search(r'<meta[^>]+name="citation_author"[^>]+content="([^"]+)"', pg, re.I)
                 if m_au:
                     authors = clean_html_text(m_au.group(1))
+                elif m_au_box:
+                    au_s = re.sub(r"\s+", " · ", m_au_box.group(1).strip())
+                    if au_s:
+                        authors = au_s[:80]
                 m_iss = re.search(r"(202\d)\s*年\s*第?\s*(\d{1,2})\s*期", pg)
                 if m_iss:
-                    issue_label = f"《中国工业经济》{m_iss.group(1)}年第{int(m_iss.group(2))}期"
+                    issue_label = f"{journal_name}{m_iss.group(1)}年第{int(m_iss.group(2))}期"
             except Exception:
                 pass
             items.append(
                 {
                     "category": "cn_top",
-                    "journal": "《中国工业经济》",
-                    "journal_abbr": "《中国工业经济》",
+                    "journal": journal_name,
+                    "journal_abbr": journal_name,
                     "source_label": issue_label,
                     "title": title,
                     "authors": authors,
@@ -698,16 +864,291 @@ def fetch_cie_cn(limit=8):
                 }
             )
     except Exception as exc:
-        print(f"[WARN] 中国工业经济 fetch failed: {exc}", file=sys.stderr)
+        print(f"[WARN] {journal_name} (AJCASS) fetch failed: {exc}", file=sys.stderr)
     return items
 
 
-def fetch_jmsc_cn(limit=8):
+def fetch_cie_cn(limit=6):
+    """直连《中国工业经济》官网抓最新卷期真实论文与摘要。"""
+    return fetch_ajcass_cn("https://ciejournal.ajcass.com", "《中国工业经济》", limit=limit)
+
+
+def fetch_cmjj_cn(limit=6):
+    """直连《财贸经济》官网抓最新卷期真实论文与摘要。"""
+    return fetch_ajcass_cn("https://cmjj.ajcass.com", "《财贸经济》", limit=limit)
+
+
+def fetch_magtech_cn(current_url, journal_name, limit=6):
+    """通用 Magtech 期刊平台解析器（适用于《金融研究》《经济理论与经济管理》等开放目录页）。"""
+    items = []
+    try:
+        body = http_get_text(current_url, timeout=14)
+        raw_links = re.findall(
+            r'<a[^>]+href=["\']([^"\']*(?:/CN/abstract/abstract\d+\.shtml|/CN/Y202\d/V\d+/I\d+/\d+)[^"\']*)["\'][^>]*>(.*?)</a>',
+            body,
+            re.S | re.I,
+        )
+        seen = set()
+        picked = []
+        for href, text in raw_links:
+            t = clean_html_text(text)
+            if not t or len(re.findall(r"[\u4e00-\u9fff]", t)) < 6 or any(w in t for w in CN_SKIP_WORDS):
+                continue
+            full_url = urllib.parse.urljoin(current_url, html.unescape(href))
+            if full_url in seen:
+                continue
+            seen.add(full_url)
+            picked.append((full_url, t))
+            if len(picked) >= limit:
+                break
+
+        for url, title in picked:
+            authors = f"{journal_name}作者"
+            abstract = ""
+            issue_label = f"{journal_name}{bj_now().year}年"
+            pub_date = bj_now().strftime("%Y-%m-%d")
+            try:
+                pg = http_get_text(url, timeout=12)
+                dc_aus = re.findall(r'<meta[^>]+name=["\']DC\.Contributor["\'][^>]+content=["\']([^"\']+)["\']', pg, re.I)
+                cit_aus = re.findall(r'<meta[^>]+name=["\']citation_authors?["\'][^>]+content=["\']([^"\']+)["\']', pg, re.I)
+                zh_aus = [clean_html_text(a) for a in dc_aus if re.search(r"[\u4e00-\u9fff]", a)]
+                if not zh_aus:
+                    zh_aus = [clean_html_text(a) for a in cit_aus if re.search(r"[\u4e00-\u9fff]", a)]
+                if zh_aus:
+                    flat = []
+                    for a in zh_aus:
+                        for p in re.split(r"[,，;；]+", a):
+                            if p.strip() and p.strip() not in flat:
+                                flat.append(p.strip())
+                    authors = " · ".join(flat[:4]) + (" 等" if len(flat) > 4 else "")
+                m_desc = re.findall(r'<meta[^>]+name=["\']Description["\'][^>]+content=["\']([^"\']+)["\']', pg, re.I)
+                zh_desc = [
+                    clean_html_text(d)
+                    for d in m_desc
+                    if len(re.findall(r"[\u4e00-\u9fff]", d)) >= 40 and not d.strip().endswith(("...", "……"))
+                ]
+                if zh_desc:
+                    abstract = zh_desc[0][:700]
+                else:
+                    plain = clean_html_text(_strip_script_style(pg))
+                    for m in re.finditer(r"摘\s*要[：:\s]+(.{30,1800}?)(?:关键词|Key\s*words|中图分类号|参考文献|基金项目|Abstract)", plain):
+                        cand_abs = m.group(1).strip()
+                        if len(re.findall(r"[\u4e00-\u9fff]", cand_abs)) >= 20:
+                            abstract = cand_abs[:700]
+                            break
+                m_date = re.search(r'<meta[^>]+name=["\'](?:citation_publication_date|DC\.Date)["\'][^>]+content=["\'](\d{4}-\d{2}-\d{2})["\']', pg, re.I)
+                if m_date:
+                    pub_date = m_date.group(1)
+                m_iss = re.search(r'<meta[^>]+name=["\']citation_issue["\'][^>]+content=["\'](\d{1,2})["\']', pg, re.I)
+                if m_iss:
+                    issue_label = f"{journal_name}{pub_date[:4]}年第{int(m_iss.group(1))}期"
+            except Exception:
+                pass
+            items.append(
+                {
+                    "category": "cn_top",
+                    "journal": journal_name,
+                    "journal_abbr": journal_name,
+                    "source_label": issue_label,
+                    "title": title,
+                    "authors": authors,
+                    "abstract": abstract,
+                    "url": url,
+                    "doi": url,
+                    "date": pub_date,
+                }
+            )
+    except Exception as exc:
+        print(f"[WARN] {journal_name} (Magtech) fetch failed: {exc}", file=sys.stderr)
+    return items
+
+
+def fetch_sufe_cn(latest_url, journal_name, limit=6):
+    """通用上海财经大学期刊社平台解析器（适用于《财经研究》《外国经济与管理》）。"""
+    items = []
+    try:
+        body = http_get_text(latest_url, timeout=14)
+        raw_links = re.findall(
+            r'<a[^>]+href=["\'](/J/[^"\']+/Article/Details/[^"\']+)["\'][^>]*>(.*?)</a>',
+            body,
+            re.S | re.I,
+        )
+        seen = set()
+        picked = []
+        for href, text in raw_links:
+            t = clean_html_text(text).rstrip("*").strip()
+            if not t or t == "摘要" or len(re.findall(r"[\u4e00-\u9fff]", t)) < 6 or any(w in t for w in CN_SKIP_WORDS):
+                continue
+            full_url = urllib.parse.urljoin(latest_url, html.unescape(href))
+            if full_url in seen:
+                continue
+            seen.add(full_url)
+            picked.append((full_url, t))
+            if len(picked) >= limit:
+                break
+
+        for url, title in picked:
+            authors = f"{journal_name}作者"
+            abstract = ""
+            issue_label = f"{journal_name}{bj_now().year}年"
+            try:
+                pg = http_get_text(url, timeout=12)
+                plain = clean_html_text(_strip_script_style(pg))
+                m_iss = re.search(r"(202\d)\s*年\s*第?\s*(\d{1,2})\s*期", plain)
+                if m_iss:
+                    issue_label = f"{journal_name}{m_iss.group(1)}年第{int(m_iss.group(2))}期"
+                m_au = re.search(r"\[1\]\s*([^\.\n]{2,50})\.", plain)
+                if m_au:
+                    au_parts = [p.strip() for p in re.split(r"[,，、]+", m_au.group(1)) if p.strip()]
+                    if au_parts:
+                        authors = " · ".join(au_parts[:4]) + (" 等" if len(au_parts) > 4 else "")
+                m_abs = re.search(r"摘要[：:\s]+(.{30,900})", plain)
+                if m_abs:
+                    raw_abs = re.split(r"(?:关\s*键\s*词|Abstract|作者简介|基金项目|参考文献|分类号)", m_abs.group(1), maxsplit=1)[0]
+                    abstract = raw_abs.strip()[:700]
+            except Exception:
+                pass
+            items.append(
+                {
+                    "category": "cn_top",
+                    "journal": journal_name,
+                    "journal_abbr": journal_name,
+                    "source_label": issue_label,
+                    "title": title,
+                    "authors": authors,
+                    "abstract": abstract,
+                    "url": url,
+                    "doi": url,
+                    "date": bj_now().strftime("%Y-%m-%d"),
+                }
+            )
+    except Exception as exc:
+        print(f"[WARN] {journal_name} (SUFE) fetch failed: {exc}", file=sys.stderr)
+    return items
+
+
+def fetch_mwm_cn(limit=6):
+    """直连《管理世界》官网抓最新卷期真实论文、作者与完整摘要。"""
+    items = []
+    base = "http://www.mwm.net.cn"
+    try:
+        body = http_get_text(base + "/web/", timeout=14)
+        raw_links = re.findall(r'<a[^>]+href=["\'](/web/xq\?leafId=\d+&(?:amp;)?docId=\d+)["\'][^>]*>(.*?)</a>', body, re.S | re.I)
+        seen = set()
+        picked = []
+        for href, text in raw_links:
+            t = clean_html_text(text)
+            if not t or len(re.findall(r"[\u4e00-\u9fff]", t)) < 7 or any(w in t for w in CN_SKIP_WORDS):
+                continue
+            full_url = base + html.unescape(href)
+            if full_url in seen:
+                continue
+            seen.add(full_url)
+            picked.append((full_url, t))
+            if len(picked) >= limit:
+                break
+
+        for url, title in picked:
+            authors = "《管理世界》作者"
+            abstract = ""
+            issue_label = f"《管理世界》{bj_now().year}年"
+            pub_date = bj_now().strftime("%Y-%m-%d")
+            try:
+                pg = http_get_text(url, timeout=11)
+                plain = clean_html_text(_strip_script_style(pg))
+                m_au = re.search(r"作者[：:]\s*([^\s摘要]{2,40})", plain)
+                if m_au:
+                    authors = m_au.group(1).strip()
+                m_abs = re.search(r"摘要[：:]\s*(.{30,780}?)(?:关键词[：:]|作者[：:]|文章刊发|$)", plain)
+                if m_abs:
+                    abstract = m_abs.group(1).strip()[:700]
+                m_iss = re.search(r"《管理世界》[，,]?\s*(202\d)\s*年第\s*(\d{1,2})\s*期", plain)
+                if m_iss:
+                    issue_label = f"《管理世界》{m_iss.group(1)}年第{int(m_iss.group(2))}期"
+                m_dt = re.search(r"(202\d)年(\d{1,2})月(\d{1,2})日", plain)
+                if m_dt:
+                    pub_date = f"{m_dt.group(1)}-{int(m_dt.group(2)):02d}-{int(m_dt.group(3)):02d}"
+            except Exception:
+                pass
+            items.append(
+                {
+                    "category": "cn_top",
+                    "journal": "《管理世界》",
+                    "journal_abbr": "《管理世界》",
+                    "source_label": issue_label,
+                    "title": title,
+                    "authors": authors,
+                    "abstract": abstract,
+                    "url": url,
+                    "doi": url,
+                    "date": pub_date,
+                }
+            )
+    except Exception as exc:
+        print(f"[WARN] 《管理世界》 fetch failed: {exc}", file=sys.stderr)
+    return items
+
+
+def fetch_nbr_cn(limit=6):
+    """直连《南开管理评论》官方 JSON 接口抓最新期真实论文、作者与摘要。"""
+    items = []
+    base = "https://nbr.nankai.edu.cn"
+    try:
+        issues = http_get_json(f"{base}/nkglpl/ajax/issue_list", timeout=14)
+        if not isinstance(issues, list) or not issues:
+            return []
+        latest = next((x for x in issues if str(x.get("has_article") or "") == "1"), issues[0])
+        year_id = str(latest.get("year_id") or bj_now().year)
+        quarter_id = str(latest.get("quarter_id") or "1")
+        arts = http_get_json(f"{base}/nkglpl/article/issue_data/{year_id}_{quarter_id}", timeout=14)
+        if not isinstance(arts, list):
+            return []
+        for a in arts:
+            if not isinstance(a, dict):
+                continue
+            title = clean_html_text(a.get("title") or "")
+            if not title or len(re.findall(r"[\u4e00-\u9fff]", title)) < 6 or any(w in title for w in CN_SKIP_WORDS):
+                continue
+            rel_url = (a.get("abstract_url") or "").strip()
+            if not rel_url:
+                continue
+            full_url = rel_url if rel_url.startswith("http") else f"{base}/{rel_url.lstrip('/')}"
+            au_list = a.get("display_author_array") or a.get("author_array") or []
+            if isinstance(au_list, list) and au_list:
+                authors = " · ".join(clean_html_text(x) for x in au_list[:4] if x) + (" 等" if len(au_list) > 4 else "")
+            else:
+                authors = "《南开管理评论》作者"
+            abstract = clean_html_text(a.get("abstract") or "")[:700]
+            iss = str(a.get("issue") or quarter_id)
+            yr = str(a.get("year_id") or year_id)
+            pub_t = (a.get("publish_time") or "").strip()[:10] or bj_now().strftime("%Y-%m-%d")
+            items.append(
+                {
+                    "category": "cn_top",
+                    "journal": "《南开管理评论》",
+                    "journal_abbr": "《南开管理评论》",
+                    "source_label": f"《南开管理评论》{yr}年第{iss}期",
+                    "title": title,
+                    "authors": authors,
+                    "abstract": abstract,
+                    "url": full_url,
+                    "doi": full_url,
+                    "date": pub_t,
+                }
+            )
+            if len(items) >= limit:
+                break
+    except Exception as exc:
+        print(f"[WARN] 《南开管理评论》 fetch failed: {exc}", file=sys.stderr)
+    return items
+
+
+def fetch_jmsc_cn(limit=6):
     """直连《管理科学学报》官网抓最新卷期真实论文与摘要。"""
     items = []
     base = "https://jmsc.tju.edu.cn"
     try:
-        body = http_get_text(base + "/", timeout=15)
+        body = http_get_text(base + "/", timeout=14)
         raw_links = re.findall(r'<a[^>]+href="([^"]*article/abstract/\d+)"[^>]*>(.*?)</a>', body, re.S)
         seen = set()
         picked = []
@@ -728,7 +1169,7 @@ def fetch_jmsc_cn(limit=8):
             abstract = ""
             issue_label = f"《管理科学学报》{bj_now().year}年"
             try:
-                pg = http_get_text(url, timeout=12)
+                pg = http_get_text(url, timeout=11)
                 au_list = re.findall(r'<meta[^>]+name="citation_author"[^>]+content="([^"]+)"', pg, re.I)
                 if au_list:
                     authors = " · ".join(clean_html_text(a) for a in au_list[:4])
@@ -757,6 +1198,20 @@ def fetch_jmsc_cn(limit=8):
     except Exception as exc:
         print(f"[WARN] 管理科学学报 fetch failed: {exc}", file=sys.stderr)
     return items
+
+
+# 9 本实测可达的中文经管顶刊并发抓取清单（单刊独立容错，不拖垮整期任务）
+CN_JOURNAL_FETCHERS = (
+    ("《管理世界》", lambda: fetch_mwm_cn(5)),
+    ("《中国工业经济》", lambda: fetch_cie_cn(5)),
+    ("《财贸经济》", lambda: fetch_cmjj_cn(5)),
+    ("《金融研究》", lambda: fetch_magtech_cn("http://www.jryj.org.cn/CN/1002-7246/current.shtml", "《金融研究》", 5)),
+    ("《经济理论与经济管理》", lambda: fetch_magtech_cn("http://jjll.ruc.edu.cn/CN/1000-596X/current.shtml", "《经济理论与经济管理》", 5)),
+    ("《管理科学学报》", lambda: fetch_jmsc_cn(5)),
+    ("《南开管理评论》", lambda: fetch_nbr_cn(5)),
+    ("《财经研究》", lambda: fetch_sufe_cn("https://cjyj.sufe.edu.cn/J/CJYJ/Article/Latest", "《财经研究》", 5)),
+    ("《外国经济与管理》", lambda: fetch_sufe_cn("https://cjyj.sufe.edu.cn/J/WJGL/Article/Latest", "《外国经济与管理》", 5)),
+)
 
 
 def load_history():
@@ -903,10 +1358,13 @@ def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic
         )
 
     selected_pool = []
-    for cat, cap in [("econ_fin", 12), ("mgmt", 14), ("cn_top", 10), ("working_papers", 10)]:
+    # 四大类配额均衡（覆盖 40 英文顶刊 + 9 中文顶刊 + NBER/arXiv，保持每日 1 次大模型调用总候选 ~52 篇）
+    for cat, cap in [("econ_fin", 16), ("mgmt", 16), ("cn_top", 14), ("working_papers", 8)]:
         cat_picked = []
         picked_keys = set()
         per_j = {}
+        arxiv_cnt = 0
+        nber_cnt = 0
 
         # 第一轮：命中定制选题（topic_score > 0）的论文直接进入保底候选池，突破单刊上限
         for it in by_cat[cat]:
@@ -916,8 +1374,13 @@ def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic
                 picked_keys.add(k)
                 j = it["journal_abbr"]
                 per_j[j] = per_j.get(j, 0) + 1
+                if cat == "working_papers":
+                    if it.get("wp_source") == "arxiv" or str(j).startswith("arXiv"):
+                        arxiv_cnt += 1
+                    else:
+                        nber_cnt += 1
 
-        # 第二轮：常规候选补足至类别上限（遵守单刊上限）
+        # 第二轮：常规候选补足至类别上限（遵守单刊上限，且工作论文中 arXiv 上限 3 篇、NBER 上限 5 篇防止淹没顶刊）
         for it in by_cat[cat]:
             if len(cat_picked) >= cap:
                 break
@@ -925,10 +1388,24 @@ def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic
             if k in picked_keys:
                 continue
             j = it["journal_abbr"]
-            max_per_j = 5 if cat == "cn_top" else 3
-            if per_j.get(j, 0) >= max_per_j:
-                continue
+            if cat == "working_papers":
+                is_arxiv = it.get("wp_source") == "arxiv" or str(j).startswith("arXiv")
+                if is_arxiv:
+                    if arxiv_cnt >= 3 or per_j.get(j, 0) >= 2:
+                        continue
+                else:
+                    if nber_cnt >= 5:
+                        continue
+            else:
+                max_per_j = 2
+                if per_j.get(j, 0) >= max_per_j:
+                    continue
             per_j[j] = per_j.get(j, 0) + 1
+            if cat == "working_papers":
+                if it.get("wp_source") == "arxiv" or str(j).startswith("arXiv"):
+                    arxiv_cnt += 1
+                else:
+                    nber_cnt += 1
             cat_picked.append(it)
             picked_keys.add(k)
 
@@ -937,14 +1414,17 @@ def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic
 
 
 def fetch_all_candidates(sent_keys, custom_issn_map=None, topic_cfg=None):
-    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
-        futs = [
-            pool.submit(fetch_openalex_batch, ECON_FIN_ISSN_MAP, "econ_fin", 35),
-            pool.submit(fetch_openalex_batch, MGMT_ISSN_MAP, "mgmt", 35),
-            pool.submit(fetch_nber_rss, 14),
-            pool.submit(fetch_cie_cn, 8),
-            pool.submit(fetch_jmsc_cn, 8),
-        ]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+        futs = []
+        # 1) 英文 40 大经管顶刊分 5 组并发批量拉取 OpenAlex
+        for _, batch_map, batch_cat, per_page in ENGLISH_OPENALEX_BATCHES:
+            futs.append(pool.submit(fetch_openalex_batch, batch_map, batch_cat, per_page))
+        # 2) 工作论文双源：NBER 官方 RSS + arXiv Econ/Q-Fin 官方 RSS
+        futs.append(pool.submit(fetch_nber_rss, 14))
+        futs.append(pool.submit(fetch_arxiv_econ_qfin_rss, ARXIV_ECON_QFIN_CATS, 4, 12))
+        # 3) 中文 9 大经管顶刊官网并发直连（单刊独立容错）
+        for _, cn_fn in CN_JOURNAL_FETCHERS:
+            futs.append(pool.submit(cn_fn))
         if custom_issn_map:
             # 模式 A 公共期刊池扩容：按学科大类拆分（兼容 2 元组与 3 元组），一次性批量拉回
             econ_custom = {}
@@ -1151,9 +1631,9 @@ def build_prompts(candidates, dt, issue_num, topic_cfg=None):
 {empty_cat_rule}
 {topic_block}
 【硬性编排规范】
-1. 总共精选 {target_min}–{target_max} 篇真实文献（{lead_target} 篇 `leads` + {brief_min}–{brief_max} 篇 `briefs`），在有候选的类别间尽量均衡覆盖 4 类：`econ_fin`（英文经济/金融）、`mgmt`（英文管理学）、`cn_top`（中文经管顶刊）、`working_papers`（NBER）。同一文献不得重复入选。
-2. `leads` 共 {lead_target} 篇（若四类均有候选，优先英文经济/金融 + 英文管理学 + 中文顶刊各 1 篇；若某类候选为 0，空出席位优先分配给命中定制选题的高价值论文或其余有候选类别），每篇含：
-   - category（"英文·经济" / "英文·金融" / "英文·管理" / "中文·经济" / "中文·管理" / "工作论文·NBER"）
+1. 总共精选 {target_min}–{target_max} 篇真实文献（{lead_target} 篇 `leads` + {brief_min}–{brief_max} 篇 `briefs`），在有候选的类别间尽量均衡覆盖 4 类：`econ_fin`（英文经济/金融/会计/计量）、`mgmt`（英文管理/战略/营销/运营/信管）、`cn_top`（中文经管顶刊）、`working_papers`（NBER / arXiv 经管工作论文）。同一文献不得重复入选。
+2. `leads` 共 {lead_target} 篇（若四类均有候选，优先英文经济/金融/会计 + 英文管理/营销/信管 + 中文顶刊各 1 篇；若某类候选为 0，空出席位优先分配给命中定制选题的高价值论文或其余有候选类别），每篇含：
+   - category（"英文·经济" / "英文·金融" / "英文·会计" / "英文·管理" / "中文·经济" / "中文·管理" / "工作论文·NBER" / "工作论文·arXiv"）
    - title_zh（准确雅致的中文标题，12–22字）
    - title_en（英文原题；中文论文填 ""）
    - authors（作者）

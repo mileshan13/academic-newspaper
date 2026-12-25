@@ -1,5 +1,22 @@
 # 更新日志 · Changelog
 
+## 2026-12-25 — v2.6「中英文经管顶刊与工作论文数据源全维度扩充（40 英文 + 9 中文 + NBER/arXiv）」
+
+面向全国高校经管 6 大细分方向，完成全部数据源实测验证与结构化扩充（每日仍只调用 **1 次**大模型，暂未推送远端、暂未部署 Cloudflare）：
+
+- **英文经管顶刊主池扩充（18 刊 → 40 刊，OpenAlex 5 组并发批量 ISSN，每批 ≤ 10 刊防挤占）**：
+  - 全部 40 本主池刊与 20 本下一梯队白名单刊均经 OpenAlex 真实 API 逐一实测确认 2025–2026 论文返回与 ISSN 准确度；
+  - 经济与计量/宏观/公共/劳动（14 刊）：原有 5 大刊 + 新增 REStat、JEEA、JME、JPubE、JOLE、JoE、JBES、AEJ:Applied、AEJ:Policy；
+  - 金融与会计（7 刊）：原有金融 3 刊 + 补齐 JFQA 与会计三大刊 JAE、JAR、TAR 升入默认主池；
+  - 管理/战略/营销/运营/信管/创新（19 刊）：原有 10 刊 + 补齐 JM、JMR、ISR、MISQ、POM、M&SOM、JIBS、RP、OrgStud；
+  - 下一梯队跨刊白名单 `EXPANDED_WHITELIST_ISSNS` 同步升级为 20 本 FT50/交叉学科刊（RoF、CAR、RAST、JEEM、EcoEcon、JDE、JIE、RAND、AEJ:Macro/Micro、JBV、ETP、JOpM、JAP、PPsych、JMIS、JMS、JBE、JAMS、AMA），与主池零重叠且默认关闭预留。
+- **中文经管顶刊官网直连扩充（2 刊 → 9 刊，全部实测 HTTP 200 且公开直达摘要页）**：
+  - 抽象通用 AJCASS / Magtech / SUFE 解析器并加单刊隔离容错，实测稳定直连：《管理世界》《中国工业经济》《财贸经济》《金融研究》《经济理论与经济管理》《管理科学学报》《南开管理评论》（官方 JSON 接口）《财经研究》《外国经济与管理》；
+  - **实测受限暂不接入（零脆爬虫原则）**：《经济研究》（502 / Vue SPA）、《经济学（季刊）》（SSL/连接重置）、《世界经济》《中国管理科学》《系统工程理论与实践》（官网人机验证挑战，不绕过）、《数量经济技术经济研究》《管理工程学报》《管理评论》（502/超时/404）、《会计研究》（详情页需登录）。
+- **工作论文日更双源（NBER RSS + arXiv Econ & Q-Fin 官方 RSS）**：
+  - 新增 `fetch_arxiv_econ_qfin_rss()` 覆盖 `econ.GN / econ.EM / econ.TH / q-fin.EC / q-fin.MF / q-fin.GN`，并在 `select_and_rank_candidates()` 中对 arXiv 设单日上限 3 篇、NBER 上限 5 篇，避免工作论文淹没顶刊；SSRN（403）与 CEPR DP RSS（404）实测不可达已放弃。
+- **全链路对齐**：同步更新 `fetch_and_summarize.py`、`send_briefing.py`、`backend/cloudflare-worker/worker.js`、`docs/index.html`（覆盖清单、6 大方向包描述、第 5 步 OpenAlex 40 刊校准列表与热门加追胶囊）及自动化测试。
+
 ## 2026-12-25 — v2.5「高校经管种子推广版：身份分层 + 6 大方向包 + 苏格拉底 5 步向导 + 双发信通道」
 
 本期面向全国高校经管院系（50–200 人种子推广阶段）完成前后端、云端共享池与双发信通道的**完整代码升级**（其中 Cloudflare Worker 后端与 Resend 发信通道为**代码已就绪、待部署/待配置 Secret**）：

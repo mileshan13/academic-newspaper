@@ -46,17 +46,27 @@ const MAX_CUSTOM_TOPICS = 3;
 const MAX_TOPIC_POOL = 12;
 const REFINE_DAILY_LIMIT = 5;
 
-// 需要跨刊白名单补充刊的经管细分方向包（与 fetch_and_summarize.py EXPANDED_WHITELIST_ISSNS 严格对齐）
+// 需要跨刊白名单补充刊的经管细分方向包（40 本主池已内置 JAE/JAR/TAR/ISR/MISQ/POM 等；此处自动补齐下一梯队 FT50 刊，与 fetch_and_summarize.py 严格对齐）
 const TRACK_PACK_SUPPLEMENT_JOURNALS = {
+  econ_macro_policy: [
+    { name: "Journal of Development Economics", issn: "0304-3878", abbr: "JDE", category: "econ_fin" },
+    { name: "Journal of International Economics", issn: "0022-1996", abbr: "JIE", category: "econ_fin" },
+  ],
+  finance_asset: [
+    { name: "Review of Finance", issn: "1572-3097", abbr: "RoF", category: "econ_fin" },
+  ],
+  mgmt_org_strategy: [
+    { name: "Journal of Business Venturing", issn: "0883-9026", abbr: "JBV", category: "mgmt" },
+    { name: "Journal of Management Studies", issn: "0022-2380", abbr: "JMS", category: "mgmt" },
+  ],
   accounting_gov: [
-    { name: "Journal of Accounting and Economics", issn: "0165-4101", abbr: "JAE", category: "econ_fin" },
-    { name: "Journal of Accounting Research", issn: "0021-8456", abbr: "JAR", category: "econ_fin" },
-    { name: "The Accounting Review", issn: "0001-4826", abbr: "TAR", category: "econ_fin" },
+    { name: "Contemporary Accounting Research", issn: "0823-9150", abbr: "CAR", category: "econ_fin" },
+    { name: "Review of Accounting Studies", issn: "1380-6653", abbr: "RAST", category: "econ_fin" },
   ],
   marketing_ops_is: [
-    { name: "Information Systems Research", issn: "1047-7047", abbr: "ISR", category: "mgmt" },
-    { name: "MIS Quarterly", issn: "0276-7783", abbr: "MISQ", category: "mgmt" },
-    { name: "Production and Operations Management", issn: "1059-1478", abbr: "POM", category: "mgmt" },
+    { name: "Journal of Management Information Systems", issn: "0742-1222", abbr: "JMIS", category: "mgmt" },
+    { name: "Journal of Operations Management", issn: "0272-6963", abbr: "JOpM", category: "mgmt" },
+    { name: "Journal of the Academy of Marketing Science", issn: "0092-0703", abbr: "JAMS", category: "mgmt" },
   ],
 };
 

@@ -192,11 +192,12 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
         self.assertIn("读者苏格拉底定制选题", user_prompt)
 
     def test_whitelist_toggle_and_openalex_query(self):
-        # Verify zero ISSN overlap with core 18 journals
+        # Verify zero ISSN overlap with expanded core 40 journals
         core_issns = set(fas.ECON_FIN_ISSN_MAP.keys()) | set(fas.MGMT_ISSN_MAP.keys())
         wl_issns = set(fas.EXPANDED_WHITELIST_ISSNS.keys())
+        self.assertEqual(len(core_issns), 40)
         self.assertEqual(core_issns & wl_issns, set())
-        self.assertGreaterEqual(len(wl_issns), 10)
+        self.assertGreaterEqual(len(wl_issns), 15)
 
         # Default expand_whitelist=False: zero network requests + log message
         cfg_off = _sample_topic_cfg(expand_whitelist=False)
@@ -214,7 +215,7 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
         )
         self.assertIn("https://api.openalex.org/works?", url)
         self.assertIn("primary_location.source.issn:", url)
-        self.assertIn("0276-7783", url)  # MISQ
+        self.assertIn("0742-1222", url)  # JMIS (next-tier whitelist)
         self.assertIn("from_publication_date:2026-12-01", url)
         self.assertIn("algorithmic+decision", url)
         self.assertNotIn("人工智能决策", url)
@@ -225,10 +226,10 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
                     "title": "Human-AI Delegation and Organizational Accountability",
                     "authorships": [{"author": {"display_name": "Jane Doe"}}],
                     "primary_location": {
-                        "source": {"display_name": "MIS Quarterly", "issn": ["0276-7783"], "issn_l": "0276-7783"},
-                        "landing_page_url": "https://misq.org/1",
+                        "source": {"display_name": "Journal of Management Information Systems", "issn": ["0742-1222"], "issn_l": "0742-1222"},
+                        "landing_page_url": "https://jmis.org/1",
                     },
-                    "doi": "https://doi.org/10.25300/misq/2026/001",
+                    "doi": "https://doi.org/10.1080/jmis.2026.001",
                     "publication_date": "2026-12-15",
                     "abstract_inverted_index": {"Algorithmic": [0], "decision": [1], "incentives": [2]},
                 },
@@ -236,9 +237,9 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
                     "title": "Pretraining Vision Backbones for Warehouse Sorting",
                     "authorships": [{"author": {"display_name": "John Smith"}}],
                     "primary_location": {
-                        "source": {"display_name": "Information Systems Research", "issn": ["1047-7047"]},
+                        "source": {"display_name": "Journal of Operations Management", "issn": ["0272-6963"]},
                     },
-                    "doi": "https://doi.org/10.1287/isre.2026.002",
+                    "doi": "https://doi.org/10.1002/joom.2026.002",
                     "publication_date": "2026-12-16",
                     "abstract_inverted_index": {"Computer": [0], "vision": [1], "pretraining": [2]},
                 },
@@ -246,9 +247,9 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
                     "title": "Already Sent AI Adoption Study",
                     "authorships": [{"author": {"display_name": "Alice Lee"}}],
                     "primary_location": {
-                        "source": {"display_name": "Research Policy", "issn": ["0048-7333"]},
+                        "source": {"display_name": "Journal of Business Venturing", "issn": ["0883-9026"]},
                     },
-                    "doi": "https://doi.org/10.1016/j.respol.2026.999",
+                    "doi": "https://doi.org/10.1016/j.jbusvent.2026.999",
                     "publication_date": "2026-12-14",
                     "abstract_inverted_index": {"AI": [0], "adoption": [1]},
                 },
@@ -256,11 +257,11 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
         }
         with mock.patch.object(fas, "http_get_json", return_value=fake_oa_resp) as m_get:
             wl_items = fas.fetch_topic_whitelist_candidates(
-                cfg_on, sent_keys=["10.1016/j.respol.2026.999"]
+                cfg_on, sent_keys=["10.1016/j.jbusvent.2026.999"]
             )
             self.assertEqual(m_get.call_count, 1)
         self.assertEqual(len(wl_items), 1)
-        self.assertEqual(wl_items[0]["journal_abbr"], "MISQ")
+        self.assertEqual(wl_items[0]["journal_abbr"], "JMIS")
         self.assertTrue(wl_items[0]["from_whitelist"])
 
     def test_empty_category_anti_placeholder_and_stats(self):
@@ -605,18 +606,31 @@ class TestUniversityV25PromotionUpgrade(unittest.TestCase):
         self.assertEqual(set(fas.TRACK_PACKS.keys()), expected_packs)
         self.assertEqual(set(sb.TRACK_PACKS.keys()), expected_packs)
 
-        # Verify accounting_gov and marketing_ops_is supplement ISSNs map into EXPANDED_WHITELIST_ISSNS
+        # Verify accounting_gov and marketing_ops_is core ISSNs are promoted to main pool,
+        # and next-tier supplement ISSNs map cleanly into EXPANDED_WHITELIST_ISSNS
+        for issn in ("0165-4101", "0021-8456", "0001-4826", "0022-1090", "0304-4076", "0735-0015", "1945-7782", "1945-7731"):
+            self.assertIn(issn, fas.ECON_FIN_ISSN_MAP)
+        for issn in ("0022-2429", "0022-2437", "1047-7047", "0276-7783", "1059-1478", "1523-4614", "0047-2506", "0048-7333", "0170-8406"):
+            self.assertIn(issn, fas.MGMT_ISSN_MAP)
         self.assertEqual(
             set(fas.TRACK_PACKS["accounting_gov"]["supplement_issns"]),
-            {"0165-4101", "0021-8456", "0001-4826"},
+            {"0823-9150", "1380-6653"},
         )
         self.assertEqual(
             set(fas.TRACK_PACKS["marketing_ops_is"]["supplement_issns"]),
-            {"1047-7047", "0276-7783", "1059-1478"},
+            {"0742-1222", "0272-6963", "0092-0703"},
         )
-        for pk in ("accounting_gov", "marketing_ops_is"):
+        for pk in ("econ_macro_policy", "finance_asset", "mgmt_org_strategy", "accounting_gov", "marketing_ops_is"):
             for issn in fas.TRACK_PACKS[pk]["supplement_issns"]:
                 self.assertIn(issn, fas.EXPANDED_WHITELIST_ISSNS)
+
+        # Verify OpenAlex batch sizes stay <= 10 ISSNs per batch and cover all 40 journals
+        batch_issns = set()
+        for _, bmap, _, _ in fas.ENGLISH_OPENALEX_BATCHES:
+            self.assertLessEqual(len(bmap), 10)
+            batch_issns.update(bmap.keys())
+        self.assertEqual(len(batch_issns), 40)
+        self.assertEqual(len(fas.CN_JOURNAL_FETCHERS), 9)
 
         # Verify worker.js and docs/index.html also contain all contract keys
         with open(os.path.join(ROOT, "backend", "cloudflare-worker", "worker.js"), encoding="utf-8") as fh:
@@ -651,10 +665,10 @@ class TestUniversityV25PromotionUpgrade(unittest.TestCase):
             },
         ]
         sup_map = fas.collect_track_pack_supplement_issns(subs)
-        self.assertIn("0165-4101", sup_map)  # JAE (econ_fin)
-        self.assertEqual(sup_map["0165-4101"][2], "econ_fin")
-        self.assertIn("0276-7783", sup_map)  # MISQ (mgmt)
-        self.assertEqual(sup_map["0276-7783"][2], "mgmt")
+        self.assertIn("0823-9150", sup_map)  # CAR (econ_fin next-tier accounting)
+        self.assertEqual(sup_map["0823-9150"][2], "econ_fin")
+        self.assertIn("0742-1222", sup_map)  # JMIS (mgmt next-tier IS)
+        self.assertEqual(sup_map["0742-1222"][2], "mgmt")
 
         # 2) Remote topic pool merges with local CUSTOM_TOPICS, deduplicates, and caps at 12
         base_cfg = _sample_topic_cfg(expand_whitelist=False)
@@ -709,10 +723,65 @@ class TestUniversityV25PromotionUpgrade(unittest.TestCase):
                 out_subs, custom_map, out_topics = fas.pull_remote_subscribers()
             self.assertEqual(len(out_subs), 2)
             self.assertIn("0028-0836", custom_map)
-            self.assertIn("0165-4101", custom_map)  # auto-added from accounting_gov
-            self.assertIn("0276-7783", custom_map)  # auto-added from marketing_ops_is
+            self.assertIn("0823-9150", custom_map)  # auto-added CAR from accounting_gov
+            self.assertIn("0742-1222", custom_map)  # auto-added JMIS from marketing_ops_is
             self.assertEqual(len(out_topics), 3)
             self.assertTrue(os.path.exists(cache_file))
+
+    def test_working_paper_arxiv_quota_cap_and_econometrics_pack_match(self):
+        # Verify arXiv items are capped at 3 and NBER up to 5 within working_papers cap=8
+        wp_cands = []
+        for i in range(1, 9):
+            wp_cands.append(
+                {
+                    "category": "working_papers",
+                    "journal": "arXiv Economics & Finance",
+                    "journal_abbr": f"arXiv econ.{'EM' if i % 2 else 'GN'}",
+                    "wp_source": "arxiv",
+                    "source_label": f"arXiv econ.{'EM' if i % 2 else 'GN'}",
+                    "title": f"Econometric Estimator Paper {i}",
+                    "authors": f"Author {i}",
+                    "abstract": "New causal inference estimator.",
+                    "url": f"https://arxiv.org/abs/2612.0000{i}",
+                    "doi": f"arXiv:2612.0000{i}",
+                    "date": "2026-12-25",
+                }
+            )
+        for i in range(1, 7):
+            wp_cands.append(
+                {
+                    "category": "working_papers",
+                    "journal": "NBER Working Papers",
+                    "journal_abbr": "NBER",
+                    "source_label": f"NBER w3900{i}",
+                    "title": f"Macro Policy Working Paper {i}",
+                    "authors": f"NBER Author {i}",
+                    "abstract": "Empirical macroeconomic policy paper.",
+                    "url": f"https://www.nber.org/papers/w3900{i}",
+                    "doi": f"w3900{i}",
+                    "date": "2026-12-24",
+                }
+            )
+        ranked = fas.select_and_rank_candidates(wp_cands, sent_keys=[])
+        arxiv_sel = [x for x in ranked if x.get("wp_source") == "arxiv"]
+        nber_sel = [x for x in ranked if x.get("journal_abbr") == "NBER"]
+        self.assertEqual(len(arxiv_sel), 3)
+        self.assertEqual(len(nber_sel), 5)
+        self.assertEqual(len(ranked), 8)
+
+        # Verify JoE / JBES / arXiv econ.EM match econometrics_methods track pack
+        self.assertTrue(
+            sb._paper_matches_track_pack(
+                {"issn": "0304-4076", "jname": "journal of econometrics", "source": "JoE 2026.12", "haystack": "panel"},
+                "econometrics_methods",
+            )
+        )
+        self.assertTrue(
+            sb._paper_matches_track_pack(
+                {"issn": "", "jname": "arxiv economics & finance", "source": "arXiv econ.EM", "haystack": "inference"},
+                "econometrics_methods",
+            )
+        )
 
     def test_mode_a_per_subscriber_isolation_roles_packs_and_topics(self):
         edition = {

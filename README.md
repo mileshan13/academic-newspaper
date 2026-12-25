@@ -14,9 +14,18 @@
 
 ---
 
-## 核心特性（v2.5 高校经管种子推广版）
+## 核心特性（v2.5+ 高校经管种子推广版 · 49 刊全维度经管数据源）
 
-- **全经管多源真实采集（零模型幻觉）**：并发整合 **OpenAlex 批量 ISSN 接口**（18 本英文经管顶刊 + 按需自动合入会计/营销信息系统等 FT50/UTD24 白名单补充刊）、**NBER 官方 RSS** 与 **中文顶刊官网直连**，配合 `sent_history.json` 持久化 DOI 去重，绝不编造文献与链接。
+- **全经管多源真实采集（40 英文顶刊 + 9 中文顶刊 + 2 大工作论文库 · 全部实测可达）**：
+  - **英文经管 40 大顶刊（OpenAlex 5 组并发批量 ISSN，每批 ≤ 10 刊防挤占）**：
+    - 经济综合与计量/公共/宏观（14 刊）：AER、Econometrica、JPE、QJE、REStud、REStat、JEEA、JME、JPubE、JOLE、JoE、JBES、AEJ:Applied、AEJ:Policy；
+    - 金融与会计（7 刊）：JF、JFE、RFS、JFQA、JAE、JAR、TAR；
+    - 战略/组织/国际商务/创新（9 刊）：OS、ASQ、AMJ、AMR、SMJ、JOM、JIBS、Research Policy、Organization Studies；
+    - 管理科学/营销/运营/信息系统（10 刊）：MS、OR、Marketing Science、JCR、JM、JMR、ISR、MISQ、POM、M&SOM；
+  - **预留下一梯队跨刊白名单（20 刊，默认 `expand_whitelist=false` 可按需开启）**：RoF、CAR、RAST、JEEM、Ecological Economics、JDE、JIE、RAND、AEJ:Macro、AEJ:Micro、JBV、ETP、JOpM、JAP、Personnel Psychology、JMIS、JMS、JBE、JAMS、AMA；
+  - **中文经管 9 大顶刊官网直连（单刊独立容错）**：《管理世界》《中国工业经济》《财贸经济》《金融研究》《经济理论与经济管理》《管理科学学报》《南开管理评论》《财经研究》《外国经济与管理》；
+  - **工作论文日更双源**：**NBER Working Papers 官方 RSS** + **arXiv Economics & Quantitative Finance 官方 RSS**（`econ.GN / econ.EM / econ.TH / q-fin.EC / q-fin.MF / q-fin.GN`，单日限额防淹没顶刊）；
+  - **暂未直连源如实说明**：《经济研究》（官网 502 / Vue SPA）、《经济学（季刊）》（SSL 证书不匹配/连接重置）、《世界经济》《中国管理科学》《系统工程理论与实践》（官网人机验证挑战，遵循合规原则不绕过）、《数量经济技术经济研究》《管理工程学报》《管理评论》（502/超时/404）、《会计研究》（文章详情页需会员登录）、SSRN（403）/ CEPR DP RSS（404）均暂不接入，绝不硬塞脆爬虫或假链接。
 - **高校经管身份分层 + 6 大细分方向包契约**：
   - **3 类高校读者身份（`role`）**：`undergrad`（本科生：选题启蒙、毕设/竞赛视角与通俗导读）、`grad`（硕博研究生：顶刊识别策略、机制检验与苏格拉底追问找 Gap）、`faculty`（高校教师/研究员：细分顶刊追踪、跨刊新文与边际学术贡献）；
   - **经管 6 大细分方向包（`track_packs`，支持选 1–2 个或默认全经管均衡 `all_econ_mgmt`）**：宏观经济与公共政策（`econ_macro_policy`）、公司金融与资本市场（`finance_asset`）、战略管理与组织行为（`mgmt_org_strategy`）、会计审计与公司治理（`accounting_gov`，自动关联 JAE/JAR/TAR 白名单）、营销/运营与数智信息系统（`marketing_ops_is`，自动关联 ISR/MISQ/POM 白名单）、计量方法与因果推断（`econometrics_methods`）。
@@ -50,7 +59,7 @@ flowchart LR
   P -->|"POST /api/subscribe<br/>(可选 /api/topic-refine)"| W["Cloudflare Worker + KV<br/>(隐私存储 + 限流 + 一键退订)"]
   W -->|"每日 07:58 CST Cron 精准触发<br/>workflow_dispatch"| GA["GitHub Actions 云端流水线"]
   GA -->|"1. 拉取活跃读者 + 共享期刊/选题池"| W
-  GA -->|"2. 并发拉取真实文献元数据"| SRC["OpenAlex 18顶刊 + 方向包白名单<br/>NBER RSS + 中文顶刊官网"]
+  GA -->|"2. 并发拉取真实文献元数据"| SRC["OpenAlex 40顶刊(5批并发)<br/>9中文顶刊官网 + NBER/arXiv RSS"]
   SRC -->|"3. 四维精读 + 苏格拉底追问 (1次调用)"| LLM["大模型 API (kimi-k3.1-pro)"]
   LLM -->|"4. 一源四出渲染 (PNG+HTML<=520KB)"| GEN["newspaper_gen.py"]
   GEN -->|"5a. 逐封隔离个性化群发"| MAIL["Resend API / Gmail SMTP<br/>(.edu.cn / QQ / 163 / Gmail)"]
