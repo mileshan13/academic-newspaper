@@ -1,5 +1,18 @@
 # 更新日志 · Changelog
 
+## 2026-12-26 — v2.8「UTD24 ∪ FT50(2026修订版) 全量默认启用 + 三项 P1 安全与可靠性加固」
+
+完成两个独立里程碑升级（均已通过回归测试与实测核验，暂未推送远端、未部署 Cloudflare、未真实发信）：
+
+- **阶段一 · 三项 P1 审查修复（隐私隔离 + 邮箱所有权验证 + 并发与幂等投递）**：
+  - **P1-1 严格逐人隐私隔离**：`fetch_and_summarize.py` 与 `newspaper_gen.py` 新增 `build_public_edition()` / `sanitize_public_edition()`，确保 `docs/data/latest.json`、`docs/assets/newspaper_sample.png` 与多人模式 A 共享大模型 Prompt 零外泄任何用户私密选题、关联理由与定向追问；`send_briefing.py` 新增 `build_subscriber_edition()`、`personalize_plain_for_subscriber()` 与 `prepare_subscriber_message_bundle()`，使每位订阅者的 `text/plain`、`text/html`、`briefing_today.html` 与 `newspaper_today.png` 全面隔离；
+  - **P1-2 邮箱所有权验证闭环**：`backend/cloudflare-worker/worker.js` 与 `docs/index.html` 全面上线 15 分钟一次性令牌 + 6 位验证码（SHA-256 哈希存储、5 次试错作废、IP/邮箱限流与 60s 冷却、防重放 410、未配发信凭据默认 fail-closed 503），邮件底部退订链接升级为每期 7 天单次有效令牌；
+  - **P1-3 并发互斥与投递幂等**：`.github/workflows/daily_briefing.yml` 取消自动 `--force`，引入 workflow 级 `concurrency` 互斥与显式 `force_regenerate` / `retry_failed_only` 开关；`send_briefing.py` 新增本地文件锁 + Worker KV 分布式锁、按 `(期号, 收件人哈希)` 持久化投递账本（`delivery_ledger.json` 零明文邮箱）、`--retry-failed` 单独重试、Resend `Idempotency-Key` 与 SMTP `uncertain` 不确定态安全隔离。
+- **阶段二 · UTD24 ∪ FT50（2026-04-29 修订版）全量默认启用（40 刊 → 61 英文主池刊 + 9 中文顶刊）**：
+  - **权威版本与来源**：UTD24（24/24，UT Dallas Naveen Jindal School of Management 官方页 2026-12-26 实测核验）与 FT50（50/50，Financial Times 2026-04-29 修订版，新增 AMA / ASR / Psychological Science，移出 Human Relations / JBE / Organization Studies）；去重并集 51 刊 + 10 本保留原刊（含原主池已有的 *Organization Studies* 及 REStat/JEEA/JME/JPubE/JOLE/JoE/JBES/AEJ）= **61 本英文主池顶刊**（分 8 组并发查 OpenAlex，单批 ≤ 10 刊）；
+  - **关键刊物核验与桥接**：明确区分 *Journal of Management*（`JOM`, `0149-2063`, FT50）与 *Journal of Operations Management*（`JOpM`, `0272-6963`, UTD24 & FT50）并消除方向包刊名子串误匹配；核实 *INFORMS Journal on Computing*（`IJOC`, UTD24 独有）OpenAlex `issn_l=0899-1499` 并建立 `1091-9856 / 1526-5528` 别名归一化与 INFORMS 代码库标题过滤；针对 *Harvard Business Review*（`0017-8012`）OpenAlex 2021-07 后停更的索引限制，新增官方 Atom 桥接 `fetch_hbr_atom()`；
+  - **全链路同步与测试**：同步升级 `fetch_and_summarize.py`、`send_briefing.py`、`backend/cloudflare-worker/worker.js`、`docs/index.html`（70 刊名录墙、6 大方向包、61 刊 OpenAlex 校准列表与非主池热门加追）、`EXPANDED_WHITELIST_ISSNS`（刷新为 20 本非重叠下一梯队刊，含 2016 FT50 移出的 HR/JBE），并新增 `tests/test_utd24_ft50_inventory.py`。
+
 ## 2026-12-25 — v2.7「重点精读论文原始数据分析图提取引擎（严格学术严谨版）」
 
 为重点精读（`leads` 3 篇）新增**仅限论文真实原图**的 PDF 自动提取与轻度融纸排版能力，严守学术严谨原则（严禁代码重绘或臆造任何数据图，严格满足 PNG + HTML ≤ 520 KB 上限）：

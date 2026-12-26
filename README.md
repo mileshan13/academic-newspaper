@@ -14,18 +14,26 @@
 
 ---
 
-## 核心特性（v2.5+ 高校经管种子推广版 · 49 刊全维度经管数据源）
+## 核心特性（v2.7 安全加固版 · 全量 UTD24 ∪ FT50 + 70 刊经管数据源）
 
-- **全经管多源真实采集（40 英文顶刊 + 9 中文顶刊 + 2 大工作论文库 · 全部实测可达）**：
-  - **英文经管 40 大顶刊（OpenAlex 5 组并发批量 ISSN，每批 ≤ 10 刊防挤占）**：
+- **全经管权威多源采集（61 英文顶刊 + 9 中文顶刊 + 2 大工作论文库 = 70 刊 + 2 预印本库）**：
+  - **权威榜单版本与去重并集说明**：
+    - **UTD24（24/24 默认全启）**：来源 UT Dallas Naveen Jindal School of Management 官方页面（<https://jsom.utdallas.edu/the-utd-top-100-business-school-research-rankings/list-of-journals>，2026-12-26 实时核验）；含 `Journal of Operations Management`（`JOpM`, `0272-6963`）与 UTD24 独有的 `INFORMS Journal on Computing`（`IJOC`, OpenAlex `issn_l 0899-1499` / Print `1091-9856`）。
+    - **FT50（50/50 默认全启）**：采用 **Financial Times 2026-04-29 修订版**（自 2016-09 后首次官方更新，新增 *Academy of Management Annals*、*American Sociological Review*、*Psychological Science*，移出 *Human Relations*、*Journal of Business Ethics*、*Organization Studies*）；与 UTD24 去重并集为 **51 刊**，叠加 **10 本保留经管原刊**（含原主池已有的 *Organization Studies* 及 REStat/JEEA/JME/JPubE/JOLE/JoE/JBES/AEJ:Applied/AEJ:Policy）构成 **61 本英文主池顶刊**。
+    - **两种 JOM 与 HBR 特别核验**：严格区分 *Journal of Management*（`JOM`, `0149-2063`, FT50，归入战略组织包）与 *Journal of Operations Management*（`JOpM`, `0272-6963`, UTD24 & FT50，归入运营信管包）；*Harvard Business Review*（`HBR`, `0017-8012`）在 OpenAlex `S41416626` 于 2021-07 后停止索引新文，代码已通过官方 Atom 源（`http://feeds.hbr.org/harvardbusiness`）自动桥接补齐。
+  - **英文经管 61 大顶刊（OpenAlex 8 组并发批量 ISSN，每批 ≤ 10 刊防挤占 + HBR 官方 Atom）**：
     - 经济综合与计量/公共/宏观（14 刊）：AER、Econometrica、JPE、QJE、REStud、REStat、JEEA、JME、JPubE、JOLE、JoE、JBES、AEJ:Applied、AEJ:Policy；
-    - 金融与会计（7 刊）：JF、JFE、RFS、JFQA、JAE、JAR、TAR；
-    - 战略/组织/国际商务/创新（9 刊）：OS、ASQ、AMJ、AMR、SMJ、JOM、JIBS、Research Policy、Organization Studies；
-    - 管理科学/营销/运营/信息系统（10 刊）：MS、OR、Marketing Science、JCR、JM、JMR、ISR、MISQ、POM、M&SOM；
-  - **预留下一梯队跨刊白名单（20 刊，默认 `expand_whitelist=false` 可按需开启）**：RoF、CAR、RAST、JEEM、Ecological Economics、JDE、JIE、RAND、AEJ:Macro、AEJ:Micro、JBV、ETP、JOpM、JAP、Personnel Psychology、JMIS、JMS、JBE、JAMS、AMA；
+    - 金融与会计（11 刊）：JF、JFE、RFS、JFQA、RoF、JAE、JAR、TAR、CAR、RAST、AOS；
+    - 战略/组织/创业/行为/心理与社会学（19 刊）：OS、ASQ、AMJ、AMR、SMJ、JOM（*Journal of Management*）、JIBS、Research Policy、OrgStud、JMS、AMA、JBV、ETP、SEJ、JAP、OBHDP、HRM、ASR、Psychological Science；
+    - 管理科学/运营/信管/营销与管理评论（17 刊）：MS、OR、POM、M&SOM、JOpM（*Journal of Operations Management*）、ISR、MISQ、IJOC（*INFORMS Journal on Computing*）、JMIS、Marketing Science、JCR、JM、JMR、JAMS、JCP、MIT SMR、HBR；
+  - **预留下一梯队跨刊白名单（20 刊，与 61 本主池零重叠，默认 `expand_whitelist=false` 可按需开启）**：JEEM、Ecological Economics、JDE、JIE、RAND、AEJ:Macro、AEJ:Micro、JFI、JCF、JBF、JAPP、AJPT、Personnel Psychology、JBE（2016 FT50）、Human Relations（2016 FT50）、EJOR、Journal of Retailing、Decision Sciences、CMR、JOB；
   - **中文经管 9 大顶刊官网直连（单刊独立容错）**：《管理世界》《中国工业经济》《财贸经济》《金融研究》《经济理论与经济管理》《管理科学学报》《南开管理评论》《财经研究》《外国经济与管理》；
   - **工作论文日更双源**：**NBER Working Papers 官方 RSS** + **arXiv Economics & Quantitative Finance 官方 RSS**（`econ.GN / econ.EM / econ.TH / q-fin.EC / q-fin.MF / q-fin.GN`，单日限额防淹没顶刊）；
   - **暂未直连源如实说明**：《经济研究》（官网 502 / Vue SPA）、《经济学（季刊）》（SSL 证书不匹配/连接重置）、《世界经济》《中国管理科学》《系统工程理论与实践》（官网人机验证挑战，遵循合规原则不绕过）、《数量经济技术经济研究》《管理工程学报》《管理评论》（502/超时/404）、《会计研究》（文章详情页需会员登录）、SSRN（403）/ CEPR DP RSS（404）均暂不接入，绝不硬塞脆爬虫或假链接。
+- **P1 级安全隐私与投递可靠性保障**：
+  - **严格逐人隐私隔离**：公开 JSON（`docs/data/latest.json`）、公开样报图（`docs/assets/newspaper_sample.png`）与多人模式 A 共享大模型输入严禁包含任何订阅者私有选题、理由与定向追问；发信时为每位订阅者生成完全隔离的 `text/plain`、`text/html`、`briefing_today.html` 与 `newspaper_today.png`；
+  - **邮箱所有权验证闭环**：订阅、画像更新与退订均须经 15 分钟单次有效链接/6 位验证码确认（含限流、冷却与防重放）；发信后端未配置验证邮件凭据时默认 fail-closed 拒绝未验证写入；
+  - **并发互斥与持久化幂等**：自动 Cron 与默认 `workflow_dispatch` 禁止自动 `--force`；支持本地文件锁 + Worker 分布式锁、按 `(期号, 收件人哈希)` 持久化投递账本（绝不落盘明文邮箱）、仅重试失败项（`--retry-failed`）、Resend `Idempotency-Key` 及 SMTP 不确定态隔离（`uncertain` 不盲目自动重发）。
 - **高校经管身份分层 + 6 大细分方向包契约**：
   - **3 类高校读者身份（`role`）**：`undergrad`（本科生：选题启蒙、毕设/竞赛视角与通俗导读）、`grad`（硕博研究生：顶刊识别策略、机制检验与苏格拉底追问找 Gap）、`faculty`（高校教师/研究员：细分顶刊追踪、跨刊新文与边际学术贡献）；
   - **经管 6 大细分方向包（`track_packs`，支持选 1–2 个或默认全经管均衡 `all_econ_mgmt`）**：宏观经济与公共政策（`econ_macro_policy`）、公司金融与资本市场（`finance_asset`）、战略管理与组织行为（`mgmt_org_strategy`）、会计审计与公司治理（`accounting_gov`，自动关联 JAE/JAR/TAR 白名单）、营销/运营与数智信息系统（`marketing_ops_is`，自动关联 ISR/MISQ/POM 白名单）、计量方法与因果推断（`econometrics_methods`）。
@@ -59,7 +67,7 @@ flowchart LR
   P -->|"POST /api/subscribe<br/>(可选 /api/topic-refine)"| W["Cloudflare Worker + KV<br/>(隐私存储 + 限流 + 一键退订)"]
   W -->|"每日 07:58 CST Cron 精准触发<br/>workflow_dispatch"| GA["GitHub Actions 云端流水线"]
   GA -->|"1. 拉取活跃读者 + 共享期刊/选题池"| W
-  GA -->|"2. 并发拉取真实文献元数据"| SRC["OpenAlex 40顶刊(5批并发)<br/>9中文顶刊官网 + NBER/arXiv RSS"]
+  GA -->|"2. 并发拉取真实文献元数据"| SRC["OpenAlex 61顶刊(8批并发)+HBR Atom<br/>9中文顶刊官网 + NBER/arXiv RSS"]
   SRC -->|"3. 四维精读 + 苏格拉底追问 (1次调用)"| LLM["大模型 API (kimi-k3.1-pro)"]
   LLM -->|"4. 一源四出渲染 (PNG+HTML<=520KB)"| GEN["newspaper_gen.py"]
   GEN -->|"5a. 逐封隔离个性化群发"| MAIL["Resend API / Gmail SMTP<br/>(.edu.cn / QQ / 163 / Gmail)"]

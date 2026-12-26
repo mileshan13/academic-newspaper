@@ -195,7 +195,7 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
         # Verify zero ISSN overlap with expanded core 40 journals
         core_issns = set(fas.ECON_FIN_ISSN_MAP.keys()) | set(fas.MGMT_ISSN_MAP.keys())
         wl_issns = set(fas.EXPANDED_WHITELIST_ISSNS.keys())
-        self.assertEqual(len(core_issns), 40)
+        self.assertEqual(len(core_issns), 61)
         self.assertEqual(core_issns & wl_issns, set())
         self.assertGreaterEqual(len(wl_issns), 15)
 
@@ -215,7 +215,7 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
         )
         self.assertIn("https://api.openalex.org/works?", url)
         self.assertIn("primary_location.source.issn:", url)
-        self.assertIn("0742-1222", url)  # JMIS (next-tier whitelist)
+        self.assertIn("0377-2217", url)  # EJOR (next-tier whitelist)
         self.assertIn("from_publication_date:2026-12-01", url)
         self.assertIn("algorithmic+decision", url)
         self.assertNotIn("人工智能决策", url)
@@ -226,10 +226,10 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
                     "title": "Human-AI Delegation and Organizational Accountability",
                     "authorships": [{"author": {"display_name": "Jane Doe"}}],
                     "primary_location": {
-                        "source": {"display_name": "Journal of Management Information Systems", "issn": ["0742-1222"], "issn_l": "0742-1222"},
-                        "landing_page_url": "https://jmis.org/1",
+                        "source": {"display_name": "European Journal of Operational Research", "issn": ["0377-2217"], "issn_l": "0377-2217"},
+                        "landing_page_url": "https://ejor.org/1",
                     },
-                    "doi": "https://doi.org/10.1080/jmis.2026.001",
+                    "doi": "https://doi.org/10.1016/j.ejor.2026.001",
                     "publication_date": "2026-12-15",
                     "abstract_inverted_index": {"Algorithmic": [0], "decision": [1], "incentives": [2]},
                 },
@@ -237,9 +237,9 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
                     "title": "Pretraining Vision Backbones for Warehouse Sorting",
                     "authorships": [{"author": {"display_name": "John Smith"}}],
                     "primary_location": {
-                        "source": {"display_name": "Journal of Operations Management", "issn": ["0272-6963"]},
+                        "source": {"display_name": "Decision Sciences", "issn": ["0011-7315"]},
                     },
-                    "doi": "https://doi.org/10.1002/joom.2026.002",
+                    "doi": "https://doi.org/10.1111/deci.2026.002",
                     "publication_date": "2026-12-16",
                     "abstract_inverted_index": {"Computer": [0], "vision": [1], "pretraining": [2]},
                 },
@@ -247,9 +247,9 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
                     "title": "Already Sent AI Adoption Study",
                     "authorships": [{"author": {"display_name": "Alice Lee"}}],
                     "primary_location": {
-                        "source": {"display_name": "Journal of Business Venturing", "issn": ["0883-9026"]},
+                        "source": {"display_name": "Journal of Environmental Economics and Management", "issn": ["0095-0696"]},
                     },
-                    "doi": "https://doi.org/10.1016/j.jbusvent.2026.999",
+                    "doi": "https://doi.org/10.1016/j.jeem.2026.999",
                     "publication_date": "2026-12-14",
                     "abstract_inverted_index": {"AI": [0], "adoption": [1]},
                 },
@@ -257,11 +257,11 @@ class TestSocraticTopicsPipeline(unittest.TestCase):
         }
         with mock.patch.object(fas, "http_get_json", return_value=fake_oa_resp) as m_get:
             wl_items = fas.fetch_topic_whitelist_candidates(
-                cfg_on, sent_keys=["10.1016/j.jbusvent.2026.999"]
+                cfg_on, sent_keys=["10.1016/j.jeem.2026.999"]
             )
             self.assertEqual(m_get.call_count, 1)
         self.assertEqual(len(wl_items), 1)
-        self.assertEqual(wl_items[0]["journal_abbr"], "JMIS")
+        self.assertEqual(wl_items[0]["journal_abbr"], "EJOR")
         self.assertTrue(wl_items[0]["from_whitelist"])
 
     def test_empty_category_anti_placeholder_and_stats(self):
@@ -606,30 +606,37 @@ class TestUniversityV25PromotionUpgrade(unittest.TestCase):
         self.assertEqual(set(fas.TRACK_PACKS.keys()), expected_packs)
         self.assertEqual(set(sb.TRACK_PACKS.keys()), expected_packs)
 
-        # Verify accounting_gov and marketing_ops_is core ISSNs are promoted to main pool,
+        # Verify UTD24 ∪ FT50-2026 core ISSNs are in main pool,
         # and next-tier supplement ISSNs map cleanly into EXPANDED_WHITELIST_ISSNS
-        for issn in ("0165-4101", "0021-8456", "0001-4826", "0022-1090", "0304-4076", "0735-0015", "1945-7782", "1945-7731"):
+        for issn in (
+            "0165-4101", "0021-8456", "0001-4826", "0823-9150", "1380-6653", "0361-3682",
+            "0022-1090", "1572-3097", "0304-4076", "0735-0015", "1945-7782", "1945-7731",
+        ):
             self.assertIn(issn, fas.ECON_FIN_ISSN_MAP)
-        for issn in ("0022-2429", "0022-2437", "1047-7047", "0276-7783", "1059-1478", "1523-4614", "0047-2506", "0048-7333", "0170-8406"):
+        for issn in (
+            "0022-2429", "0022-2437", "1047-7047", "0276-7783", "1059-1478", "1523-4614",
+            "0047-2506", "0048-7333", "0170-8406", "0149-2063", "0272-6963", "0899-1499",
+            "0742-1222", "1941-6520", "0003-1224", "0956-7976", "1532-8937", "0017-8012",
+        ):
             self.assertIn(issn, fas.MGMT_ISSN_MAP)
         self.assertEqual(
             set(fas.TRACK_PACKS["accounting_gov"]["supplement_issns"]),
-            {"0823-9150", "1380-6653"},
+            {"0278-4254", "0278-0380"},
         )
         self.assertEqual(
             set(fas.TRACK_PACKS["marketing_ops_is"]["supplement_issns"]),
-            {"0742-1222", "0272-6963", "0092-0703"},
+            {"0377-2217", "0022-4359", "0011-7315"},
         )
         for pk in ("econ_macro_policy", "finance_asset", "mgmt_org_strategy", "accounting_gov", "marketing_ops_is"):
             for issn in fas.TRACK_PACKS[pk]["supplement_issns"]:
                 self.assertIn(issn, fas.EXPANDED_WHITELIST_ISSNS)
 
-        # Verify OpenAlex batch sizes stay <= 10 ISSNs per batch and cover all 40 journals
+        # Verify OpenAlex batch sizes stay <= 10 ISSNs per batch and cover all 61 journals
         batch_issns = set()
         for _, bmap, _, _ in fas.ENGLISH_OPENALEX_BATCHES:
             self.assertLessEqual(len(bmap), 10)
             batch_issns.update(bmap.keys())
-        self.assertEqual(len(batch_issns), 40)
+        self.assertEqual(len(batch_issns), 61)
         self.assertEqual(len(fas.CN_JOURNAL_FETCHERS), 9)
 
         # Verify worker.js and docs/index.html also contain all contract keys
@@ -665,10 +672,10 @@ class TestUniversityV25PromotionUpgrade(unittest.TestCase):
             },
         ]
         sup_map = fas.collect_track_pack_supplement_issns(subs)
-        self.assertIn("0823-9150", sup_map)  # CAR (econ_fin next-tier accounting)
-        self.assertEqual(sup_map["0823-9150"][2], "econ_fin")
-        self.assertIn("0742-1222", sup_map)  # JMIS (mgmt next-tier IS)
-        self.assertEqual(sup_map["0742-1222"][2], "mgmt")
+        self.assertIn("0278-4254", sup_map)  # JAPP (econ_fin next-tier accounting)
+        self.assertEqual(sup_map["0278-4254"][2], "econ_fin")
+        self.assertIn("0377-2217", sup_map)  # EJOR (mgmt next-tier ops/OR)
+        self.assertEqual(sup_map["0377-2217"][2], "mgmt")
 
         # 2) Remote topic pool merges with local CUSTOM_TOPICS, deduplicates, and caps at 12
         base_cfg = _sample_topic_cfg(expand_whitelist=False)
@@ -723,8 +730,8 @@ class TestUniversityV25PromotionUpgrade(unittest.TestCase):
                 out_subs, custom_map, out_topics = fas.pull_remote_subscribers()
             self.assertEqual(len(out_subs), 2)
             self.assertIn("0028-0836", custom_map)
-            self.assertIn("0823-9150", custom_map)  # auto-added CAR from accounting_gov
-            self.assertIn("0742-1222", custom_map)  # auto-added JMIS from marketing_ops_is
+            self.assertIn("0278-4254", custom_map)  # auto-added JAPP from accounting_gov
+            self.assertIn("0377-2217", custom_map)  # auto-added EJOR from marketing_ops_is
             self.assertEqual(len(out_topics), 3)
             self.assertTrue(os.path.exists(cache_file))
 

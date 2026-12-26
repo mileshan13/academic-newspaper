@@ -1578,7 +1578,7 @@
     <div class="top-utility">
       <div class="status-pill">
         <span class="pulse-dot"></span>
-        <span>每日北京时间 <strong>08:00</strong> 自动投递 · 覆盖 49 种中英文经管顶刊 + NBER / arXiv 日更</span>
+        <span>每日北京时间 <strong>08:00</strong> 自动投递 · 覆盖 70 种中英文经管顶刊（全量 UTD24 + FT50 + 保留原刊）+ NBER / arXiv 日更</span>
       </div>
       <div class="utility-actions">
         <a class="utility-link" href="#sample-edition">先看今日样报</a>
@@ -1706,23 +1706,23 @@
               </button>
               <button type="button" class="pack-chip" data-pack="finance_asset">
                 <strong>公司金融与资本市场</strong>
-                <small>JF / JFE / RFS / JFQA / AER / 金融研究 / 财贸经济 / 财经研究 / NBER / arXiv q-fin</small>
+                <small>JF / JFE / RFS / JFQA / RoF / AER / 金融研究 / 财贸经济 / 财经研究 / NBER / arXiv q-fin</small>
               </button>
               <button type="button" class="pack-chip" data-pack="mgmt_org_strategy">
                 <strong>战略管理与组织行为</strong>
-                <small>AMJ / AMR / ASQ / OS / SMJ / JOM / JIBS / RP / OrgStud / 管理世界 / 南开管理评论 / 管理科学学报 / 外国经济与管理</small>
+                <small>AMJ / AMR / ASQ / OS / SMJ / JOM / JMS / JIBS / RP / AMA / JBV / ETP / SEJ / JAP / OBHDP / HRM / ASR / PsychSci / HBR / SMR / OrgStud / 中文 4 刊</small>
               </button>
               <button type="button" class="pack-chip" data-pack="accounting_gov">
                 <strong>会计审计与公司治理</strong>
-                <small>JAE / JAR / TAR（主池直追）+ JF / JFE / JFQA / 管理世界 / 财经研究 / 南开管理评论</small>
+                <small>JAE / JAR / TAR / CAR / RAST / AOS（全量会计 FT50 主池直追）+ JF / JFE / JFQA / RoF / 管理世界 / 财经研究 / 南开管理评论</small>
               </button>
               <button type="button" class="pack-chip" data-pack="marketing_ops_is">
                 <strong>营销、运营与数智信息系统</strong>
-                <small>MS / OR / MktSci / JCR / JM / JMR / ISR / MISQ / POM / M&amp;SOM / 管理科学学报 / 外国经济与管理</small>
+                <small>MS / OR / POM / M&amp;SOM / JOpM / ISR / MISQ / IJOC / JMIS / MktSci / JCR / JM / JMR / JAMS / JCP / 管理科学学报 / 外国经济与管理</small>
               </button>
               <button type="button" class="pack-chip" data-pack="econometrics_methods">
                 <strong>计量方法与因果推断</strong>
-                <small>Econometrica / JoE / JBES / AER / QJE / JPE / REStud / REStat / AEJ:Applied / arXiv econ.EM</small>
+                <small>Econometrica / JoE / JBES / AER / QJE / JPE / REStud / REStat / AEJ:Applied / IJOC / arXiv econ.EM</small>
               </button>
             </div>
             <div class="pack-status-bar" id="packStatusBar">当前已选：全经管均衡（默认）</div>
@@ -1757,11 +1757,11 @@
                   <div class="j-dropdown" id="journalDropdown"></div>
                 </div>
                 <div class="j-quick-picks">
-                  <span>热门加追（40本主池之外）：</span>
-                  <button type="button" class="j-pick-chip" data-name="Review of Finance" data-issn="1572-3097">+ RoF (金融)</button>
-                  <button type="button" class="j-pick-chip" data-name="Contemporary Accounting Research" data-issn="0823-9150">+ CAR (会计)</button>
-                  <button type="button" class="j-pick-chip" data-name="Journal of Management Information Systems" data-issn="0742-1222">+ JMIS (信管)</button>
+                  <span>热门加追（61本主池之外）：</span>
                   <button type="button" class="j-pick-chip" data-name="Journal of Environmental Economics and Management" data-issn="0095-0696">+ JEEM (环境经济)</button>
+                  <button type="button" class="j-pick-chip" data-name="Journal of Development Economics" data-issn="0304-3878">+ JDE (发展经济)</button>
+                  <button type="button" class="j-pick-chip" data-name="Journal of Corporate Finance" data-issn="0929-1199">+ JCF (公司金融)</button>
+                  <button type="button" class="j-pick-chip" data-name="European Journal of Operational Research" data-issn="0377-2217">+ EJOR (运筹管理)</button>
                   <button type="button" class="j-pick-chip" data-name="Nature" data-issn="0028-0836">+ Nature</button>
                 </div>
                 <div class="selected-j-tags" id="selectedJournalTags"></div>
@@ -1917,15 +1917,15 @@
       </div>
     </section>
 
-    <!-- 涵盖期刊名录墙（与 fetch_and_summarize.py 实测接入清单 100% 一致） -->
+    <!-- 涵盖期刊名录墙（与 fetch_and_summarize.py 实测接入清单 100% 一致：UTD24 ∪ FT50-2026 + 保留原刊 + 9 中文） -->
     <section class="section">
       <div class="sec-header">
-        <h2 class="sec-title">长期追踪的权威期刊与数据源（共 49 刊 + 2 大工作论文库）</h2>
-        <span class="sec-note">全部实测可达，每日自动巡检最新录用与 Online First，跨日去重绝不重复推送</span>
+        <h2 class="sec-title">长期追踪的权威期刊与数据源（共 70 刊 + 2 大工作论文库）</h2>
+        <span class="sec-note">默认全量启用 UTD24（24/24）∪ FT50（2026-04-29 修订版 50/50）并集 51 刊 + 10 保留经管原刊 + 9 中文顶刊；严格区分 JOM 与 JOpM</span>
       </div>
       <div class="journal-groups">
         <div class="j-group">
-          <h4>英文 · 经济、计量、金融与会计顶刊（21 种）</h4>
+          <h4>英文 · 经济、计量、金融与会计顶刊（25 种）</h4>
           <div class="j-tags">
             <span class="j-tag">AER</span><span class="j-tag">Econometrica</span><span class="j-tag">JPE</span>
             <span class="j-tag">QJE</span><span class="j-tag">REStud</span><span class="j-tag">REStat</span>
@@ -1933,20 +1933,30 @@
             <span class="j-tag">JOLE</span><span class="j-tag">JoE</span><span class="j-tag">JBES</span>
             <span class="j-tag">AEJ:Applied</span><span class="j-tag">AEJ:Policy</span>
             <span class="j-tag">JF</span><span class="j-tag">JFE</span><span class="j-tag">RFS</span>
-            <span class="j-tag">JFQA</span><span class="j-tag">JAE</span><span class="j-tag">JAR</span><span class="j-tag">TAR</span>
+            <span class="j-tag">JFQA</span><span class="j-tag">RoF</span>
+            <span class="j-tag">JAE</span><span class="j-tag">JAR</span><span class="j-tag">TAR</span>
+            <span class="j-tag">CAR</span><span class="j-tag">RAST</span><span class="j-tag">AOS</span>
           </div>
         </div>
         <div class="j-group">
-          <h4>英文 · 管理、营销、运营与信管顶刊（19 种）</h4>
+          <h4>英文 · 管理、创业、行为、营销、运营与信管顶刊（36 种）</h4>
           <div class="j-tags">
-            <span class="j-tag">Management Science</span><span class="j-tag">Organization Science</span>
-            <span class="j-tag">ASQ</span><span class="j-tag">AMJ</span><span class="j-tag">AMR</span>
-            <span class="j-tag">SMJ</span><span class="j-tag">JOM</span><span class="j-tag">JIBS</span>
-            <span class="j-tag">Research Policy</span><span class="j-tag">OrgStud</span>
-            <span class="j-tag">Operations Research</span><span class="j-tag">Marketing Science</span>
-            <span class="j-tag">JCR</span><span class="j-tag">JM</span><span class="j-tag">JMR</span>
-            <span class="j-tag">ISR</span><span class="j-tag">MISQ</span><span class="j-tag">POM</span>
-            <span class="j-tag">M&amp;SOM</span>
+            <span class="j-tag">Management Science</span><span class="j-tag">Operations Research</span>
+            <span class="j-tag">POM</span><span class="j-tag">M&amp;SOM</span>
+            <span class="j-tag" title="Journal of Operations Management (0272-6963, UTD24 & FT50)">JOpM (Ops. Mgmt.)</span>
+            <span class="j-tag">ISR</span><span class="j-tag">MISQ</span>
+            <span class="j-tag" title="INFORMS Journal on Computing (0899-1499 / 1091-9856, UTD24)">IJOC (INFORMS Computing)</span>
+            <span class="j-tag">JMIS</span>
+            <span class="j-tag">Marketing Science</span><span class="j-tag">JCR</span><span class="j-tag">JM</span>
+            <span class="j-tag">JMR</span><span class="j-tag">JAMS</span><span class="j-tag">JCP</span>
+            <span class="j-tag">AMJ</span><span class="j-tag">AMR</span><span class="j-tag">ASQ</span>
+            <span class="j-tag">Organization Science</span><span class="j-tag">SMJ</span>
+            <span class="j-tag" title="Journal of Management (0149-2063, FT50)">JOM (J. Management)</span>
+            <span class="j-tag">JIBS</span><span class="j-tag">Research Policy</span><span class="j-tag">JMS</span>
+            <span class="j-tag">OrgStud</span><span class="j-tag">AMA</span><span class="j-tag">JBV</span>
+            <span class="j-tag">ETP</span><span class="j-tag">SEJ</span><span class="j-tag">JAP</span>
+            <span class="j-tag">OBHDP</span><span class="j-tag">HRM</span><span class="j-tag">ASR</span>
+            <span class="j-tag">Psychological Science</span><span class="j-tag">MIT SMR</span><span class="j-tag">HBR</span>
           </div>
         </div>
         <div class="j-group">
@@ -2107,13 +2117,16 @@ const CAT_NAMES = {
   working_papers: "NBER 工作论文",
 };
 
-// 经管 40 本英文主池核心顶刊 ISSN（与 fetch_and_summarize.py 100% 一致，供第 5 步 OpenAlex 实时文献反向校准）
+// 经管 61 本英文主池核心顶刊 ISSN（UTD24 ∪ FT50-2026 + 保留原刊，与 fetch_and_summarize.py 100% 一致，供第 5 步 OpenAlex 实时校准）
 const ECON_MGMT_CALIBRATION_ISSNS = [
   "0002-8282", "0012-9682", "0022-3808", "0033-5533", "0034-6527", "0034-6535", "1542-4766",
   "0304-3932", "0047-2727", "0734-306X", "0304-4076", "0735-0015", "1945-7782", "1945-7731",
-  "0022-1082", "0304-405X", "0893-9454", "0022-1090", "0165-4101", "0021-8456", "0001-4826",
-  "1047-7039", "0001-8392", "0001-4273", "0363-7425", "0143-2095", "0149-2063", "0047-2506", "0048-7333", "0170-8406",
-  "0025-1909", "0030-364X", "0732-2399", "0093-5301", "0022-2429", "0022-2437", "1047-7047", "0276-7783", "1059-1478", "1523-4614",
+  "0022-1082", "0304-405X", "0893-9454", "0022-1090", "1572-3097",
+  "0165-4101", "0021-8456", "0001-4826", "0823-9150", "1380-6653", "0361-3682",
+  "1047-7039", "0001-8392", "0001-4273", "0363-7425", "0143-2095", "0149-2063", "0047-2506", "0048-7333", "0170-8406", "0022-2380",
+  "1941-6520", "0883-9026", "1042-2587", "1932-4391", "0021-9010", "0749-5978", "0090-4848", "0003-1224", "0956-7976",
+  "0025-1909", "0030-364X", "1059-1478", "1523-4614", "0272-6963", "1047-7047", "0276-7783", "0899-1499", "0742-1222",
+  "0732-2399", "0093-5301", "0022-2429", "0022-2437", "0092-0703", "1057-7408", "1532-8937", "0017-8012",
 ];
 
 // 常见邮箱拼写纠错表（含高校 .edu 常见手误）

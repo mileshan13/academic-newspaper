@@ -58,27 +58,28 @@ const VERIFY_MAX_OTP_ATTEMPTS = 5; // 单个验证码最多错 5 次即作废
 const ISSUE_UNSUB_TTL_SEC = 7 * 86400; // 邮件底部单次退订令牌 7 天有效
 const REPLAY_GUARD_TTL_SEC = 86400; // 验证令牌防重放记录 24 小时
 
-// 需要跨刊白名单补充刊的经管细分方向包（与 fetch_and_summarize.py EXPANDED_WHITELIST_ISSNS 严格对齐）
+// 需要跨刊白名单补充刊的经管细分方向包（与 fetch_and_summarize.py EXPANDED_WHITELIST_ISSNS 严格对齐，与 61 本主池零重叠）
 const TRACK_PACK_SUPPLEMENT_JOURNALS = {
   econ_macro_policy: [
     { name: "Journal of Development Economics", issn: "0304-3878", abbr: "JDE", category: "econ_fin" },
     { name: "Journal of International Economics", issn: "0022-1996", abbr: "JIE", category: "econ_fin" },
   ],
   finance_asset: [
-    { name: "Review of Finance", issn: "1572-3097", abbr: "RoF", category: "econ_fin" },
+    { name: "Journal of Financial Intermediation", issn: "1042-9573", abbr: "JFI", category: "econ_fin" },
+    { name: "Journal of Corporate Finance", issn: "0929-1199", abbr: "JCF", category: "econ_fin" },
   ],
   mgmt_org_strategy: [
-    { name: "Journal of Business Venturing", issn: "0883-9026", abbr: "JBV", category: "mgmt" },
-    { name: "Journal of Management Studies", issn: "0022-2380", abbr: "JMS", category: "mgmt" },
+    { name: "Personnel Psychology", issn: "0031-5826", abbr: "PPsych", category: "mgmt" },
+    { name: "Journal of Organizational Behavior", issn: "0894-3796", abbr: "JOB", category: "mgmt" },
   ],
   accounting_gov: [
-    { name: "Contemporary Accounting Research", issn: "0823-9150", abbr: "CAR", category: "econ_fin" },
-    { name: "Review of Accounting Studies", issn: "1380-6653", abbr: "RAST", category: "econ_fin" },
+    { name: "Journal of Accounting and Public Policy", issn: "0278-4254", abbr: "JAPP", category: "econ_fin" },
+    { name: "Auditing: A Journal of Practice & Theory", issn: "0278-0380", abbr: "AJPT", category: "econ_fin" },
   ],
   marketing_ops_is: [
-    { name: "Journal of Management Information Systems", issn: "0742-1222", abbr: "JMIS", category: "mgmt" },
-    { name: "Journal of Operations Management", issn: "0272-6963", abbr: "JOpM", category: "mgmt" },
-    { name: "Journal of the Academy of Marketing Science", issn: "0092-0703", abbr: "JAMS", category: "mgmt" },
+    { name: "European Journal of Operational Research", issn: "0377-2217", abbr: "EJOR", category: "mgmt" },
+    { name: "Journal of Retailing", issn: "0022-4359", abbr: "JR", category: "mgmt" },
+    { name: "Decision Sciences", issn: "0011-7315", abbr: "DS", category: "mgmt" },
   ],
 };
 

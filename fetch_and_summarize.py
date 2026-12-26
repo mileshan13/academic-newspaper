@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""学术快报 v2.6 · 云端全维度经管顶刊与工作论文抓取管线（GitHub Actions 专用 / 跨平台）
-数据源（面向高校经管 6 大细分方向 · 全部实测可达 · 零 429 限流）：
-1. 英文经济/计量/金融/会计 21 大顶刊（OpenAlex 3 组并发批量 ISSN，单批 ≤ 7 刊防挤占）
-2. 英文管理/战略/组织/营销/运营/信息系统 19 大顶刊（OpenAlex 2 组并发批量 ISSN，单批 ≤ 10 刊）
+"""学术快报 v2.7 · 云端全维度 UTD24 ∪ FT50 经管顶刊与工作论文抓取管线（GitHub Actions 专用 / 跨平台）
+数据源（面向高校经管 6 大细分方向 · UTD24 ∪ FT50(2026-04-29修订版) 去重并集全部默认启用 + 保留原刊）：
+1. 英文经济/计量/金融/会计 25 大顶刊（OpenAlex 4 组并发批量 ISSN，单批 ≤ 7 刊防挤占）
+2. 英文管理/战略/创业/组织/心理社会/营销/运营/信息系统 36 大顶刊（OpenAlex 4 组并发批量 ISSN，单批 ≤ 10 刊 + HBR 官方 Atom 桥接）
 3. 中文经管 9 大顶刊官网直连（《管理世界》《中国工业经济》《财贸经济》《金融研究》
    《经济理论与经济管理》《管理科学学报》《南开管理评论》《财经研究》《外国经济与管理》）
 4. 工作论文日更双源：NBER 官方 RSS + arXiv Economics & Quantitative Finance 官方 RSS（单日限额防淹没）
 5. 基于 sent_history.json 自动去重，调用 OpenAI 兼容大模型（默认 DashScope kimi-k3.1-pro，每日仅 1 次调用）
-   生成老报纸全经管均衡版 newspaper_content.json，自动匹配 1930s 复古铜版主题插画。
+   生成老报纸全经管均衡版 newspaper_content.json，自动匹配 1930s 复古铜版主题插画与论文真图。
 """
 import argparse
 import concurrent.futures
@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -33,20 +34,58 @@ DELIVERY_LEDGER_PATH = os.path.join(BASE, "delivery_ledger.json")
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 OA_MAILTO = (os.environ.get("GMAIL_ADDRESS") or "").strip() or "academic-briefing@users.noreply.github.com"
 
-# ---- 英文经管 40 大顶刊默认主池（按 5 组并发批量查询 OpenAlex，每批 ≤ 10 本避免 URL 过长与 per-page 挤占）----
+# ---- 权威榜单版本溯源（UTD24 ∪ FT50 去重并集默认启用 + 保留全部原有经管顶刊）----
+JOURNAL_LIST_PROVENANCE = {
+    "utd24": {
+        "name": "UTD Top 100 Business School Research Rankings (24 Journals)",
+        "version_date": "1990–2026 (live-verified 2026-12-26)",
+        "source": "UT Dallas Naveen Jindal School of Management",
+        "source_url": "https://jsom.utdallas.edu/the-utd-top-100-business-school-research-rankings/list-of-journals",
+        "count": 24,
+        "notes": "包含 Journal of Operations Management (JOpM, 0272-6963) 与 INFORMS Journal on Computing (IJOC, OpenAlex issn_l 0899-1499 / print 1091-9856)；不含 Journal of Management (JOM, 0149-2063)。",
+    },
+    "ft50": {
+        "name": "Financial Times Top 50 Research Journals (FT50)",
+        "version_date": "2026-04-29 (updating 2016-09 edition)",
+        "source": "Financial Times Research Rank (confirmed via Times Higher Education / OUP / Poets&Quants)",
+        "source_url": "https://www.ft.com/content/3405a512-5cbb-11e1-8f1f-00144feabdc0",
+        "count": 50,
+        "added_in_2026": ("1941-6520", "0003-1224", "0956-7976"),
+        "removed_in_2026": ("0018-7267", "0167-4544", "0170-8406"),
+        "notes": "2026-04-29 修订版新增 AMA/ASR/Psychological Science，移出 Human Relations/JBE/Organization Studies；其中 Organization Studies 属原主池已保留，Human Relations 与 JBE 纳入下一梯队白名单。",
+    },
+}
 
-# 批次 1：英文经济学综合 7 大顶刊（Top 5 + REStat + JEEA）
+# Print/eISSN 与 OpenAlex issn_l 别名归一化映射（防订阅或匹配时重复计刊）
+ISSN_ALIASES = {
+    "1091-9856": "0899-1499",  # INFORMS Journal on Computing (Print ISSN -> OpenAlex issn_l)
+    "1526-5528": "0899-1499",  # INFORMS Journal on Computing (eISSN -> OpenAlex issn_l)
+    "2326-3245": "0899-1499",  # INFORMS Journal on Computing (legacy eISSN -> OpenAlex issn_l)
+    "1532-9194": "1532-8937",  # MIT Sloan Management Review (Print ISSN -> OpenAlex issn_l)
+    "1945-7790": "1945-7782",  # AEJ: Applied Economics (eISSN -> Print ISSN)
+    "1945-774X": "1945-7731",  # AEJ: Economic Policy (eISSN -> Print ISSN)
+}
+
+
+def normalize_issn(issn):
+    raw = str(issn or "").strip().upper()
+    return ISSN_ALIASES.get(raw, raw)
+
+
+# ---- 英文经管 61 大顶刊默认主池（UTD24[24] ∪ FT50-2026[50] = 51 刊 + 10 保留原刊；分 8 组并发查 OpenAlex，每批 ≤ 10 刊）----
+
+# 批次 1：英文经济学综合 7 大顶刊（Top 5 [FT50] + REStat + JEEA）
 ECON_TOP_ISSN_MAP = {
     "0002-8282": ("American Economic Review", "AER"),
     "0012-9682": ("Econometrica", "Econometrica"),
     "0022-3808": ("Journal of Political Economy", "JPE"),
-    "0033-5533": ("Quarterly Journal of Economics", "QJE"),
-    "0034-6527": ("Review of Economic Studies", "REStud"),
+    "0033-5533": ("The Quarterly Journal of Economics", "QJE"),
+    "0034-6527": ("The Review of Economic Studies", "REStud"),
     "0034-6535": ("Review of Economics and Statistics", "REStat"),
     "1542-4766": ("Journal of the European Economic Association", "JEEA"),
 }
 
-# 批次 2：英文宏观/公共/劳动/计量与政策 7 大顶刊
+# 批次 2：英文宏观/公共/劳动/计量与政策 7 大顶刊（原有保留高影响力经济计量刊）
 ECON_FIELD_METRICS_ISSN_MAP = {
     "0304-3932": ("Journal of Monetary Economics", "JME"),
     "0047-2727": ("Journal of Public Economics", "JPubE"),
@@ -57,18 +96,32 @@ ECON_FIELD_METRICS_ISSN_MAP = {
     "1945-7731": ("American Economic Journal: Economic Policy", "AEJ:Policy"),
 }
 
-# 批次 3：英文金融 4 刊 + 会计 3 大顶刊
-FIN_ACCT_ISSN_MAP = {
+# 批次 3：英文金融 5 大顶刊（UTD24 3 刊 + FT50 JFQA / RoF）
+FIN_CORE_ISSN_MAP = {
     "0022-1082": ("Journal of Finance", "JF"),
     "0304-405X": ("Journal of Financial Economics", "JFE"),
-    "0893-9454": ("Review of Financial Studies", "RFS"),
+    "0893-9454": ("The Review of Financial Studies", "RFS"),
     "0022-1090": ("Journal of Financial and Quantitative Analysis", "JFQA"),
+    "1572-3097": ("Review of Finance", "RoF"),
+}
+
+# 批次 4：英文会计 6 大顶刊（UTD24 3 刊 + FT50 CAR / RAST / AOS）
+ACCT_CORE_ISSN_MAP = {
     "0165-4101": ("Journal of Accounting and Economics", "JAE"),
     "0021-8456": ("Journal of Accounting Research", "JAR"),
     "0001-4826": ("The Accounting Review", "TAR"),
+    "0823-9150": ("Contemporary Accounting Research", "CAR"),
+    "1380-6653": ("Review of Accounting Studies", "RAST"),
+    "0361-3682": ("Accounting, Organizations and Society", "AOS"),
 }
 
-# 批次 4：英文战略、组织行为与技术创新 9 大顶刊
+# 向后兼容别名（金融 5 刊 + 会计 6 刊 = 11 刊）
+FIN_ACCT_ISSN_MAP = {
+    **FIN_CORE_ISSN_MAP,
+    **ACCT_CORE_ISSN_MAP,
+}
+
+# 批次 5：英文战略、组织理论与一般管理 10 大顶刊（含 JOM = Journal of Management [0149-2063, FT50] 与保留原刊 OrgStud）
 MGMT_ORG_ISSN_MAP = {
     "1047-7039": ("Organization Science", "OS"),
     "0001-8392": ("Administrative Science Quarterly", "ASQ"),
@@ -79,46 +132,117 @@ MGMT_ORG_ISSN_MAP = {
     "0047-2506": ("Journal of International Business Studies", "JIBS"),
     "0048-7333": ("Research Policy", "RP"),
     "0170-8406": ("Organization Studies", "OrgStud"),
+    "0022-2380": ("Journal of Management Studies", "JMS"),
 }
 
-# 批次 5：英文管理科学、营销、运营与数智信息系统 10 大顶刊
-MGMT_MKT_OPS_IS_ISSN_MAP = {
+# 批次 6：英文创业、组织行为、人力资源与行为核心刊 9 大顶刊（含 FT50 2026 新增 AMA / ASR / Psychological Science）
+MGMT_ENTREP_OB_ISSN_MAP = {
+    "1941-6520": ("Academy of Management Annals", "AMA"),
+    "0883-9026": ("Journal of Business Venturing", "JBV"),
+    "1042-2587": ("Entrepreneurship Theory and Practice", "ETP"),
+    "1932-4391": ("Strategic Entrepreneurship Journal", "SEJ"),
+    "0021-9010": ("Journal of Applied Psychology", "JAP"),
+    "0749-5978": ("Organizational Behavior and Human Decision Processes", "OBHDP"),
+    "0090-4848": ("Human Resource Management", "HRM"),
+    "0003-1224": ("American Sociological Review", "ASR"),
+    "0956-7976": ("Psychological Science", "PsychSci"),
+}
+
+# 批次 7：英文管理科学、运营与数智信息系统 9 大顶刊（含 JOpM = Journal of Operations Management [0272-6963] 与 UTD24 独有 IJOC [0899-1499]）
+MGMT_OPS_IS_ISSN_MAP = {
     "0025-1909": ("Management Science", "MS"),
     "0030-364X": ("Operations Research", "OR"),
+    "1059-1478": ("Production and Operations Management", "POM"),
+    "1523-4614": ("Manufacturing & Service Operations Management", "M&SOM"),
+    "0272-6963": ("Journal of Operations Management", "JOpM"),
+    "1047-7047": ("Information Systems Research", "ISR"),
+    "0276-7783": ("MIS Quarterly", "MISQ"),
+    "0899-1499": ("INFORMS Journal on Computing", "IJOC"),
+    "0742-1222": ("Journal of Management Information Systems", "JMIS"),
+}
+
+# 批次 8：英文市场营销与管理评论 8 大顶刊（注：HBR 在 OpenAlex 2021-07 后停更，同步由官方 Atom 源 fetch_hbr_atom 桥接补齐）
+MGMT_MKT_PRAC_ISSN_MAP = {
     "0732-2399": ("Marketing Science", "MktSci"),
     "0093-5301": ("Journal of Consumer Research", "JCR"),
     "0022-2429": ("Journal of Marketing", "JM"),
     "0022-2437": ("Journal of Marketing Research", "JMR"),
-    "1047-7047": ("Information Systems Research", "ISR"),
-    "0276-7783": ("MIS Quarterly", "MISQ"),
-    "1059-1478": ("Production and Operations Management", "POM"),
-    "1523-4614": ("Manufacturing & Service Operations Management", "M&SOM"),
+    "0092-0703": ("Journal of the Academy of Marketing Science", "JAMS"),
+    "1057-7408": ("Journal of Consumer Psychology", "JCP"),
+    "1532-8937": ("MIT Sloan Management Review", "SMR"),
+    "0017-8012": ("Harvard Business Review", "HBR"),
 }
 
-# 向后兼容的学科总映射（21 经金会计 + 19 管理营销运营信管 = 40 本英文顶刊）
+# 向后兼容别名（营销/运营/信管/管理评论合并）
+MGMT_MKT_OPS_IS_ISSN_MAP = {
+    **MGMT_OPS_IS_ISSN_MAP,
+    **MGMT_MKT_PRAC_ISSN_MAP,
+}
+
+# 向后兼容的学科总映射（25 经金会计 + 36 管理创业行为运营营销信管 = 61 本英文顶刊）
 ECON_FIN_ISSN_MAP = {
     **ECON_TOP_ISSN_MAP,
     **ECON_FIELD_METRICS_ISSN_MAP,
-    **FIN_ACCT_ISSN_MAP,
+    **FIN_CORE_ISSN_MAP,
+    **ACCT_CORE_ISSN_MAP,
 }
 MGMT_ISSN_MAP = {
     **MGMT_ORG_ISSN_MAP,
-    **MGMT_MKT_OPS_IS_ISSN_MAP,
+    **MGMT_ENTREP_OB_ISSN_MAP,
+    **MGMT_OPS_IS_ISSN_MAP,
+    **MGMT_MKT_PRAC_ISSN_MAP,
 }
+
+# 权威榜单标准 ISSN 集合（用于程序化核验 UTD24[24/24] 与 FT50-2026[50/50] 100% 启用）
+UTD24_ISSNS = frozenset({
+    # Accounting (3)
+    "0001-4826", "0165-4101", "0021-8456",
+    # Finance (3)
+    "0022-1082", "0304-405X", "0893-9454",
+    # Information Systems (3)
+    "1047-7047", "0899-1499", "0276-7783",
+    # Marketing (4)
+    "0093-5301", "0022-2429", "0022-2437", "0732-2399",
+    # Management, Operations & Quantitative Methods (5)
+    "0025-1909", "0030-364X", "0272-6963", "1523-4614", "1059-1478",
+    # Management, Strategy & IB (6)
+    "0001-4273", "0363-7425", "0001-8392", "1047-7039", "0047-2506", "0143-2095",
+})
+
+FT50_ISSNS = frozenset({
+    # Economics (5)
+    "0002-8282", "0012-9682", "0022-3808", "0033-5533", "0034-6527",
+    # Finance (5)
+    "0022-1082", "0304-405X", "0893-9454", "0022-1090", "1572-3097",
+    # Accounting (6)
+    "0165-4101", "0021-8456", "0001-4826", "0823-9150", "1380-6653", "0361-3682",
+    # Management, Strategy, Org & IB (9)
+    "0001-4273", "0363-7425", "0001-8392", "1047-7039", "0143-2095",
+    "0149-2063", "0047-2506", "0048-7333", "0022-2380",
+    # Entrepreneurship, Annals, OB, HRM & Core Behavioral Sciences (9; incl. 2026-04-29 added AMA/ASR/PsychSci)
+    "1941-6520", "0883-9026", "1042-2587", "1932-4391", "0021-9010",
+    "0749-5978", "0090-4848", "0003-1224", "0956-7976",
+    # Operations & Information Systems (8; excludes UTD24-only IJOC)
+    "0025-1909", "0030-364X", "1059-1478", "1523-4614", "0272-6963",
+    "1047-7047", "0276-7783", "0742-1222",
+    # Marketing & Practitioner Reviews (8)
+    "0732-2399", "0093-5301", "0022-2429", "0022-2437", "0092-0703",
+    "1057-7408", "1532-8937", "0017-8012",
+})
 
 ENGLISH_OPENALEX_BATCHES = (
     ("econ_top", ECON_TOP_ISSN_MAP, "econ_fin", 35),
     ("econ_field_metrics", ECON_FIELD_METRICS_ISSN_MAP, "econ_fin", 35),
-    ("fin_acct", FIN_ACCT_ISSN_MAP, "econ_fin", 35),
+    ("fin_core", FIN_CORE_ISSN_MAP, "econ_fin", 30),
+    ("acct_core", ACCT_CORE_ISSN_MAP, "econ_fin", 30),
     ("mgmt_org", MGMT_ORG_ISSN_MAP, "mgmt", 35),
-    ("mgmt_mkt_ops_is", MGMT_MKT_OPS_IS_ISSN_MAP, "mgmt", 40),
+    ("mgmt_entrep_ob", MGMT_ENTREP_OB_ISSN_MAP, "mgmt", 35),
+    ("mgmt_ops_is", MGMT_OPS_IS_ISSN_MAP, "mgmt", 40),
+    ("mgmt_mkt_prac", MGMT_MKT_PRAC_ISSN_MAP, "mgmt", 35),
 )
 
-# 预留下一梯队跨刊白名单（20 本 FT50 / 交叉学科高质量刊，与上方 40 本主池零重叠；默认 expand_whitelist=False 不启用）
+# 预留下一梯队跨刊白名单（20 本经实测的非重叠高质量经管/交叉刊，含 2016 FT50 移出的 HR/JBE；默认 expand_whitelist=False 不启用）
 EXPANDED_WHITELIST_ISSNS = {
-    "1572-3097": ("Review of Finance", "RoF", "econ_fin"),
-    "0823-9150": ("Contemporary Accounting Research", "CAR", "econ_fin"),
-    "1380-6653": ("Review of Accounting Studies", "RAST", "econ_fin"),
     "0095-0696": ("Journal of Environmental Economics and Management", "JEEM", "econ_fin"),
     "0921-8009": ("Ecological Economics", "EcoEcon", "econ_fin"),
     "0304-3878": ("Journal of Development Economics", "JDE", "econ_fin"),
@@ -126,22 +250,25 @@ EXPANDED_WHITELIST_ISSNS = {
     "0741-6261": ("The RAND Journal of Economics", "RAND", "econ_fin"),
     "1945-7707": ("American Economic Journal: Macroeconomics", "AEJ:Macro", "econ_fin"),
     "1945-7669": ("American Economic Journal: Microeconomics", "AEJ:Micro", "econ_fin"),
-    "0883-9026": ("Journal of Business Venturing", "JBV", "mgmt"),
-    "1042-2587": ("Entrepreneurship Theory and Practice", "ETP", "mgmt"),
-    "0272-6963": ("Journal of Operations Management", "JOpM", "mgmt"),
-    "0021-9010": ("Journal of Applied Psychology", "JAP", "mgmt"),
+    "1042-9573": ("Journal of Financial Intermediation", "JFI", "econ_fin"),
+    "0929-1199": ("Journal of Corporate Finance", "JCF", "econ_fin"),
+    "0378-4266": ("Journal of Banking & Finance", "JBF", "econ_fin"),
+    "0278-4254": ("Journal of Accounting and Public Policy", "JAPP", "econ_fin"),
+    "0278-0380": ("Auditing: A Journal of Practice & Theory", "AJPT", "econ_fin"),
     "0031-5826": ("Personnel Psychology", "PPsych", "mgmt"),
-    "0742-1222": ("Journal of Management Information Systems", "JMIS", "mgmt"),
-    "0022-2380": ("Journal of Management Studies", "JMS", "mgmt"),
     "0167-4544": ("Journal of Business Ethics", "JBE", "mgmt"),
-    "0092-0703": ("Journal of the Academy of Marketing Science", "JAMS", "mgmt"),
-    "1941-6520": ("Academy of Management Annals", "AMA", "mgmt"),
+    "0018-7267": ("Human Relations", "HR", "mgmt"),
+    "0377-2217": ("European Journal of Operational Research", "EJOR", "mgmt"),
+    "0022-4359": ("Journal of Retailing", "JR", "mgmt"),
+    "0011-7315": ("Decision Sciences", "DS", "mgmt"),
+    "0008-1256": ("California Management Review", "CMR", "mgmt"),
+    "0894-3796": ("Journal of Organizational Behavior", "JOB", "mgmt"),
 }
 
 # arXiv 经济学与量化金融官方 RSS 分类
 ARXIV_ECON_QFIN_CATS = ("econ.GN", "econ.EM", "econ.TH", "q-fin.EC", "q-fin.MF", "q-fin.GN")
 
-# 高校经管种子推广版统一契约：3 类高校读者身份 + 6 大细分方向包（与 Worker / 门户 / send_briefing 对齐）
+# 高校经管种子推广版统一契约：3 类高校读者身份 + 6 大细分方向包（对齐 61 英文主池刊 + 9 中文顶刊 + NBER/arXiv）
 VALID_ROLES = ("undergrad", "grad", "faculty")
 MAX_SHARED_TOPIC_POOL = 12
 
@@ -171,8 +298,8 @@ TRACK_PACKS = {
     },
     "finance_asset": {
         "label": "公司金融与资本市场",
-        "core_issns": ("0022-1082", "0304-405X", "0893-9454", "0022-1090", "0002-8282"),
-        "supplement_issns": ("1572-3097",),
+        "core_issns": ("0022-1082", "0304-405X", "0893-9454", "0022-1090", "1572-3097", "0002-8282"),
+        "supplement_issns": ("1042-9573", "0929-1199"),
         "cn_journals": ("金融研究", "财贸经济", "财经研究"),
         "include_nber": True,
         "keywords": (),
@@ -181,17 +308,22 @@ TRACK_PACKS = {
         "label": "战略管理与组织行为",
         "core_issns": (
             "0001-4273", "0363-7425", "0001-8392", "1047-7039",
-            "0143-2095", "0149-2063", "0047-2506", "0048-7333", "0170-8406",
+            "0143-2095", "0149-2063", "0047-2506", "0048-7333", "0170-8406", "0022-2380",
+            "1941-6520", "0883-9026", "1042-2587", "1932-4391", "0021-9010",
+            "0749-5978", "0090-4848", "0003-1224", "0956-7976", "0017-8012", "1532-8937",
         ),
-        "supplement_issns": ("0883-9026", "0022-2380"),
+        "supplement_issns": ("0031-5826", "0894-3796"),
         "cn_journals": ("管理世界", "南开管理评论", "管理科学学报", "外国经济与管理"),
         "include_nber": False,
         "keywords": (),
     },
     "accounting_gov": {
         "label": "会计审计与公司治理",
-        "core_issns": ("0165-4101", "0021-8456", "0001-4826", "0022-1082", "0304-405X", "0022-1090"),
-        "supplement_issns": ("0823-9150", "1380-6653"),
+        "core_issns": (
+            "0165-4101", "0021-8456", "0001-4826", "0823-9150", "1380-6653", "0361-3682",
+            "0022-1082", "0304-405X", "0022-1090", "1572-3097",
+        ),
+        "supplement_issns": ("0278-4254", "0278-0380"),
         "cn_journals": ("管理世界", "财经研究", "南开管理评论", "管理科学学报"),
         "include_nber": False,
         "keywords": (),
@@ -199,10 +331,11 @@ TRACK_PACKS = {
     "marketing_ops_is": {
         "label": "营销、运营与数智信息系统",
         "core_issns": (
-            "0025-1909", "0030-364X", "0732-2399", "0093-5301", "0022-2429",
-            "0022-2437", "1047-7047", "0276-7783", "1059-1478", "1523-4614",
+            "0025-1909", "0030-364X", "1059-1478", "1523-4614", "0272-6963",
+            "1047-7047", "0276-7783", "0899-1499", "0742-1222",
+            "0732-2399", "0093-5301", "0022-2429", "0022-2437", "0092-0703", "1057-7408",
         ),
-        "supplement_issns": ("0742-1222", "0272-6963", "0092-0703"),
+        "supplement_issns": ("0377-2217", "0022-4359", "0011-7315"),
         "cn_journals": ("管理科学学报", "外国经济与管理", "南开管理评论"),
         "include_nber": False,
         "keywords": (),
@@ -211,7 +344,7 @@ TRACK_PACKS = {
         "label": "计量方法与因果推断",
         "core_issns": (
             "0012-9682", "0304-4076", "0735-0015", "0002-8282", "0033-5533",
-            "0022-3808", "0034-6527", "0034-6535", "1945-7782", "0025-1909",
+            "0022-3808", "0034-6527", "0034-6535", "1945-7782", "0025-1909", "0899-1499",
         ),
         "supplement_issns": (),
         "cn_journals": ("中国工业经济", "管理世界", "财经研究"),
@@ -252,7 +385,8 @@ SKIP_TITLE_PATTERNS = re.compile(
     r"^(front matter|back matter|editorial board|table of contents|issue information|"
     r"corrigendum|erratum|retraction|acknowledgment|acknowledgement|index to volume|"
     r"masthead|cover image|list of reviewers|referees|announcement|call for papers|"
-    r"service awards|book review|errata|issue editorial|forthcoming)",
+    r"service awards|book review|errata|issue editorial|forthcoming|"
+    r"code and data repository|online supplement|replication package|fm\s+[ivx]+:)",
     re.IGNORECASE,
 )
 
@@ -674,7 +808,11 @@ def decode_openalex_abstract(inv_idx):
 
 def fetch_openalex_batch(issn_map, category, per_page=35):
     norm_map = {k.upper(): v for k, v in issn_map.items()}
-    issns = "|".join(norm_map.keys())
+    # HBR (0017-8012) 在 OpenAlex 于 2021-07 后停止索引，避免无效占用过滤项，由 fetch_hbr_atom() 官方源桥接
+    query_issns = [k for k in norm_map.keys() if k != "0017-8012"]
+    if not query_issns:
+        return []
+    issns = "|".join(query_issns)
     year = bj_now().year
     url = (
         f"https://api.openalex.org/works?"
@@ -682,8 +820,20 @@ def fetch_openalex_batch(issn_map, category, per_page=35):
         f"&sort=publication_date:desc&per-page={per_page}&mailto={OA_MAILTO}"
     )
     items = []
+    data = None
+    last_exc = None
+    for attempt in range(2):
+        try:
+            data = http_get_json(url, timeout=25)
+            break
+        except Exception as exc:
+            last_exc = exc
+            if attempt == 0:
+                time.sleep(0.8)
+    if data is None:
+        print(f"[WARN] OpenAlex batch {category} failed: {last_exc}", file=sys.stderr)
+        return items
     try:
-        data = http_get_json(url, timeout=25)
         for w in data.get("results", []):
             title = clean_html_text(w.get("title") or w.get("display_name") or "")
             if not title or len(title) < 10 or SKIP_TITLE_PATTERNS.search(title):
@@ -832,6 +982,63 @@ def fetch_arxiv_econ_qfin_rss(categories=ARXIV_ECON_QFIN_CATS, limit_per_cat=4, 
                     items.append(it)
                     if len(items) >= max_total:
                         return items
+    return items
+
+
+def fetch_hbr_atom(limit=4):
+    """Harvard Business Review 官方 Atom 源桥接（OpenAlex S41416626 在 2021-07 后停止索引 HBR 新文，通过官方 Atom 补齐）。"""
+    items = []
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    try:
+        xml_txt = http_get_text("http://feeds.hbr.org/harvardbusiness", timeout=16)
+        root = ET.fromstring(xml_txt)
+        for entry in root.findall("a:entry", ns):
+            title = clean_html_text(entry.findtext("a:title", "", ns) or "")
+            if not title or len(title) < 12 or SKIP_TITLE_PATTERNS.search(title):
+                continue
+            authors = [
+                clean_html_text(a.findtext("a:name", "", ns) or "")
+                for a in entry.findall("a:author", ns)
+            ]
+            authors = [a for a in authors if a]
+            # 过滤纯编辑部年度盘点/播客合集，保留署名研究与管理实务文章
+            if not authors or all(a.lower() in ("hbr editors", "harvard business review") for a in authors):
+                continue
+            link_el = entry.find("a:link[@rel='alternate']", ns)
+            if link_el is None:
+                link_el = entry.find("a:link", ns)
+            href = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
+            if not href:
+                continue
+            url = href if href.startswith("http") else f"https://hbr.org/{href.lstrip('/')}"
+            updated = (
+                entry.findtext("a:updated", "", ns)
+                or entry.findtext("a:published", "", ns)
+                or ""
+            ).strip()
+            pub_date = updated[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", updated) else bj_now().strftime("%Y-%m-%d")
+            ym = pub_date[:7].replace("-", ".")
+            summary = clean_html_text(entry.findtext("a:summary", "", ns) or "")[:700]
+            items.append(
+                {
+                    "category": "mgmt",
+                    "journal": "Harvard Business Review",
+                    "journal_abbr": "HBR",
+                    "journal_issn": "0017-8012",
+                    "source_label": f"HBR {ym}",
+                    "title": title,
+                    "authors": " · ".join(authors[:4]) + (" 等" if len(authors) > 4 else ""),
+                    "abstract": summary,
+                    "url": url,
+                    "pdf_url": "",
+                    "doi": url,
+                    "date": pub_date,
+                }
+            )
+            if len(items) >= limit:
+                break
+    except Exception as exc:
+        print(f"[WARN] HBR Atom feed failed: {exc}", file=sys.stderr)
     return items
 
 
@@ -1328,11 +1535,11 @@ def pull_remote_subscribers():
         custom_map = {}
         default_issns = set(ECON_FIN_ISSN_MAP.keys()) | set(MGMT_ISSN_MAP.keys())
 
-        # 1) 合并云端 custom_journal_pool
+        # 1) 合并云端 custom_journal_pool（先做 Print/eISSN -> issn_l 别名归一化）
         for item in data.get("custom_journal_pool") or []:
             if not isinstance(item, dict):
                 continue
-            issn = (item.get("issn") or "").strip().upper()
+            issn = normalize_issn(item.get("issn") or "")
             name = (item.get("name") or "").strip()
             if not issn or not name or issn in default_issns:
                 continue
@@ -1468,8 +1675,8 @@ def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic
         )
 
     selected_pool = []
-    # 四大类配额均衡（覆盖 40 英文顶刊 + 9 中文顶刊 + NBER/arXiv，保持每日 1 次大模型调用总候选 ~52 篇）
-    for cat, cap in [("econ_fin", 16), ("mgmt", 16), ("cn_top", 14), ("working_papers", 8)]:
+    # 四大类配额均衡（覆盖 61 英文主池顶刊[UTD24 ∪ FT50 + 保留原刊] + 9 中文顶刊 + NBER/arXiv，每日仍只 1 次大模型调用，总候选 ≤ 60 篇）
+    for cat, cap in [("econ_fin", 18), ("mgmt", 20), ("cn_top", 14), ("working_papers", 8)]:
         cat_picked = []
         picked_keys = set()
         per_j = {}
@@ -1524,11 +1731,13 @@ def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic
 
 
 def fetch_all_candidates(sent_keys, custom_issn_map=None, topic_cfg=None, anonymous_boost_terms=None):
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=14) as pool:
         futs = []
-        # 1) 英文 40 大经管顶刊分 5 组并发批量拉取 OpenAlex
+        # 1) 英文 61 大经管顶刊（UTD24 ∪ FT50-2026 + 保留原刊）分 8 组并发批量拉取 OpenAlex，单批 ≤ 10 刊
         for _, batch_map, batch_cat, per_page in ENGLISH_OPENALEX_BATCHES:
             futs.append(pool.submit(fetch_openalex_batch, batch_map, batch_cat, per_page))
+        # 1b) HBR 官方 Atom 桥接（OpenAlex S41416626 2021-07 后停止索引新文）
+        futs.append(pool.submit(fetch_hbr_atom, 4))
         # 2) 工作论文双源：NBER 官方 RSS + arXiv Econ/Q-Fin 官方 RSS
         futs.append(pool.submit(fetch_nber_rss, 14))
         futs.append(pool.submit(fetch_arxiv_econ_qfin_rss, ARXIV_ECON_QFIN_CATS, 4, 12))

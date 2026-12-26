@@ -68,7 +68,23 @@ ROLE_GUIDES = {
     },
 }
 
-# 经管 6 大细分方向包契约（对齐 40 英文顶刊 + 9 中文顶刊 + NBER/arXiv，与 Worker / 门户 / fetch_and_summarize 一致）
+# Print/eISSN 与 OpenAlex issn_l 别名归一化（与 fetch_and_summarize.py 一致）
+ISSN_ALIASES = {
+    "1091-9856": "0899-1499",
+    "1526-5528": "0899-1499",
+    "2326-3245": "0899-1499",
+    "1532-9194": "1532-8937",
+    "1945-7790": "1945-7782",
+    "1945-774X": "1945-7731",
+}
+
+
+def _normalize_issn(issn):
+    raw = str(issn or "").strip().upper()
+    return ISSN_ALIASES.get(raw, raw)
+
+
+# 经管 6 大细分方向包契约（对齐 61 英文主池刊[UTD24 ∪ FT50-2026 + 保留原刊] + 9 中文顶刊 + NBER/arXiv）
 TRACK_PACKS = {
     "all_econ_mgmt": {
         "label": "全经管均衡",
@@ -100,11 +116,15 @@ TRACK_PACKS = {
     "finance_asset": {
         "label": "公司金融与资本市场",
         "short": "金融资本",
-        "issns": {"0022-1082", "0304-405X", "0893-9454", "0022-1090", "0002-8282", "1572-3097"},
+        "issns": {
+            "0022-1082", "0304-405X", "0893-9454", "0022-1090", "1572-3097", "0002-8282",
+            "1042-9573", "0929-1199",
+        },
         "journal_keywords": (
             "journal of finance", "jf ", "jfe", "financial economics",
             "review of financial studies", "rfs", "financial and quantitative analysis", "jfqa",
-            "review of finance", "american economic review", "aer",
+            "review of finance", "financial intermediation", "corporate finance",
+            "american economic review", "aer",
             "arxiv q-fin", "金融研究", "财贸经济", "财经研究",
         ),
         "include_nber": True,
@@ -115,13 +135,21 @@ TRACK_PACKS = {
         "short": "战略组织",
         "issns": {
             "0001-4273", "0363-7425", "0001-8392", "1047-7039",
-            "0143-2095", "0149-2063", "0047-2506", "0048-7333", "0170-8406",
-            "0883-9026", "0022-2380",
+            "0143-2095", "0149-2063", "0047-2506", "0048-7333", "0170-8406", "0022-2380",
+            "1941-6520", "0883-9026", "1042-2587", "1932-4391", "0021-9010",
+            "0749-5978", "0090-4848", "0003-1224", "0956-7976", "0017-8012", "1532-8937",
+            "0031-5826", "0894-3796",
         },
         "journal_keywords": (
-            "academy of management", "amj", "amr", "administrative science", "asq",
-            "organization science", "strategic management", "smj", "journal of management", "jom",
-            "international business studies", "jibs", "research policy", "organization studies",
+            "academy of management", "amj", "amr", "ama ", "administrative science", "asq",
+            "organization science", "strategic management", "smj", "jom ",
+            "journal of management studies", "international business studies", "jibs",
+            "research policy", "organization studies", "business venturing", "jbv",
+            "entrepreneurship theory", "etp", "strategic entrepreneurship", "sej",
+            "applied psychology", "jap", "organizational behavior", "obhdp",
+            "human resource management", "hrm", "american sociological review", "asr",
+            "psychological science", "harvard business review", "hbr",
+            "sloan management review", "personnel psychology",
             "管理世界", "南开管理评论", "管理科学学报", "外国经济与管理",
         ),
         "include_nber": False,
@@ -131,13 +159,15 @@ TRACK_PACKS = {
         "label": "会计审计与公司治理",
         "short": "会计治理",
         "issns": {
-            "0165-4101", "0021-8456", "0001-4826", "0022-1082", "0304-405X",
-            "0022-1090", "0823-9150", "1380-6653",
+            "0165-4101", "0021-8456", "0001-4826", "0823-9150", "1380-6653", "0361-3682",
+            "0022-1082", "0304-405X", "0022-1090", "1572-3097",
+            "0278-4254", "0278-0380",
         },
         "journal_keywords": (
             "accounting and economics", "jae", "accounting research", "jar",
             "accounting review", "tar", "contemporary accounting", "review of accounting studies",
-            "journal of finance", "financial economics", "jfe", "jfqa",
+            "accounting, organizations and society", "accounting and public policy",
+            "auditing: a journal", "journal of finance", "financial economics", "jfe", "jfqa",
             "管理世界", "财经研究", "南开管理评论", "管理科学学报",
         ),
         "include_nber": False,
@@ -147,15 +177,20 @@ TRACK_PACKS = {
         "label": "营销、运营与数智信息系统",
         "short": "营销运营IS",
         "issns": {
-            "0025-1909", "0030-364X", "0732-2399", "0093-5301", "0022-2429",
-            "0022-2437", "1047-7047", "0276-7783", "1059-1478", "1523-4614",
-            "0742-1222", "0272-6963", "0092-0703",
+            "0025-1909", "0030-364X", "1059-1478", "1523-4614", "0272-6963",
+            "1047-7047", "0276-7783", "0899-1499", "0742-1222",
+            "0732-2399", "0093-5301", "0022-2429", "0022-2437", "0092-0703", "1057-7408",
+            "0377-2217", "0022-4359", "0011-7315",
         },
         "journal_keywords": (
-            "management science", "operations research", "marketing science", "mktsci",
-            "consumer research", "jcr", "journal of marketing", "marketing research", "jmr",
+            "management science", "operations research", "operations management", "jopm",
+            "marketing science", "mktsci", "consumer research", "jcr", "consumer psychology", "jcp",
+            "journal of marketing", "marketing research", "jmr", "academy of marketing science", "jams",
             "information systems research", "isr", "mis quarterly", "misq",
+            "informs journal on computing", "journal on computing", "ijoc",
+            "management information systems", "jmis",
             "production and operations", "pom", "manufacturing & service", "m&som",
+            "operational research", "journal of retailing", "decision sciences",
             "管理科学学报", "外国经济与管理", "南开管理评论",
         ),
         "include_nber": False,
@@ -166,11 +201,11 @@ TRACK_PACKS = {
         "short": "计量因果",
         "issns": {
             "0012-9682", "0304-4076", "0735-0015", "0002-8282", "0033-5533",
-            "0022-3808", "0034-6527", "0034-6535", "1945-7782", "0025-1909",
+            "0022-3808", "0034-6527", "0034-6535", "1945-7782", "0025-1909", "0899-1499",
         },
         "journal_keywords": (
             "econometrica", "journal of econometrics", "business & economic statistics",
-            "business and economic statistics", "jbes", "arxiv econ.em",
+            "business and economic statistics", "jbes", "informs journal on computing", "ijoc", "arxiv econ.em",
         ),
         "include_nber": False,
         "topic_keywords": (
@@ -737,27 +772,34 @@ def _paper_matches_custom_topic(paper, topic):
 
 
 def _paper_matches_track_pack(paper, pack_key):
-    """判断单篇论文是否命中指定经管细分方向包。"""
+    """判断单篇论文是否命中指定经管细分方向包（优先按归一化 ISSN 精确匹配，杜绝 JOM/JOpM/JMIS 刊名子串串台）。"""
     meta = TRACK_PACKS.get(pack_key)
     if not meta or pack_key == "all_econ_mgmt":
         return False
-    issn = paper.get("issn") or ""
-    jname = paper.get("jname") or ""
+    issn = _normalize_issn(paper.get("issn") or "")
+    jname = (paper.get("jname") or "").lower()
     src_low = (paper.get("source") or "").lower()
     hay = paper.get("haystack") or ""
 
     if pack_key == "econometrics_methods":
-        if issn in ("0012-9682", "0304-4076", "0735-0015") or any(
+        if issn in ("0012-9682", "0304-4076", "0735-0015", "0899-1499") or any(
             jk in jname or jk in src_low for jk in meta["journal_keywords"]
         ):
             return True
         return any(kw in hay for kw in meta["topic_keywords"])
 
-    if issn and issn in meta["issns"]:
-        return True
+    if issn:
+        if issn in meta["issns"]:
+            return True
+        if meta["topic_keywords"] and any(kw in hay for kw in meta["topic_keywords"]):
+            return True
+        return False
+
     if meta["include_nber"] and (paper.get("cat") == "working_papers" or "nber" in src_low):
         return True
     if any(jk in jname or jk in src_low for jk in meta["journal_keywords"]):
+        return True
+    if pack_key == "mgmt_org_strategy" and jname.strip() == "journal of management":
         return True
     if meta["topic_keywords"] and any(kw in hay for kw in meta["topic_keywords"]):
         return True
