@@ -27,6 +27,8 @@ HISTORY_PATH = os.path.join(BASE, "sent_history.json")
 SUBSCRIBERS_CACHE_PATH = os.path.join(BASE, "active_subscribers.json")
 TOPICS_PATH = os.path.join(BASE, "topics.json")
 OUT_JSON = os.path.join(BASE, "newspaper_content.json")
+OUT_PUBLIC_JSON = os.path.join(BASE, "newspaper_public.json")
+DELIVERY_LEDGER_PATH = os.path.join(BASE, "delivery_ledger.json")
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 OA_MAILTO = (os.environ.get("GMAIL_ADDRESS") or "").strip() or "academic-briefing@users.noreply.github.com"
@@ -495,6 +497,39 @@ def build_whitelist_openalex_url(topic, lookback_days=21, per_page=10, ref_date=
     return f"https://api.openalex.org/works?{params}"
 
 
+def _extract_openalex_pdf_url(work):
+    """提取 OpenAlex 作品的开源 PDF 链接（遍历 best_oa / primary / locations；无公开 PDF 返回空串）。"""
+    best_oa = work.get("best_oa_location") or {}
+    prim = work.get("primary_location") or {}
+    oa = work.get("open_access") or {}
+    cands = [best_oa.get("pdf_url"), prim.get("pdf_url")]
+    for loc in work.get("locations") or []:
+        if isinstance(loc, dict) and loc.get("pdf_url"):
+            cands.append(loc.get("pdf_url"))
+    if str(oa.get("oa_url") or "").lower().endswith(".pdf"):
+        cands.append(oa.get("oa_url"))
+    for cand in cands:
+        u = (cand or "").strip()
+        if u.startswith(("http://", "https://")):
+            return u
+    return ""
+
+
+def _extract_cn_pdf_url(page_html, base_url):
+    """从中文顶刊摘要页提取公开 PDF 直链（若无则返回空串）。"""
+    m = re.search(r'<meta[^>]+name=["\']citation_pdf_url["\'][^>]+content=["\']([^"\']+)["\']', page_html, re.I)
+    if not m:
+        m = re.search(r'href=["\']([^"\']+(?:\.pdf|createpdf|downloadpdf|fileType=pdf)[^"\']*)["\']', page_html, re.I)
+    if not m:
+        return ""
+    href = html.unescape(m.group(1)).strip()
+    if not href:
+        return ""
+    if href.startswith("http"):
+        return href
+    return urllib.parse.urljoin(base_url.rstrip("/") + "/", href.lstrip("/"))
+
+
 def fetch_topic_whitelist_candidates(topic_cfg, sent_keys):
     """预留跨刊白名单补抓扩展接口：默认 expand_whitelist=False 时跳过，不发送额外网络请求。"""
     if not topic_cfg or not topic_cfg.get("expand_whitelist"):
@@ -565,6 +600,7 @@ def fetch_topic_whitelist_candidates(topic_cfg, sent_keys):
                     "authors": " · ".join(authors[:4]) + (" 等" if len(authors) > 4 else ""),
                     "abstract": abstract,
                     "url": paper_url,
+                    "pdf_url": _extract_openalex_pdf_url(w),
                     "doi": doi_url.replace("https://doi.org/", "") if doi_url.startswith("https://doi.org/") else paper_url,
                     "date": pub_date,
                     "from_whitelist": True,
@@ -689,6 +725,7 @@ def fetch_openalex_batch(issn_map, category, per_page=35):
                     "authors": " · ".join(authors[:4]) + (" 等" if len(authors) > 4 else ""),
                     "abstract": abstract,
                     "url": paper_url,
+                    "pdf_url": _extract_openalex_pdf_url(w),
                     "doi": doi_url.replace("https://doi.org/", "") if doi_url.startswith("https://doi.org/") else paper_url,
                     "date": pub_date,
                 }
@@ -716,6 +753,10 @@ def fetch_nber_rss(limit=14):
                 authors = " · ".join(p.strip() for p in re.split(r",|\band\b", authors) if p.strip())[:80]
             m = re.search(r"/papers/(w\d+)", link)
             wp_id = m.group(1) if m else "WP"
+            nber_pdf = (
+                f"https://www.nber.org/system/files/working_papers/{wp_id}/{wp_id}.pdf"
+                if wp_id.startswith("w") else ""
+            )
             items.append(
                 {
                     "category": "working_papers",
@@ -726,6 +767,7 @@ def fetch_nber_rss(limit=14):
                     "authors": authors.strip(),
                     "abstract": desc[:850],
                     "url": link,
+                    "pdf_url": nber_pdf,
                     "doi": wp_id,
                     "date": bj_now().strftime("%Y-%m-%d"),
                 }
@@ -758,6 +800,7 @@ def fetch_arxiv_econ_qfin_rss(categories=ARXIV_ECON_QFIN_CATS, limit_per_cat=4, 
                 authors = (" · ".join(au_parts[:4]) + (" 等" if len(au_parts) > 4 else "")) if au_parts else "arXiv Authors"
                 m_id = re.search(r"/abs/([0-9]{4}\.[0-9]+)", link)
                 aid = f"arXiv:{m_id.group(1)}" if m_id else link
+                arxiv_pdf = f"https://arxiv.org/pdf/{m_id.group(1)}.pdf" if m_id else ""
                 out.append(
                     {
                         "category": "working_papers",
@@ -769,6 +812,7 @@ def fetch_arxiv_econ_qfin_rss(categories=ARXIV_ECON_QFIN_CATS, limit_per_cat=4, 
                         "authors": authors,
                         "abstract": abstract,
                         "url": link,
+                        "pdf_url": arxiv_pdf,
                         "doi": aid,
                         "date": today_str,
                     }
@@ -822,9 +866,11 @@ def fetch_ajcass_cn(base_url, journal_name, limit=6):
         for url, title in picked:
             authors = f"{journal_name}作者"
             abstract = ""
+            pdf_url = ""
             issue_label = f"{journal_name}{bj_now().year}年"
             try:
                 pg = http_get_text(url, timeout=11)
+                pdf_url = _extract_cn_pdf_url(pg, base)
                 plain = clean_html_text(_strip_script_style(pg))
                 m_abs = (
                     re.search(r"【摘要】\s*(.{20,1800}?)(?:【关键词】|【中图分类号】|【基金项目】|【引文|查看全文|$)", plain)
@@ -859,6 +905,7 @@ def fetch_ajcass_cn(base_url, journal_name, limit=6):
                     "authors": authors,
                     "abstract": abstract,
                     "url": url,
+                    "pdf_url": pdf_url,
                     "doi": url,
                     "date": bj_now().strftime("%Y-%m-%d"),
                 }
@@ -905,10 +952,12 @@ def fetch_magtech_cn(current_url, journal_name, limit=6):
         for url, title in picked:
             authors = f"{journal_name}作者"
             abstract = ""
+            pdf_url = ""
             issue_label = f"{journal_name}{bj_now().year}年"
             pub_date = bj_now().strftime("%Y-%m-%d")
             try:
                 pg = http_get_text(url, timeout=12)
+                pdf_url = _extract_cn_pdf_url(pg, url)
                 dc_aus = re.findall(r'<meta[^>]+name=["\']DC\.Contributor["\'][^>]+content=["\']([^"\']+)["\']', pg, re.I)
                 cit_aus = re.findall(r'<meta[^>]+name=["\']citation_authors?["\'][^>]+content=["\']([^"\']+)["\']', pg, re.I)
                 zh_aus = [clean_html_text(a) for a in dc_aus if re.search(r"[\u4e00-\u9fff]", a)]
@@ -954,6 +1003,7 @@ def fetch_magtech_cn(current_url, journal_name, limit=6):
                     "authors": authors,
                     "abstract": abstract,
                     "url": url,
+                    "pdf_url": pdf_url,
                     "doi": url,
                     "date": pub_date,
                 }
@@ -990,9 +1040,11 @@ def fetch_sufe_cn(latest_url, journal_name, limit=6):
         for url, title in picked:
             authors = f"{journal_name}作者"
             abstract = ""
+            pdf_url = ""
             issue_label = f"{journal_name}{bj_now().year}年"
             try:
                 pg = http_get_text(url, timeout=12)
+                pdf_url = _extract_cn_pdf_url(pg, url)
                 plain = clean_html_text(_strip_script_style(pg))
                 m_iss = re.search(r"(202\d)\s*年\s*第?\s*(\d{1,2})\s*期", plain)
                 if m_iss:
@@ -1018,6 +1070,7 @@ def fetch_sufe_cn(latest_url, journal_name, limit=6):
                     "authors": authors,
                     "abstract": abstract,
                     "url": url,
+                    "pdf_url": pdf_url,
                     "doi": url,
                     "date": bj_now().strftime("%Y-%m-%d"),
                 }
@@ -1122,6 +1175,10 @@ def fetch_nbr_cn(limit=6):
             iss = str(a.get("issue") or quarter_id)
             yr = str(a.get("year_id") or year_id)
             pub_t = (a.get("publish_time") or "").strip()[:10] or bj_now().strftime("%Y-%m-%d")
+            raw_pdf = (a.get("pdf_url") or a.get("file_url") or "").strip()
+            nbr_pdf = (
+                raw_pdf if raw_pdf.startswith("http") else (f"{base}/{raw_pdf.lstrip('/')}" if raw_pdf else "")
+            )
             items.append(
                 {
                     "category": "cn_top",
@@ -1132,6 +1189,7 @@ def fetch_nbr_cn(limit=6):
                     "authors": authors,
                     "abstract": abstract,
                     "url": full_url,
+                    "pdf_url": nbr_pdf,
                     "doi": full_url,
                     "date": pub_t,
                 }
@@ -1167,9 +1225,11 @@ def fetch_jmsc_cn(limit=6):
         for url, title in picked:
             authors = "《管理科学学报》作者"
             abstract = ""
+            pdf_url = ""
             issue_label = f"《管理科学学报》{bj_now().year}年"
             try:
                 pg = http_get_text(url, timeout=11)
+                pdf_url = _extract_cn_pdf_url(pg, base)
                 au_list = re.findall(r'<meta[^>]+name="citation_author"[^>]+content="([^"]+)"', pg, re.I)
                 if au_list:
                     authors = " · ".join(clean_html_text(a) for a in au_list[:4])
@@ -1191,6 +1251,7 @@ def fetch_jmsc_cn(limit=6):
                     "authors": authors,
                     "abstract": abstract,
                     "url": url,
+                    "pdf_url": pdf_url,
                     "doi": url,
                     "date": bj_now().strftime("%Y-%m-%d"),
                 }
@@ -1313,10 +1374,52 @@ def pull_remote_subscribers():
         return [], {}, []
 
 
-def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic_cfg=None):
-    """去重、定制选题一级粗筛打分与保底入选（命中定制选题的文献优先排序并突破单刊上限）。"""
+def build_public_edition(edition_data):
+    """生成严格脱敏的公开版 JSON：剥离全部私密定制选题、选题关联理由与受私密选题引导的追问。
+    确保公共 JSON（docs/data/latest.json）与公开样报图绝不泄漏任何订阅者的私密选题信息。
+    """
+    pub = json.loads(json.dumps(edition_data or {}, ensure_ascii=False))
+    st = pub.get("stats")
+    if isinstance(st, dict):
+        st["active_topics"] = []
+        st["topic_matched"] = 0
+    for section in ("leads", "briefs"):
+        for item in pub.get(section) or []:
+            if not isinstance(item, dict):
+                continue
+            had_private_topic = bool([str(x).strip() for x in (item.get("matched_topics") or []) if str(x).strip()])
+            item["matched_topics"] = []
+            item["relevance_note"] = ""
+            if had_private_topic and "socratic_questions" in item:
+                # 曾受私密选题 core_question 引导的追问不得外泄至公共版面
+                item["socratic_questions"] = []
+    return pub
+
+
+def extract_anonymous_boost_terms(remote_topics):
+    """仅提取匿名检索词用于候选池留存加权，严禁把任何用户选题名/核心追问/筛选标尺送入共享大模型 Prompt。"""
+    terms = []
+    seen = set()
+    for t in remote_topics or []:
+        if not isinstance(t, dict):
+            continue
+        for term in t.get("include_terms") or []:
+            s = str(term or "").strip().lower()
+            if len(s) >= 2 and s not in seen:
+                seen.add(s)
+                terms.append(s)
+                if len(terms) >= 60:
+                    return terms
+    return terms
+
+
+def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic_cfg=None, anonymous_boost_terms=None):
+    """去重、定制选题一级粗筛打分与保底入选（命中定制选题的文献优先排序并突破单刊上限）。
+    支持 anonymous_boost_terms：在多用户模式 A 下仅做匿名候选留存加权，绝不暴露任何用户选题名给共享大模型。
+    """
     sent_set = set(sent_keys or [])
     active_topics = (topic_cfg or {}).get("topics") or []
+    anon_terms = [str(x).strip().lower() for x in (anonymous_boost_terms or []) if str(x).strip()]
 
     dedup = []
     local_seen = set()
@@ -1337,6 +1440,12 @@ def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic
             item_copy.setdefault("matched_topics", [])
             item_copy.setdefault("topic_score", 0.0)
             item_copy.setdefault("excluded_all", False)
+            if anon_terms:
+                hay = f"{item_copy.get('title') or ''} {item_copy.get('abstract') or ''}".lower()
+                anon_hits = sum(1 for term in anon_terms if term in hay)
+                if anon_hits > 0:
+                    item_copy["anon_boost_score"] = min(float(anon_hits), 5.0)
+        item_copy.setdefault("anon_boost_score", 0.0)
         dedup.append(item_copy)
 
     custom_issns = set((custom_issn_map or {}).keys())
@@ -1344,11 +1453,12 @@ def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic
     for it in dedup:
         by_cat.setdefault(it["category"], []).append(it)
     for cat in by_cat:
-        # 优先保留命中定制选题的高分文献，其次排除被全选题过滤的低优文献，再按自定义期刊/日期/摘要完整度倒序
+        # 优先保留命中定制选题的高分文献，其次匿名留存加权，再排除被全选题过滤的低优文献，最后按自定义期刊/日期/摘要完整度倒序
         by_cat[cat].sort(
             key=lambda x: (
                 x.get("topic_score", 0.0) > 0,
                 x.get("topic_score", 0.0),
+                x.get("anon_boost_score", 0.0),
                 not x.get("excluded_all", False),
                 (x.get("journal_issn") or "") in custom_issns,
                 x.get("date") or "",
@@ -1413,7 +1523,7 @@ def select_and_rank_candidates(all_items, sent_keys, custom_issn_map=None, topic
     return selected_pool
 
 
-def fetch_all_candidates(sent_keys, custom_issn_map=None, topic_cfg=None):
+def fetch_all_candidates(sent_keys, custom_issn_map=None, topic_cfg=None, anonymous_boost_terms=None):
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
         futs = []
         # 1) 英文 40 大经管顶刊分 5 组并发批量拉取 OpenAlex
@@ -1455,7 +1565,11 @@ def fetch_all_candidates(sent_keys, custom_issn_map=None, topic_cfg=None):
         all_items.extend(whitelist_items)
 
     return select_and_rank_candidates(
-        all_items, sent_keys, custom_issn_map=custom_issn_map, topic_cfg=topic_cfg
+        all_items,
+        sent_keys,
+        custom_issn_map=custom_issn_map,
+        topic_cfg=topic_cfg,
+        anonymous_boost_terms=anonymous_boost_terms,
     )
 
 
@@ -1771,6 +1885,10 @@ def sanitize_and_finalize(data, candidates, dt, issue_num, topic_cfg=None):
         if src_c:
             ld["journal_issn"] = src_c.get("journal_issn", "")
             ld["journal_name"] = src_c.get("journal", "")
+            if src_c.get("doi") and not ld.get("doi"):
+                ld["doi"] = src_c.get("doi", "")
+            if src_c.get("pdf_url") and not ld.get("pdf_url"):
+                ld["pdf_url"] = src_c.get("pdf_url", "")
         mt = normalize_matched_topics(ld)
         ld["matched_topics"] = mt
         ld["relevance_note"] = str(ld.get("relevance_note") or "").strip()[:120] if mt else ""
@@ -1923,8 +2041,13 @@ def sanitize_and_finalize(data, candidates, dt, issue_num, topic_cfg=None):
 def main():
     ap = argparse.ArgumentParser(description="抓取最新经管文献并调用大模型生成 newspaper_content.json")
     ap.add_argument("--dry-history", action="store_true", help="不更新 sent_history.json（用于测试）")
-    ap.add_argument("--force", action="store_true", help="忽略当日已发送记录，强制重新生成一期（用于手动补发）")
+    ap.add_argument("--force", action="store_true", help="忽略当日已发送记录，强制重新生成一期（仅手动显式开启）")
+    ap.add_argument("--sync-subscribers-only", action="store_true", help="仅同步云端订阅名单缓存，不抓文献也不调大模型（供失败重试模式使用）")
     args = ap.parse_args()
+
+    if args.sync_subscribers_only:
+        pull_remote_subscribers()
+        return
 
     base_url = (os.environ.get("LLM_BASE_URL") or "").strip() or "https://dashscope.aliyuncs.com/compatible-mode/v1"
     api_key = (os.environ.get("LLM_API_KEY") or "").strip()
@@ -1945,16 +2068,30 @@ def main():
 
     print(f"[1/3] 正在从 OpenAlex / NBER RSS / 中文顶刊官网抓取最新文献 ({dt.strftime('%Y-%m-%d')})...")
     topic_cfg = load_custom_topics()
-    _, custom_issn_map, remote_topics = pull_remote_subscribers()
-    if remote_topics:
-        topic_cfg = merge_topic_configs(topic_cfg, remote_topics, max_topics=MAX_SHARED_TOPIC_POOL)
-    if topic_cfg.get("topics"):
+    remote_subs, custom_issn_map, remote_topics = pull_remote_subscribers()
+    # 严格隐私隔离（P1-1）：多用户模式 A 下，严禁将任何订阅者的私密定制选题、core_question 或 screening_rubric
+    # 注入共享大模型 Prompt 或公共 JSON；仅做匿名关键词候选留存，逐人选题匹配在 send_briefing.py 隔离完成。
+    is_multi_user_mode = len(remote_subs) > 0
+    if is_multi_user_mode:
+        shared_prompt_topic_cfg = _empty_topics_config()
+        anon_boost = extract_anonymous_boost_terms(remote_topics)
         print(
-            f"      已加载定制选题配置：{len(topic_cfg['topics'])} 项"
-            f"（含云端共享池 {len(remote_topics)} 项；跨刊白名单：{'已启用' if topic_cfg.get('expand_whitelist') else '未启用/预留'}）"
+            f"      多用户隐私隔离已启用：{len(remote_subs)} 位活跃读者，"
+            f"共享大模型输入零用户选题泄漏（匿名留存词 {len(anon_boost)} 项）"
         )
+    else:
+        shared_prompt_topic_cfg = topic_cfg
+        anon_boost = []
+        if shared_prompt_topic_cfg.get("topics"):
+            print(
+                f"      已加载单人定制选题配置：{len(shared_prompt_topic_cfg['topics'])} 项"
+                f"（跨刊白名单：{'已启用' if shared_prompt_topic_cfg.get('expand_whitelist') else '未启用/预留'}）"
+            )
     candidates = fetch_all_candidates(
-        hist.get("sent_keys"), custom_issn_map=custom_issn_map, topic_cfg=topic_cfg
+        hist.get("sent_keys"),
+        custom_issn_map=custom_issn_map,
+        topic_cfg=shared_prompt_topic_cfg,
+        anonymous_boost_terms=anon_boost,
     )
     cat_counts = {}
     for c in candidates:
@@ -1970,13 +2107,16 @@ def main():
         raise SystemExit(10)
 
     print(f"[2/3] 正在调用大模型 ({model} @ {base_url}) 生成全经管四维精读与报版内容...")
-    sys_prompt, user_prompt = build_prompts(candidates, dt, issue_num, topic_cfg=topic_cfg)
+    sys_prompt, user_prompt = build_prompts(candidates, dt, issue_num, topic_cfg=shared_prompt_topic_cfg)
     raw_text = call_llm(base_url, api_key, model, sys_prompt, user_prompt)
     parsed = extract_json_object(raw_text)
-    final_data = sanitize_and_finalize(parsed, candidates, dt, issue_num, topic_cfg=topic_cfg)
+    final_data = sanitize_and_finalize(parsed, candidates, dt, issue_num, topic_cfg=shared_prompt_topic_cfg)
 
     with open(OUT_JSON, "w", encoding="utf-8") as fh:
         json.dump(final_data, fh, ensure_ascii=False, indent=2)
+    public_data = build_public_edition(final_data)
+    with open(OUT_PUBLIC_JSON, "w", encoding="utf-8") as fh:
+        json.dump(public_data, fh, ensure_ascii=False, indent=2)
 
     if not args.dry_history:
         used_urls = {x.get("url") for x in (final_data["leads"] + final_data["briefs"])}

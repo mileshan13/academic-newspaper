@@ -15,6 +15,8 @@ import random
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+import paper_figures
+
 FONT_SEARCH_DIRS = [
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts"),
     "C:/Windows/Fonts",
@@ -445,6 +447,42 @@ def img_to_data_uri(img_path, max_w=560, quality=62, fallback_kind="hero"):
     return f"data:{mime};base64,{b64}"
 
 
+def chart_img_to_data_uri(img_path, max_w=540, quality=62):
+    """将已完成轻度融纸处理的论文数据分析图编码为轻量 WebP/JPEG Data URI（保留曲线色彩与坐标清晰度）。"""
+    if not img_path or not os.path.exists(img_path):
+        return ""
+    im = Image.open(img_path).convert("RGB")
+    if im.width > max_w:
+        nh = max(1, int(round(im.height * (max_w / im.width))))
+        im = im.resize((max_w, nh), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    try:
+        im.save(buf, format="WEBP", quality=quality, method=6)
+        mime = "image/webp"
+    except Exception:
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", quality=quality, optimize=True)
+        mime = "image/jpeg"
+    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+    return f"data:{mime};base64,{b64}"
+
+
+def _fig_source_label(src_kind):
+    return {
+        "pdf_extract": "论文原图",
+        "doi_page": "DOI原图",
+        "preprint_extract": "预印本原图",
+    }.get(src_kind or "", "论文原图")
+
+
+def _resolve_lead_fig_path(ld, base_dir):
+    raw = (ld.get("figure_path") or "").strip()
+    if not raw:
+        return ""
+    full = raw if os.path.isabs(raw) else os.path.join(base_dir, raw)
+    return full if os.path.exists(full) else ""
+
+
 def draw_vintage_chart(draw, x0, y0, x1, y1, chart):
     """复古铜版/木刻质感横向条形图：米黄底 + 双细框 + 斜纹影线柱体 + 朱红高亮最高项。"""
     w = x1 - x0
@@ -552,12 +590,19 @@ def build_runs_height(draw, runs, max_w):
             y += len(lines) * (f_body.size + 10) + gap
         elif kind == "rule":
             y += item[1]
+        elif kind == "fig":
+            _, _, fig_h, caption, gap = item
+            y += fig_h
+            if caption:
+                f_cap = F(FONT_FANG, 19)
+                y += 6 + len(wrap_text(draw, caption, f_cap, max_w - 4)) * 24 + 4
+            y += gap
         elif kind == "space":
             y += item[1]
     return y
 
 
-def render_runs(draw, x, y_start, runs, max_w):
+def render_runs(draw, x, y_start, runs, max_w, canvas=None):
     y = y_start
     for item in runs:
         kind = item[0]
@@ -601,9 +646,58 @@ def render_runs(draw, x, y_start, runs, max_w):
             else:
                 draw.line([(x, ry), (x + max_w, ry)], fill=LINE_LT, width=1)
             y += h_gap
+        elif kind == "fig":
+            _, fig_path, fig_h, caption, gap = item
+            fx0, fy0, fx1, fy1 = x, y, x + max_w, y + fig_h
+            draw.rectangle([fx0, fy0, fx1, fy1], fill=(242, 234, 210), outline=LINE, width=2)
+            draw.rectangle([fx0 + 3, fy0 + 3, fx1 - 3, fy1 - 3], outline=LINE_LT, width=1)
+            if canvas is not None and fig_path and os.path.exists(fig_path):
+                try:
+                    fim = Image.open(fig_path).convert("RGB")
+                    inner_w_f = max(1, max_w - 10)
+                    inner_h_f = max(1, fig_h - 10)
+                    # 等比完整缩放（绝不裁切坐标轴和图例）
+                    scale = min(inner_w_f / fim.width, inner_h_f / fim.height)
+                    nw = max(1, int(round(fim.width * scale)))
+                    nh = max(1, int(round(fim.height * scale)))
+                    fim = fim.resize((nw, nh), Image.Resampling.LANCZOS)
+                    px = fx0 + 5 + (inner_w_f - nw) // 2
+                    py = fy0 + 5 + (inner_h_f - nh) // 2
+                    canvas.paste(fim, (px, py))
+                except Exception:
+                    pass
+            y = fy1
+            if caption:
+                f_cap = F(FONT_FANG, 19)
+                y += 6
+                for ln in wrap_text(draw, caption, f_cap, max_w - 4):
+                    lw, _ = measure_text(draw, ln, f_cap)
+                    draw.text((x + (max_w - lw) / 2, y), ln, font=f_cap, fill=GRAY)
+                    y += 24
+                y += 4
+            y += gap
         elif kind == "space":
             y += item[1]
     return y
+
+
+def sanitize_public_edition(C):
+    """生成严格脱敏的公开版报刊对象：清除全部私密定制选题、关联理由与受私密选题引导的追问。"""
+    pub = json.loads(json.dumps(C or {}, ensure_ascii=False))
+    st = pub.get("stats")
+    if isinstance(st, dict):
+        st["active_topics"] = []
+        st["topic_matched"] = 0
+    for section in ("leads", "briefs"):
+        for item in pub.get(section) or []:
+            if not isinstance(item, dict):
+                continue
+            had_topic = bool([str(x).strip() for x in (item.get("matched_topics") or []) if str(x).strip()])
+            item["matched_topics"] = []
+            item["relevance_note"] = ""
+            if had_topic and "socratic_questions" in item:
+                item["socratic_questions"] = []
+    return pub
 
 
 def collect_topic_matched_papers(C):
@@ -711,6 +805,7 @@ def build_newspaper_png(C, out_png, base_dir, max_bytes=450_000):
     # ---- 组装右栏：【重点精读】（全经管均衡 3 篇）+ 【本期方法与主题索引】----
     right_runs = [("head", "重点精读 · 深度拆解", F(FONT_HEI, 32), INK)]
     leads = C.get("leads", [])
+    png_lead_fig_inserted = False
     for idx, ld in enumerate(leads):
         cat = ld.get("category", "")
         t_zh = ld.get("title_zh") or ld.get("title", "")
@@ -721,6 +816,17 @@ def build_newspaper_png(C, out_png, base_dir, max_bytes=450_000):
             right_runs.append(("para", t_en, F(FONT_SERIF, 21), GRAY, 4))
         meta = f"{ld.get('authors') or ld.get('author', '')} ｜ {ld.get('source', '')}"
         right_runs.append(("para", meta, F(FONT_FANG, 22), GRAY, 8))
+
+        # 头版 PNG 仅在首篇具有真实可提取论文原图的精读中插入 1 张原图，兼顾清晰度与 520 KB 附件上限
+        if not png_lead_fig_inserted:
+            fig_path = _resolve_lead_fig_path(ld, base_dir)
+            if fig_path:
+                fig_h = min(int(round(w_right * 0.49)), 265)
+                src_tag = _fig_source_label(ld.get("figure_source"))
+                raw_cap = (ld.get("figure_caption") or "论文原始数据分析图").strip()
+                cap_txt = f"〔{src_tag}〕{raw_cap}"
+                right_runs.append(("fig", fig_path, fig_h, cap_txt, 10))
+                png_lead_fig_inserted = True
 
         q = ld.get("question", "")
         m = ld.get("method", "")
@@ -958,7 +1064,7 @@ def build_newspaper_png(C, out_png, base_dir, max_bytes=450_000):
     mid_end_y = render_runs(d, CX, cols_y + used_hero + 18, mid_runs, w_mid)
     chart_y0 = max(mid_end_y + 12, cols_bottom - chart_h - 14)
     draw_vintage_chart(d, CX, chart_y0, CX + w_mid, chart_y0 + chart_h, C.get("chart", {}))
-    render_runs(d, RX, cols_y, right_runs, w_right)
+    render_runs(d, RX, cols_y, right_runs, w_right, canvas=img)
 
     # ---- 底栏四格（文武双线 + 动态高度）----
     hline(fy - 16, MX0, MX1, 3, LINE)
@@ -1111,6 +1217,19 @@ def build_html_edition(C, out_html, base_dir):
         f_html = f"<dt>核心发现</dt><dd>{esc(fnd_val)}</dd>" if fnd_val else ""
         imp_html = f"<dt>边际启示</dt><dd>{esc(ld['implication'])}</dd>" if ld.get("implication") else ""
         en_html = f"<div class='en-title'>{esc(t_en)}</div>" if t_en else ""
+        fig_path = _resolve_lead_fig_path(ld, base_dir)
+        if fig_path:
+            fig_uri = chart_img_to_data_uri(fig_path, max_w=520, quality=60)
+            fig_tag = _fig_source_label(ld.get("figure_source"))
+            fig_cap = (ld.get("figure_caption") or "论文核心数据分析图").strip()
+            fig_html = (
+                f"<figure class='lead-fig-box'>"
+                f"<img src='{fig_uri}' alt='{esc(fig_cap)}'>"
+                f"<figcaption class='lead-fig-cap'><span class='fig-src-tag'>{esc(fig_tag)}</span>{esc(fig_cap)}</figcaption>"
+                f"</figure>"
+            )
+        else:
+            fig_html = ""
         leads_html.append(
             f"<article class='lead-card'>"
             f"<div class='lead-top'><span class='cat-badge'>{esc(cat)}</span>{link_btn}</div>"
@@ -1119,6 +1238,7 @@ def build_html_edition(C, out_html, base_dir):
             f"{en_html}"
             f"<div class='meta'>{esc(ld.get('authors') or ld.get('author', ''))} ｜ {esc(ld.get('source', ''))}</div>"
             f"{rel_html}"
+            f"{fig_html}"
             f"<dl class='lead-dl'>{q_html}{m_html}{f_html}{imp_html}</dl>"
             f"{socratic_html}"
             f"<div class='kws'>{kw_html}</div>"
@@ -1325,6 +1445,10 @@ def build_html_edition(C, out_html, base_dir):
   .lead-dl dd {{ margin: 1px 0 4px 0; color: var(--ink-mid); }}
   .kws {{ margin-top: 10px; padding-top: 8px; border-top: 1px dotted var(--rule-lt); display: flex; flex-wrap: wrap; gap: 6px; }}
   .kw {{ font-size: 12px; color: var(--red); background: rgba(162,46,36,.08); padding: 1px 7px; }}
+  .lead-fig-box {{ margin: 8px 0 10px; padding: 6px; border: 1px solid var(--rule); background: #f2ead2; text-align: center; }}
+  .lead-fig-box img {{ width: 100%; height: auto; display: block; border: 1px solid var(--rule-lt); }}
+  .lead-fig-cap {{ font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.45; font-family: "FangSong", "STFangsong", serif; }}
+  .fig-src-tag {{ display: inline-block; margin-right: 5px; padding: 0 5px; font-size: 11px; color: #faf2dc; background: var(--rule); font-family: "SimHei", sans-serif; }}
   .topic-badges {{ display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 5px; }}
   .topic-badge {{ font-size: 11.5px; color: #faf2dc; background: var(--red); padding: 1px 7px; font-weight: 700; letter-spacing: .3px; }}
   .rel-note {{ font-size: 12.8px; color: var(--ink-mid); background: rgba(162,46,36,.07); border-left: 3px solid var(--red); padding: 5px 9px; margin: 5px 0 7px; line-height: 1.55; }}
@@ -1542,6 +1666,9 @@ def build_email_text(C, out_txt):
             lines.append(f"   核心发现：{ld.get('finding') or ld.get('abstract')}")
         if ld.get("implication"):
             lines.append(f"   边际启示：{ld['implication']}")
+        if (ld.get("figure_caption") or "").strip():
+            src_tag = _fig_source_label(ld.get("figure_source"))
+            lines.append(f"   核心配图：[{src_tag}] {ld['figure_caption'].strip()}（详见 HTML 版内联图）")
         socratic_qs = [str(q).strip() for q in (ld.get("socratic_questions") or []) if str(q).strip()][:2]
         if socratic_qs:
             lines.append("   苏格拉底追问：")
@@ -1645,9 +1772,9 @@ def export_inline_assets(C, base_dir):
     return hero_out, chart_out
 
 
-def build_gmail_html(C, out_gmail_html):
+def build_gmail_html(C, out_gmail_html, base_dir=None):
     """生成 100% 兼容 Gmail（桌面端+移动端）的原生 MIME HTML 邮件正文：
-    纯 table 布局 + 全行内 CSS + CID 内联插画（cid:hero_illus / cid:topic_chart），
+    纯 table 布局 + 全行内 CSS + CID 内联插画（cid:hero_illus / cid:topic_chart / cid:lead_fig_1..3），
     无需外部图床、无 JS、不依赖 <style> 块，打开邮件即见图文并茂老报纸版。
     """
     esc = html.escape
@@ -1655,6 +1782,7 @@ def build_gmail_html(C, out_gmail_html):
     briefs = C.get("briefs", [])
     st = C.get("stats", {})
     hero_caption = C.get("hero_caption", "图：本期头版核心学术议题意象（AI 复古铜版画）")
+    asset_base = base_dir or os.path.dirname(os.path.abspath(out_gmail_html))
 
     font_serif = "'Songti SC','STSong','SimSun',Georgia,serif"
     font_head = "'STZhongsong','SimHei','PingFang SC',Georgia,serif"
@@ -1735,7 +1863,7 @@ def build_gmail_html(C, out_gmail_html):
 
     # ---- 重点精读卡片 ----
     lead_rows = []
-    for ld in leads:
+    for idx_ld, ld in enumerate(leads, 1):
         cat = ld.get("category", "")
         t_zh = ld.get("title_zh") or ld.get("title", "")
         t_en = ld.get("title_en", "")
@@ -1795,8 +1923,28 @@ def build_gmail_html(C, out_gmail_html):
                 f"<table width='100%' cellpadding='0' cellspacing='0' border='0'>{sq_rows}</table>"
                 f"</td></tr></table>"
             )
+            if mt_list:
+                socratic_box = f"<!-- topic-socratic:{esc('|'.join(mt_list))} -->{socratic_box}<!-- /topic-socratic -->"
         else:
             socratic_box = ""
+        fig_path = _resolve_lead_fig_path(ld, asset_base)
+        if fig_path:
+            fig_cid = f"lead_fig_{idx_ld}"
+            fig_tag = _fig_source_label(ld.get("figure_source"))
+            fig_cap = (ld.get("figure_caption") or "论文核心数据分析图").strip()
+            fig_table = (
+                f"<table width='100%' cellpadding='0' cellspacing='0' border='0' "
+                f"style='margin:8px 0 10px 0;background-color:#f2ead2;border:1px solid #4a3d2a;border-collapse:collapse;'>"
+                f"<tr><td align='center' style='padding:7px 7px 6px 7px;'>"
+                f"<img src='cid:{fig_cid}' alt='{esc(fig_cap)}' width='580' "
+                f"style='display:block;width:100%;max-width:580px;height:auto;border:1px solid #c0b08d;'>"
+                f"<div style='font-size:11.5px;line-height:1.5;color:#75654b;margin-top:5px;font-family:{font_serif};'>"
+                f"<span style='display:inline-block;padding:0 5px;margin-right:5px;font-size:10.5px;color:#faf2dc;background-color:#4a3d2a;'>{esc(fig_tag)}</span>"
+                f"{esc(fig_cap)}</div>"
+                f"</td></tr></table>"
+            )
+        else:
+            fig_table = ""
         lead_rows.append(
             f"<table width='100%' cellpadding='0' cellspacing='0' border='0' "
             f"style='margin-bottom:14px;background-color:#f6efdc;border:1px solid #c5b48e;border-top:3px solid #4a3d2a;'>"
@@ -1812,6 +1960,7 @@ def build_gmail_html(C, out_gmail_html):
             f"<div style='font-size:12.5px;color:#75654b;padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed #c0b08d;'>"
             f"{esc(ld.get('authors') or ld.get('author', ''))} ｜ {esc(ld.get('source', ''))}</div>"
             f"{rel_box}"
+            f"{fig_table}"
             f"{''.join(items_html)}"
             f"{socratic_box}"
             f"<div style='margin-top:8px;padding-top:6px;border-top:1px dotted #c5b48e;'>{kw_spans}</div>"
@@ -2047,20 +2196,38 @@ def main():
     out_txt = resolve("out_txt", "email_today.txt")
     out_gmail_html = resolve("out_gmail_html", "email_gmail.html")
 
+    # 严格学术严谨模式：仅从公开 PDF / 同名公开预印本提取论文真实原始数据分析图，严禁重绘或臆造
+    lead_figs = paper_figures.ensure_lead_figures(C, base, fetch_pdf=True)
+    with open(os.path.join(base, "newspaper_content.json"), "w", encoding="utf-8") as fh:
+        json.dump(C, fh, ensure_ascii=False, indent=2)
+
+    # 严格公开脱敏产物（P1-1）：供官网 docs/data/latest.json 与 docs/assets/newspaper_sample.png 使用，
+    # 确保任何个人定制选题、关联理由与定向追问绝不进入公开仓库或样报图
+    pub_C = sanitize_public_edition(C)
+    out_pub_json = os.path.join(base, "newspaper_public.json")
+    out_pub_png = os.path.join(base, "newspaper_public.png")
+    with open(out_pub_json, "w", encoding="utf-8") as fh:
+        json.dump(pub_C, fh, ensure_ascii=False, indent=2)
+
     html_sz = build_html_edition(C, out_html, base)
-    gmail_html_sz = build_gmail_html(C, out_gmail_html)
+    gmail_html_sz = build_gmail_html(C, out_gmail_html, base_dir=base)
     txt_sz = build_email_text(C, out_txt)
     hero_inline, chart_inline = export_inline_assets(C, base)
     # 留出余量，确保 PNG + HTML <= 520 KB（532,480 bytes；以 518,000 bytes 为目标严格留足余量）
     png_budget = max(518_000 - html_sz, 180_000)
     png_sz, dims = build_newspaper_png(C, out_png, base, max_bytes=png_budget)
+    pub_png_sz, _ = build_newspaper_png(pub_C, out_pub_png, base, max_bytes=png_budget)
 
     total_att = png_sz + html_sz
     print(f"PNG       : {out_png} ({png_sz:,} bytes, {dims[0]}x{dims[1]})")
+    print(f"PNG(pub)  : {out_pub_png} ({pub_png_sz:,} bytes)")
+    print(f"JSON(pub) : {out_pub_json}")
     print(f"HTML(off) : {out_html} ({html_sz:,} bytes)")
     print(f"HTML(mail): {out_gmail_html} ({gmail_html_sz:,} bytes)")
     print(f"CID HERO  : {hero_inline} ({os.path.getsize(hero_inline):,} bytes)")
     print(f"CID CHART : {chart_inline} ({os.path.getsize(chart_inline):,} bytes)")
+    for idx_f, fpath, fsrc, _ in lead_figs:
+        print(f"CID LEAD{idx_f} : {fpath} ({os.path.getsize(fpath):,} bytes, source={fsrc})")
     print(f"TXT       : {out_txt} ({txt_sz:,} bytes)")
     print(f"TOTAL ATTACHMENTS (PNG+HTML): {total_att:,} bytes / 532,480 bytes (520 KB) limit")
     if total_att > 520 * 1024:

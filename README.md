@@ -38,11 +38,11 @@
   - 发信时 `personalize_html_for_subscriber()` 按每位订阅者的 `role`、`track_packs`、`custom_journals`、`custom_topics` 逐封定制身份导读语与专属置顶红标，不同订阅者之间严格隔离互不串台。
 - **双发信通道（Gmail SMTP_SSL + Resend 免费层）**：
   - `send_briefing.py --provider auto | gmail | resend`（默认 `auto`）：配置 `RESEND_API_KEY` 与 `RESEND_FROM` 后自动优先走 Resend HTTP API（纯 Python 标准库，零新增三方依赖，附带 CID 内联图 + PNG/HTML 附件），未配置则沿用 Gmail SMTP_SSL。
-- **一源四出复古多模态引擎**（`newspaper_gen.py`）：
-  1. 泛黄新闻纸摄影质感头版 PNG（跨平台字体适配 + 中文避头点 + 4 套 1930s 复古铜版主题画库自动匹配融纸 + 矢量铜版柱状图）；
-  2. 单文件离线可筛选交互 HTML 全量版（PNG + HTML 严格控制在 ≤ 520 KB）；
-  3. 100% 兼容 **高校 `.edu.cn` / QQ / 163 / Outlook / Apple Mail / Gmail** 的原生 MIME HTML 图文邮件正文；
-  4. 精排纯文本回退正文。
+- **一源四出复古多模态引擎 + 论文原图提取引擎**（`newspaper_gen.py` + `paper_figures.py`）：
+  1. 泛黄新闻纸摄影质感头版 PNG（跨平台字体适配 + 中文避头点 + 4 套 1930s 复古铜版主题画库融纸 + 矢量铜版柱状图 + 首篇有公开原图精读的真实论文数据图）；
+  2. **论文原始数据分析图提取（严格学术严谨 · 严禁重绘或臆造）**：按三路公开合法来源顺序提取原文真实 `Figure / 图` 矢量或位图插图——① 公开 PDF（OpenAlex OA `best_oa_location` / `locations`、arXiv、NBER、中文顶刊公开 PDF）；② **DOI 期刊原文落地页公开展示的 Figures / 图文摘要**（礼貌访问，遇 403/人机验证立即跳过，严格过滤封面/Logo/表格）；③ 按「精确标题 + 作者姓氏」匹配的 OpenAlex 同篇公开预印本 PDF；提取后仅做「轻度融纸复古风」（仅暖化白底、完整保留红蓝曲线与原始坐标刻度，绝不改动任何数据）；三路均无真实原图时保持干净纯文字精读，绝不代画；
+  3. 单文件离线可筛选交互 HTML 全量版（PNG + HTML 严格控制在 ≤ 520 KB）；
+  4. 100% 兼容 **高校 `.edu.cn` / QQ / 163 / Outlook / Apple Mail / Gmail** 的原生 MIME HTML 图文邮件正文及精排纯文本回退。
 
 > ⚠️ **部署状态如实说明**：
 > - 静态门户与每日样报自动同步已运行于 GitHub Pages（`docs/index.html` 中 `API_CONFIG` 当前留空，自动运行于「前端完整交互演示模式」）；

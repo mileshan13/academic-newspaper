@@ -1031,7 +1031,7 @@ class TestUniversityV25PromotionUpgrade(unittest.TestCase):
         self.assertEqual(res["id"], "email_mock_001")
         self.assertEqual(captured["url"], "https://api.resend.com/emails")
         self.assertEqual(captured["auth"], "Bearer re_secret_mock")
-        self.assertEqual(captured["ua"], "AcademicNewspaper/2.5")
+        self.assertEqual(captured["ua"], sb.USER_AGENT)
         self.assertEqual(captured["body"]["to"], ["student@pku.edu.cn"])
 
 

@@ -6,10 +6,15 @@ active_subscribers.json
 recipients.json
 topics.json
 newspaper_today.png
+newspaper_public.png
+newspaper_public.json
 briefing_today.html
 email_gmail.html
 email_today.txt
 hero_inline.jpg
 chart_inline.png
+lead_fig_*.jpg
+lead_fig_*.png
 newspaper_content.json
+.briefing_pipeline.lock
 *.log

@@ -28,8 +28,10 @@
 
 | 名称 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| `ADMIN_API_TOKEN` | Secret | **必填** | 32 位以上随机长密钥，供 GitHub Actions 鉴权拉取订阅名单（须与 GitHub Secret `SUBSCRIBER_API_TOKEN` 一致） |
-| `GITHUB_PAT` | Secret | **必填** | 仅限 `academic-newspaper` 仓库、权限为 `Actions: Read and write` 的 GitHub Fine-Grained PAT，用于每天 07:58 触发 `workflow_dispatch` |
+| `ADMIN_API_TOKEN` | Secret | **必填** | 32 位以上随机长密钥，供 GitHub Actions 鉴权拉取订阅名单、分布式互斥锁与投递账本（须与 GitHub Secret `SUBSCRIBER_API_TOKEN` 一致） |
+| `GITHUB_PAT` | Secret | **必填** | 仅限 `academic-newspaper` 仓库、权限为 `Actions: Read and write` 的 GitHub Fine-Grained PAT，用于每天 07:58 触发 `workflow_dispatch`（自动传 `force_regenerate=false`，禁止自动覆盖重发） |
+| `RESEND_API_KEY` | Secret | **必填（验证发信）** | 用于发送订阅 / 偏好变更 / 退订的**邮箱所有权一次性验证链接与 6 位验证码**（未配置时 fail-closed 拒绝未验证写入，防止冒用他人邮箱） |
+| `RESEND_FROM` | Var/Secret | **必填（验证发信）** | 已在 Resend 验证域名的发件地址，如 `学术快报 <briefing@yourdomain.com>` |
 | `GITHUB_REPO` | Var | 已有默认 | 默认 `mileshan13/academic-newspaper`（Fork 仓库请改为你的 `owner/repo`） |
 | `GITHUB_WORKFLOW` | Var | 已有默认 | 默认 `daily_briefing.yml` |
 | `ALLOWED_ORIGIN` | Var | 已有默认 | 默认 `*`，上线后建议收紧为你的门户域名（如 `https://mileshan13.github.io`） |
@@ -47,6 +49,7 @@
 const API_CONFIG = {
   subscribeUrl: "https://academic-newspaper-api.<your-subdomain>.workers.dev/api/subscribe",
   unsubscribeUrl: "https://academic-newspaper-api.<your-subdomain>.workers.dev/api/unsubscribe",
+  verifyUrl: "https://academic-newspaper-api.<your-subdomain>.workers.dev/api/verify",
   refineTopicUrl: "https://academic-newspaper-api.<your-subdomain>.workers.dev/api/topic-refine", // 可选，留空则纯前端规则生成
 };
 ```

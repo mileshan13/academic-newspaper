@@ -1769,30 +1769,64 @@
             </div>
 
             <button type="submit" class="submit-btn" id="submitBtn">
-              <span>免费订阅每日早报</span>
+              <span>发送邮箱确认码并订阅 / 更新偏好</span>
               <span aria-hidden="true">→</span>
             </button>
             <div class="error-msg" id="errorMsg" role="alert"></div>
 
             <div class="trust-strip">
               <span>永久免费，绝无广告</span>
-              <span>每天 08:00 前准时 1 封</span>
-              <span>邮箱与选题严格隔离，随时一键退订</span>
+              <span>邮箱所有权一次性验证，防冒用篡改</span>
+              <span>邮箱与选题严格隔离，随时验证退订</span>
             </div>
           </form>
+
+          <!-- 邮箱所有权二次确认面板（订阅 & 偏好变更共用，15 分钟单次有效） -->
+          <div class="success-panel" id="verifyPanel">
+            <div class="success-head">
+              <div class="success-seal"><span>邮箱</span><span>核验</span></div>
+              <div>
+                <h3 id="verifyPanelTitle">请完成邮箱所有权验证</h3>
+                <p id="verifyPanelSub">已向您的邮箱发送一次性确认链接与 6 位验证码（15 分钟内单次有效）</p>
+              </div>
+            </div>
+            <div class="receipt-box" id="verifyHintBox"></div>
+            <div class="demo-note" id="verifyDemoBox" style="display:none;"></div>
+            <form id="verifyCodeForm" novalidate style="margin-bottom:10px;">
+              <div class="input-row" style="margin-bottom:8px;">
+                <input
+                  type="text"
+                  id="verifyCodeInput"
+                  class="email-input"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="请输入 6 位一次性数字验证码"
+                  autocomplete="one-time-code"
+                  style="letter-spacing:0.2em;font-weight:600;"
+                  required
+                >
+                <button type="submit" class="wiz-btn-primary" id="verifyConfirmBtn" style="white-space:nowrap;padding:0 18px;">确认生效</button>
+              </div>
+              <div class="error-msg" id="verifyErrMsg" role="alert"></div>
+            </form>
+            <div class="success-actions">
+              <button type="button" class="btn-outline" id="verifyResendBtn">重新发送验证码</button>
+              <button type="button" class="btn-outline" id="verifyBackBtn">← 返回修改邮箱或偏好</button>
+            </div>
+          </div>
 
           <!-- 订阅成功回执 -->
           <div class="success-panel" id="successPanel">
             <div class="success-head">
-              <div class="success-seal"><span>订阅</span><span>成功</span></div>
+              <div class="success-seal"><span>核验</span><span>生效</span></div>
               <div>
-                <h3>欢迎成为《学术快报》高校经管读者！</h3>
-                <p>✓ 已为您登记偏好，明早 08:00 前准时送达</p>
+                <h3 id="successTitle">欢迎成为《学术快报》高校经管读者！</h3>
+                <p id="successSub">✓ 邮箱所有权验证通过，明早 08:00 前准时送达</p>
               </div>
             </div>
             <div class="receipt-box" id="receiptDetail"></div>
             <div class="demo-note" id="demoNotice" style="display:none;">
-              当前为<strong>前端完整交互演示模式</strong>（<code>API_CONFIG.subscribeUrl</code> 尚未接入线上 Worker）。您的身份、方向包与苏格拉底选题画像已暂存于本地浏览器便于完整体验；部署 Cloudflare Worker 并回填地址后，提交将真实入库并每日推送。
+              当前为<strong>前端完整交互演示模式</strong>（<code>API_CONFIG.subscribeUrl</code> 尚未接入线上 Worker）。上述邮箱验证与本地入库均为浏览器内模拟，绝未发送真实邮件；部署 Cloudflare Worker 并配置发信凭据后将真实发送所有权确认信。
             </div>
             <div class="success-actions">
               <a class="btn-outline" href="#sample-edition">先浏览今日样报 ↓</a>
@@ -1975,17 +2009,24 @@
   </div>
 </div>
 
-<!-- 弹窗 2：极简一键退订 -->
+<!-- 弹窗 2：邮箱所有权验证退订（两步闭环，防恶意退订他人） -->
 <div class="modal-backdrop" id="unsubModal" role="dialog" aria-modal="true" aria-label="管理或取消订阅">
   <div class="modal-box">
     <button type="button" class="modal-close" data-close="unsubModal" aria-label="关闭">&times;</button>
-    <h3>取消订阅《学术快报》</h3>
-    <p class="sub">输入您之前订阅时填写的邮箱，点一下按钮即可立即停止接收，后续随时欢迎重新订阅。</p>
+    <h3>安全取消订阅《学术快报》</h3>
+    <p class="sub">为防止他人恶意替您退订，提交邮箱后我们会向该邮箱发送一次性退订确认链接与 6 位验证码（15 分钟内单次有效）。您也可以直接点击每期早报底部的专属退订链接。</p>
     <form id="unsubForm" novalidate>
-      <input type="email" id="unsubInput" class="email-input" style="width:100%;margin-bottom:12px;" placeholder="请输入需要退订的邮箱" required>
-      <button type="submit" class="submit-btn" style="height:46px;font-size:15px;">确认立即退订</button>
-      <div class="error-msg" id="unsubMsg"></div>
+      <input type="email" id="unsubInput" class="email-input" style="width:100%;margin-bottom:10px;" placeholder="请输入需要退订的邮箱" required>
+      <button type="submit" class="submit-btn" id="unsubSendBtn" style="height:44px;font-size:14.5px;">发送退订验证码</button>
     </form>
+    <form id="unsubVerifyForm" novalidate style="display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-light);">
+      <div class="demo-note" id="unsubDemoHint" style="display:none;margin-bottom:8px;"></div>
+      <div class="input-row">
+        <input type="text" id="unsubCodeInput" class="email-input" inputmode="numeric" maxlength="6" placeholder="输入 6 位退订验证码" style="height:44px;letter-spacing:0.2em;font-weight:600;" required>
+        <button type="submit" class="wiz-btn-primary" id="unsubConfirmBtn" style="white-space:nowrap;padding:0 16px;">确认退订</button>
+      </div>
+    </form>
+    <div class="error-msg" id="unsubMsg" role="alert"></div>
   </div>
 </div>
 
@@ -2023,6 +2064,7 @@
 const API_CONFIG = {
   subscribeUrl: "",   // 例如: "https://academic-newspaper-api.<your-subdomain>.workers.dev/api/subscribe"
   unsubscribeUrl: "", // 例如: "https://academic-newspaper-api.<your-subdomain>.workers.dev/api/unsubscribe"
+  verifyUrl: "",      // 例如: "https://academic-newspaper-api.<your-subdomain>.workers.dev/api/verify"
   refineTopicUrl: "", // 可选: "https://academic-newspaper-api.<your-subdomain>.workers.dev/api/topic-refine"
 };
 
@@ -3249,12 +3291,80 @@ document.getElementById("wizNextBtn").addEventListener("click", () => {
   finalizeAndSaveWizardTopic();
 });
 
-// 订阅提交
+// 订阅 / 偏好变更提交（两步邮箱所有权验证闭环，绝不未验证直接生效）
 const subForm = document.getElementById("subForm");
 const submitBtn = document.getElementById("submitBtn");
+const verifyPanel = document.getElementById("verifyPanel");
+const verifyHintBox = document.getElementById("verifyHintBox");
+const verifyDemoBox = document.getElementById("verifyDemoBox");
+const verifyCodeForm = document.getElementById("verifyCodeForm");
+const verifyCodeInput = document.getElementById("verifyCodeInput");
+const verifyConfirmBtn = document.getElementById("verifyConfirmBtn");
+const verifyErrMsg = document.getElementById("verifyErrMsg");
+const verifyResendBtn = document.getElementById("verifyResendBtn");
+const verifyBackBtn = document.getElementById("verifyBackBtn");
 const successPanel = document.getElementById("successPanel");
 const receiptDetail = document.getElementById("receiptDetail");
 const demoNotice = document.getElementById("demoNotice");
+
+let pendingSubState = null; // { payload, action, isDemo, demoCode, expiresAt, used }
+let resendCooldownTimer = null;
+
+function resolveVerifyEndpoint(baseUrl) {
+  if (API_CONFIG.verifyUrl) return API_CONFIG.verifyUrl;
+  if (!baseUrl) return "";
+  try {
+    return new URL(baseUrl).origin + "/api/verify";
+  } catch {
+    return "";
+  }
+}
+
+function startResendCooldown(sec = 60) {
+  clearInterval(resendCooldownTimer);
+  let left = sec;
+  verifyResendBtn.disabled = true;
+  verifyResendBtn.textContent = `重新发送 (${left}s)`;
+  resendCooldownTimer = setInterval(() => {
+    left -= 1;
+    if (left <= 0) {
+      clearInterval(resendCooldownTimer);
+      verifyResendBtn.disabled = false;
+      verifyResendBtn.textContent = "重新发送验证码";
+    } else {
+      verifyResendBtn.textContent = `重新发送 (${left}s)`;
+    }
+  }, 1000);
+}
+
+async function initiateSubscribeChallenge(payload) {
+  if (API_CONFIG.subscribeUrl) {
+    const resp = await fetch(API_CONFIG.subscribeUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const res = await resp.json().catch(() => ({}));
+    if (!resp.ok) throw new Error(res.message || "提交失败，请稍后重试。");
+    return {
+      isDemo: false,
+      action: res.action || "subscribe",
+      message: res.message || "已向您的邮箱发送一次性确认链接与 6 位验证码（15 分钟内有效）。",
+      expiresAt: Date.now() + Number(res.expires_in || 900) * 1000,
+    };
+  }
+  await new Promise(r => setTimeout(r, 320));
+  const demoCode = String(Math.floor(100000 + Math.random() * 900000));
+  const saved = JSON.parse(localStorage.getItem("academic_demo_subs") || "[]");
+  const exists = saved.some(x => (typeof x === "string" ? x : x.email) === payload.email.toLowerCase());
+  return {
+    isDemo: true,
+    action: exists ? "update" : "subscribe",
+    demoCode,
+    message: "（前端演示模式）已生成本地模拟 6 位一次性验证码，验证通过前不会写入任何订阅状态。",
+    expiresAt: Date.now() + 900 * 1000,
+  };
+}
 
 subForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -3278,7 +3388,7 @@ subForm.addEventListener("submit", async (e) => {
 
   errorMsg.classList.remove("show");
   submitBtn.disabled = true;
-  submitBtn.innerHTML = "<span>正在为您登记订阅…</span>";
+  submitBtn.innerHTML = "<span>正在发送邮箱确认码…</span>";
 
   const payload = {
     email,
@@ -3290,53 +3400,148 @@ subForm.addEventListener("submit", async (e) => {
   };
 
   try {
-    let isDemo = false;
-    if (API_CONFIG.subscribeUrl) {
-      const resp = await fetch(API_CONFIG.subscribeUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const res = await resp.json().catch(() => ({}));
-      if (!resp.ok) throw new Error(res.message || "提交失败，请稍后重试。");
+    const ch = await initiateSubscribeChallenge(payload);
+    pendingSubState = {
+      payload,
+      action: ch.action,
+      isDemo: ch.isDemo,
+      demoCode: ch.demoCode || "",
+      expiresAt: ch.expiresAt,
+      used: false,
+      attempts: 0,
+    };
+    document.getElementById("verifyPanelTitle").textContent =
+      ch.action === "update" ? "确认邮箱所有权以保存偏好变更" : "确认邮箱所有权以激活订阅";
+    document.getElementById("verifyPanelSub").textContent = ch.message;
+    verifyHintBox.innerHTML =
+      `<div><strong>待核验邮箱：</strong>${esc(email)}</div>` +
+      `<div><strong>安全说明：</strong>请打开该邮箱点击一次性确认链接，或直接将邮件中的 6 位数字验证码填入下方（15 分钟内单次有效，核验前不会生效或修改任何已有订阅）。</div>`;
+    if (ch.isDemo) {
+      verifyDemoBox.style.display = "block";
+      verifyDemoBox.innerHTML = `<strong>[前端演示模式 · 模拟验证邮件]</strong> 未接通真实后端，模拟一次性验证码为 <strong style="color:var(--seal);letter-spacing:2px;">${esc(ch.demoCode)}</strong>（15 分钟内单次有效）。`;
     } else {
-      // 前端完整交互演示模式：存入 localStorage 便于体验订阅、选题画像与退订闭环
-      await new Promise(r => setTimeout(r, 380));
-      isDemo = true;
-      const saved = JSON.parse(localStorage.getItem("academic_demo_subs") || "[]");
-      const filtered = saved.filter(x => (typeof x === "string" ? x : x.email) !== email.toLowerCase());
-      filtered.push({ ...payload, email: email.toLowerCase() });
-      localStorage.setItem("academic_demo_subs", JSON.stringify(filtered));
+      verifyDemoBox.style.display = "none";
     }
-
-    const packNames = track_packs.map(k => (TRACK_PACK_META[k] || { label: k }).label).join(" + ");
-    const customJLine = selectedJournals.length
-      ? `<div><strong>额外加追期刊：</strong>${selectedJournals.map(j => esc(j.name)).join("、")}</div>`
-      : "";
-    const customTLine = selectedTopics.length
-      ? `<div><strong>苏格拉底定制选题：</strong>${selectedTopics.map(t => esc(t.topic_name)).join("、")}（命中将为您专属置顶红标）</div>`
-      : "";
-    receiptDetail.innerHTML =
-      `<div><strong>订阅邮箱：</strong>${esc(email)}</div>` +
-      `<div><strong>高校身份：</strong>${esc((ROLE_META[role] || ROLE_META.grad).label)}</div>` +
-      `<div><strong>经管方向包：</strong>${esc(packNames)}</div>` +
-      customTLine +
-      customJLine +
-      `<div><strong>送达时间：</strong>每天早上 08:00 前（北京时间），每天仅 1 封</div>`;
-    demoNotice.style.display = isDemo ? "block" : "none";
+    verifyCodeInput.value = "";
+    verifyErrMsg.classList.remove("show");
     subForm.style.display = "none";
-    successPanel.classList.add("show");
+    successPanel.classList.remove("show");
+    verifyPanel.classList.add("show");
+    startResendCooldown(60);
+    setTimeout(() => verifyCodeInput.focus(), 60);
   } catch (err) {
     errorMsg.textContent = err.message || "网络开小差了，请稍后再试。";
     errorMsg.classList.add("show");
   } finally {
     submitBtn.disabled = false;
-    submitBtn.innerHTML = '<span>免费订阅每日早报</span><span aria-hidden="true">→</span>';
+    submitBtn.innerHTML = '<span>发送邮箱确认码并订阅 / 更新偏好</span><span aria-hidden="true">→</span>';
+  }
+});
+
+verifyResendBtn.addEventListener("click", async () => {
+  if (!pendingSubState || verifyResendBtn.disabled) return;
+  verifyErrMsg.classList.remove("show");
+  verifyResendBtn.disabled = true;
+  try {
+    const ch = await initiateSubscribeChallenge(pendingSubState.payload);
+    pendingSubState.demoCode = ch.demoCode || "";
+    pendingSubState.expiresAt = ch.expiresAt;
+    pendingSubState.used = false;
+    pendingSubState.attempts = 0;
+    if (ch.isDemo) {
+      verifyDemoBox.style.display = "block";
+      verifyDemoBox.innerHTML = `<strong>[前端演示模式 · 模拟验证邮件]</strong> 已刷新一次性验证码：<strong style="color:var(--seal);letter-spacing:2px;">${esc(ch.demoCode)}</strong>（旧验证码已作废）。`;
+    }
+    startResendCooldown(60);
+  } catch (err) {
+    verifyErrMsg.textContent = err.message || "重发失败，请稍后再试。";
+    verifyErrMsg.classList.add("show");
+    verifyResendBtn.disabled = false;
+  }
+});
+
+verifyBackBtn.addEventListener("click", () => {
+  clearInterval(resendCooldownTimer);
+  verifyPanel.classList.remove("show");
+  subForm.style.display = "block";
+});
+
+verifyCodeForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!pendingSubState) return;
+  const code = verifyCodeInput.value.trim();
+  if (!/^\d{6}$/.test(code)) {
+    verifyErrMsg.textContent = "请输入 6 位数字一次性验证码。";
+    verifyErrMsg.classList.add("show");
+    verifyCodeInput.focus();
+    return;
+  }
+  verifyErrMsg.classList.remove("show");
+  verifyConfirmBtn.disabled = true;
+  verifyConfirmBtn.textContent = "核验中…";
+
+  try {
+    const { payload, action, isDemo } = pendingSubState;
+    if (!isDemo) {
+      const vUrl = resolveVerifyEndpoint(API_CONFIG.subscribeUrl);
+      const resp = await fetch(vUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: payload.email, action, code }),
+      });
+      const res = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(res.message || "验证失败，请核对验证码。");
+    } else {
+      if (pendingSubState.used) throw new Error("该一次性验证码已使用，不可重放。");
+      if (Date.now() > pendingSubState.expiresAt) throw new Error("验证码已过期，请重新发送。");
+      if (code !== pendingSubState.demoCode) {
+        pendingSubState.attempts += 1;
+        if (pendingSubState.attempts >= 5) {
+          pendingSubState.used = true;
+          throw new Error("错误次数过多，本次验证码已作废，请重新发送。");
+        }
+        throw new Error(`验证码不匹配，还可重试 ${5 - pendingSubState.attempts} 次。`);
+      }
+      pendingSubState.used = true;
+      const saved = JSON.parse(localStorage.getItem("academic_demo_subs") || "[]");
+      const filtered = saved.filter(x => (typeof x === "string" ? x : x.email) !== payload.email.toLowerCase());
+      filtered.push({ ...payload, email: payload.email.toLowerCase(), verified: true });
+      localStorage.setItem("academic_demo_subs", JSON.stringify(filtered));
+    }
+
+    const packNames = payload.track_packs.map(k => (TRACK_PACK_META[k] || { label: k }).label).join(" + ");
+    const customJLine = payload.custom_journals.length
+      ? `<div><strong>额外加追期刊：</strong>${payload.custom_journals.map(j => esc(j.name)).join("、")}</div>`
+      : "";
+    const customTLine = payload.custom_topics.length
+      ? `<div><strong>苏格拉底定制选题：</strong>${payload.custom_topics.map(t => esc(t.topic_name)).join("、")}（仅本人邮件可见，严格隐私隔离）</div>`
+      : "";
+    document.getElementById("successTitle").textContent =
+      action === "update" ? "订阅偏好变更已核验生效！" : "欢迎成为《学术快报》高校经管读者！";
+    receiptDetail.innerHTML =
+      `<div><strong>已核验邮箱：</strong>${esc(payload.email)}</div>` +
+      `<div><strong>高校身份：</strong>${esc((ROLE_META[payload.role] || ROLE_META.grad).label)}</div>` +
+      `<div><strong>经管方向包：</strong>${esc(packNames)}</div>` +
+      customTLine +
+      customJLine +
+      `<div><strong>送达时间：</strong>每天早上 08:00 前（北京时间），每天仅 1 封</div>`;
+    demoNotice.style.display = isDemo ? "block" : "none";
+    clearInterval(resendCooldownTimer);
+    verifyPanel.classList.remove("show");
+    successPanel.classList.add("show");
+    pendingSubState = null;
+  } catch (err) {
+    verifyErrMsg.textContent = err.message || "验证失败，请稍后重试。";
+    verifyErrMsg.classList.add("show");
+  } finally {
+    verifyConfirmBtn.disabled = false;
+    verifyConfirmBtn.textContent = "确认生效";
   }
 });
 
 document.getElementById("subAnotherBtn").addEventListener("click", () => {
   successPanel.classList.remove("show");
+  verifyPanel.classList.remove("show");
   subForm.style.display = "block";
   emailInput.value = "";
   selectedJournals = [];
@@ -3402,7 +3607,12 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// 一键退订交互
+// 安全退订两步闭环交互（须通过邮箱一次性验证码确认所有权）
+let pendingUnsubState = null;
+const unsubVerifyForm = document.getElementById("unsubVerifyForm");
+const unsubCodeInput = document.getElementById("unsubCodeInput");
+const unsubDemoHint = document.getElementById("unsubDemoHint");
+
 document.getElementById("unsubForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const input = document.getElementById("unsubInput");
@@ -3414,6 +3624,7 @@ document.getElementById("unsubForm").addEventListener("submit", async (e) => {
     msg.classList.add("show");
     return;
   }
+  msg.classList.remove("show");
   if (API_CONFIG.unsubscribeUrl) {
     try {
       const resp = await fetch(API_CONFIG.unsubscribeUrl, {
@@ -3421,23 +3632,84 @@ document.getElementById("unsubForm").addEventListener("submit", async (e) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
-      if (!resp.ok) throw new Error("退订请求失败，请稍后再试。");
+      const res = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(res.message || "发送退订验证码失败，请稍后再试。");
+      pendingUnsubState = { email, isDemo: false, expiresAt: Date.now() + 900 * 1000, used: false };
+      unsubDemoHint.style.display = "none";
+      unsubVerifyForm.style.display = "block";
+      msg.style.color = "var(--ok)";
+      msg.textContent = res.message || "若该邮箱已订阅，退订确认链接与 6 位验证码已发送至该邮箱（15 分钟内单次有效）。";
+      msg.classList.add("show");
+      setTimeout(() => unsubCodeInput.focus(), 60);
     } catch (err) {
       msg.style.color = "var(--seal)";
       msg.textContent = err.message;
       msg.classList.add("show");
-      return;
     }
   } else {
-    const saved = JSON.parse(localStorage.getItem("academic_demo_subs") || "[]").filter(
-      x => (typeof x === "string" ? x : x.email) !== email.toLowerCase()
-    );
-    localStorage.setItem("academic_demo_subs", JSON.stringify(saved));
+    const demoCode = String(Math.floor(100000 + Math.random() * 900000));
+    pendingUnsubState = { email, isDemo: true, demoCode, expiresAt: Date.now() + 900 * 1000, used: false, attempts: 0 };
+    unsubDemoHint.style.display = "block";
+    unsubDemoHint.innerHTML = `<strong>[前端演示模式 · 模拟退订验证信]</strong> 模拟一次性退订验证码：<strong style="color:var(--seal);letter-spacing:2px;">${demoCode}</strong>（核验前不会取消订阅）。`;
+    unsubVerifyForm.style.display = "block";
+    unsubCodeInput.value = "";
+    msg.style.color = "var(--ink-soft)";
+    msg.textContent = "请在下方输入 6 位一次性验证码完成退订确认。";
+    msg.classList.add("show");
+    setTimeout(() => unsubCodeInput.focus(), 60);
   }
-  msg.style.color = "var(--ok)";
-  msg.textContent = `✓ 已为您取消 ${email} 的订阅，明日起将不再发送。随时欢迎回来！`;
-  msg.classList.add("show");
-  input.value = "";
+});
+
+unsubVerifyForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!pendingUnsubState) return;
+  const msg = document.getElementById("unsubMsg");
+  const code = unsubCodeInput.value.trim();
+  if (!/^\d{6}$/.test(code)) {
+    msg.style.color = "var(--seal)";
+    msg.textContent = "请输入 6 位数字退订验证码。";
+    msg.classList.add("show");
+    return;
+  }
+  try {
+    if (!pendingUnsubState.isDemo) {
+      const vUrl = resolveVerifyEndpoint(API_CONFIG.unsubscribeUrl);
+      const resp = await fetch(vUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: pendingUnsubState.email, action: "unsubscribe", code }),
+      });
+      const res = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(res.message || "验证码核验失败。");
+    } else {
+      if (pendingUnsubState.used) throw new Error("该一次性退订验证码已使用，不可重放。");
+      if (Date.now() > pendingUnsubState.expiresAt) throw new Error("验证码已过期，请重新发送。");
+      if (code !== pendingUnsubState.demoCode) {
+        pendingUnsubState.attempts += 1;
+        if (pendingUnsubState.attempts >= 5) {
+          pendingUnsubState.used = true;
+          throw new Error("错误次数过多，本次验证码已作废，请重新获取。");
+        }
+        throw new Error(`退订验证码不正确，还可重试 ${5 - pendingUnsubState.attempts} 次。`);
+      }
+      pendingUnsubState.used = true;
+      const saved = JSON.parse(localStorage.getItem("academic_demo_subs") || "[]").filter(
+        x => (typeof x === "string" ? x : x.email) !== pendingUnsubState.email.toLowerCase()
+      );
+      localStorage.setItem("academic_demo_subs", JSON.stringify(saved));
+    }
+    msg.style.color = "var(--ok)";
+    msg.textContent = `✓ 已确认邮箱所有权并取消 ${pendingUnsubState.email} 的订阅，明日起将不再发送。`;
+    msg.classList.add("show");
+    document.getElementById("unsubInput").value = "";
+    unsubCodeInput.value = "";
+    unsubVerifyForm.style.display = "none";
+    pendingUnsubState = null;
+  } catch (err) {
+    msg.style.color = "var(--seal)";
+    msg.textContent = err.message;
+    msg.classList.add("show");
+  }
 });
 </script>
 </body>
