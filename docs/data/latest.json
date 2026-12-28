@@ -1,171 +1,162 @@
 {
-  "date_g": "2026年12月26日",
-  "date_iso": "2026-12-26",
-  "weekday": "星期六 · 丙午年仲冬",
-  "issue": "第 022 期",
+  "date_g": "2026年12月28日",
+  "date_iso": "2026-12-28",
+  "weekday": "星期一 · 丙午年仲冬",
+  "issue": "第 023 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 7,
-    "journals_updated": 6,
+    "total": 6,
+    "journals_updated": 4,
     "econ_fin": 1,
-    "mgmt": 4,
+    "mgmt": 1,
     "cn_top": 1,
-    "working_papers": 1
+    "working_papers": 3
   },
-  "headline": "微观决策重塑金融与学习",
-  "headline_sub": "从超短期权到练习难度，新研究揭示信息、风险与行为选择如何共同塑造决策质量。",
-  "hero_img": "illustrations/finance_capital.jpg",
-  "hero_caption": "图：交易钟声里的风险定价（复古铜版画）",
+  "headline": "算法交易与数据授权边界",
+  "headline_sub": "本期聚焦人工智能交易、数据授权设计与专业身份回应",
+  "hero_img": "illustrations/ai_tech.jpg",
+  "hero_caption": "图：算法与人群在市场中相互映照（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "定价研究深入市场微观结构",
-      "body": "金融研究正把视线推向更细密的交易与预测环节。零日期权研究以局部时间展开处理超短期限收益分布，借券费用研究揭示借贷成本的共同成分及其套利约束，风险溢价研究则从个股预测出发重新加总市场预期。三者共同表明，资产价格不仅受宏观变量牵引，也取决于期限、交易摩擦与信息聚合方式。"
+      "title": "算法学习重塑价格形成",
+      "body": "人工智能交易研究将Q学习与人类level-k推理置于竞争市场，揭示算法羊群行为与平均需求趋向理性预期基准可以并存。数据授权实验则提醒，界面设计会改变用户选择，技术系统的实际后果仍取决于人的判断与制度安排。"
     },
     {
-      "title": "智能方法须回应人的约束",
-      "body": "算法与管理研究的交汇，正在从单纯追求预测精度转向理解决策者处境。本地差分隐私方法在数据共享前加入噪声，力求隐私保护与在线决策并行；深度学习组合预测保留个股层面的条件变化；复杂性厌恶理论则提醒，面对复杂情境，人会因预期犯错而产生效用损失。技术设计因此需要同时处理数据、模型与心理成本。"
+      "title": "默认规则连接技术与福利",
+      "body": "授权横幅研究显示，视觉引导作用有限，刻意阻碍却能显著改变选择，默认设置与用户信念共同影响福利。它与人工智能交易论文形成呼应：无论是数据分享还是资产交易，形式上的自主选择并不足以保证良好结果。"
     },
     {
-      "title": "行为证据连接教育组织政策",
-      "body": "行为科学继续把实验室洞见带向组织与公共政策。学习难度研究追问学习者能否识别真正有效的练习策略，大型特许学校网络的随机实验则检验自动出勤短信能否改善学生表现。前者揭示策略判断的偏差，后者提供规模化家校沟通的因果证据；复杂性厌恶进一步提示，信息干预不仅要送达，还应降低理解负担。"
+      "title": "外部冲击沿制度网络扩散",
+      "body": "加密寒冬研究把资产价格下跌与消费、投资及信贷供给相连，对外援助论文则追踪贸易与政治回应。专业逻辑研究进一步表明，外部去正当化会引发异质反应；三类文献共同提示，冲击后果须沿行为与制度网络辨察。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "金融定价",
-        "count": 3
-      },
-      {
-        "label": "智能决策",
+        "label": "算法与数据",
         "count": 2
       },
       {
-        "label": "行为教育",
-        "count": 2
+        "label": "组织与专业",
+        "count": 1
+      },
+      {
+        "label": "宏观与金融",
+        "count": 1
+      },
+      {
+        "label": "援助与贸易",
+        "count": 1
+      },
+      {
+        "label": "中文栏待补",
+        "count": 1
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之6种顶刊与工作论文（共7篇）"
+    "caption": "口径：当日精选之4种顶刊与工作论文（共6篇）"
   },
   "leads": [
     {
-      "category": "英文·金融",
-      "title_zh": "超短期权定价迎来局部时间新法",
-      "title_en": "0DTE Option Pricing",
-      "authors": "Federico Maria Bandi · Nicola Fusari · Roberto Renò",
-      "source": "Journal of Finance · 2026年12月",
-      "url": "https://doi.org/10.1111/jofi.70112",
-      "question": "如何在极短到期窗口内，更准确地刻画收益分布并改进零日期权定价？",
-      "method": "以收益特征函数的类Edgeworth展开构建局部时间定价法，并比较定价与对冲表现。",
-      "finding": "该方法以闭式方式引入偏度与峰度调整，且调整取决于非仿射收益特征；相较先进模型，零日期权的定价与对冲均有显著改善。",
-      "implication": "将高阶收益特征纳入超短期限定价，为零日期权模型与风险管理提供新基准。",
+      "category": "英文·管理",
+      "title_zh": "专业逻辑受质疑时医生何以创业",
+      "title_en": "The Company They Keep: When Physicians Resist Delegitimation of Their Professional Logic and Embrace Entrepreneurship",
+      "authors": "Jiang Bian · Riitta Katila",
+      "source": "Administrative Science Quarterly · 2026年12月",
+      "url": "https://doi.org/10.1177/00018392261511901",
+      "question": "长期制度逻辑遭外部去正当化时，自主专业人士为何呈现差异化回应并走向创业？",
+      "method": "以医生群体为研究对象，从专业身份嵌入程度与外部去正当化压力的交互展开理论分析。",
+      "finding": "外部去正当化并非均匀削弱受争议的专业逻辑；专业身份嵌入程度不同的医生反应各异，部分医生在维护专业逻辑的同时拥抱创业。",
+      "implication": "将专业身份嵌入引入制度逻辑受挑战的解释，为理解专业人士创业提供异质性视角。",
       "keywords": [
-        "零日期权",
-        "特征函数",
-        "风险对冲"
+        "专业身份",
+        "制度逻辑",
+        "医生创业"
       ],
-      "journal_issn": "0022-1082",
-      "journal_name": "Journal of Finance"
+      "journal_issn": "0001-8392",
+      "journal_name": "Administrative Science Quarterly"
     },
     {
-      "category": "英文·管理",
-      "title_zh": "借券费率共振构成套利新约束",
-      "title_en": "Dancing to the Same Tune: Commonality in Securities Lending Fees",
-      "authors": "Spencer Andrews · Christian T. Lundblad · Adam V. Reed",
+      "category": "英文·经济",
+      "title_zh": "数据授权设计如何影响消费者福利",
+      "title_en": "Designing Consent: Choice Architecture and Consumer Welfare in Data Sharing",
+      "authors": "Chiara Farronato · Andrey Fradkin · Tesary Lin",
       "source": "Management Science · 2026年12月",
-      "url": "https://doi.org/10.1287/mnsc.2024.07802",
-      "question": "股票借券费用是否存在共同成分，并由此形成重要的套利限制？",
-      "method": "分解股票贷款费用的共同成分，考察其对借款成本差异的解释及资产定价关联。",
-      "finding": "贷款费用的共同成分解释了借款成本变化的很大部分，高贷款费用对该成分尤其敏感；费用共同性还与多项资产定价和宏观经济变量相关。",
-      "implication": "把借券市场共同冲击纳入套利约束研究，连接证券借贷、资产定价与宏观状态。",
+      "url": "https://doi.org/10.1287/mnsc.2025.05405",
+      "question": "Cookie授权横幅的视觉引导、默认设置与授权层级如何改变数据分享及消费者福利？",
+      "method": "采用框架田野实验随机化授权横幅，比较视觉引导、关闭后的默认项及网站与浏览器层级授权。",
+      "finding": "单纯视觉变化影响有限，隐藏“全部拒绝”等刻意阻碍显著改变选择；许多用户直接关闭横幅，福利因而同时取决于网站默认设置与用户信念。",
+      "implication": "把授权界面、默认规则与用户信念纳入同一福利分析，为数据分享同意机制设计提供依据。",
       "keywords": [
-        "证券借贷",
-        "套利限制",
-        "费用共同性"
+        "选择架构",
+        "数据授权",
+        "消费者福利"
       ],
       "journal_issn": "0025-1909",
       "journal_name": "Management Science"
     },
     {
       "category": "中文·经济",
-      "title_zh": "信息干预能否改善学生出勤",
+      "title_zh": "中文经管顶刊候选暂缺",
       "title_en": "",
-      "authors": "Catherine Asher · Brian Jacob · Chihiro Tanigawa",
-      "source": "NBER Working Papers · 2026年12月",
-      "url": "https://www.nber.org/papers/w36159#fromrss",
-      "question": "面向家庭的自动化短信提醒，能否改善学生出勤并促进学业表现？",
-      "method": "在九州九十二所学校开展随机实验，比较累计出勤短信与常规家校沟通。",
-      "finding": "研究依托大型特许学校网络，将K至十二年级学生随机分配至自动短信组或常规沟通组，短信内容聚焦子女累计出勤与缺勤情况，并评估干预效果。",
-      "implication": "以大规模随机实验检验低成本家校信息干预，为教育管理政策提供证据。",
+      "authors": "候选列表未提供",
+      "source": "中文经管顶刊 · 2026年12月",
+      "url": "https://www.nber.org/papers",
+      "question": "本期候选文献未含中文经管顶刊论文，无法据实提出相应研究问题。",
+      "method": "严格依据候选列表编排，不补造中文论文的作者、来源、链接、方法或研究发现。",
+      "finding": "现有五篇候选文献包括两篇英文管理学论文与三篇NBER工作论文，没有可用于中文顶栏目的真实候选文献。",
+      "implication": "保留该栏以呈现编排限制，后续须待真实中文顶刊候选文献补齐。",
       "keywords": [
-        "短信干预",
-        "学生出勤",
-        "随机实验"
-      ],
-      "journal_issn": "",
-      "journal_name": "NBER Working Papers"
+        "候选缺失",
+        "中文顶刊",
+        "据实编排"
+      ]
     }
   ],
   "briefs": [
     {
-      "category": "mgmt",
-      "title_zh": "本地差分隐私下的在线决策",
-      "title_en": "Online Decision Making with Local Differential Privacy",
-      "authors": "Yuxuan Han · Zhipeng Liang · Yang Wang · Jiheng Zhang",
-      "source": "Operations Research · 2026年12月",
+      "category": "working_papers",
+      "title_zh": "加密寒冬的宏观经济效应",
+      "title_en": "The Macroeconomic Effects of a Crypto Winter",
+      "authors": "Francesco Bianchi · Guillermo Ordoñez · David E. Rappoport",
+      "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "在线学习",
-        "差分隐私"
+        "财富效应",
+        "金融溢出"
       ],
-      "takeaway": "在信息共享前加入噪声，即使用户不信任服务商掌握原始数据，也能兼顾隐私保护与决策改进。",
-      "url": "https://doi.org/10.1287/opre.2024.0984",
-      "journal_issn": "0030-364X",
-      "journal_name": "Operations Research"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "学习者为何偏爱次优难度",
-      "title_en": "Taking It Easy: Choosing Practice of Suboptimal Difficulty",
-      "authors": "Samantha Horn · Angela Lee Duckworth · Zhaoying Liu · George F. Loewenstein",
-      "source": "Management Science · 2026年12月",
-      "tags": [
-        "学习策略",
-        "行为实验"
-      ],
-      "takeaway": "学习者常难判断不同学习策略的效力，研究聚焦其能否选择适当任务难度以实现学习最大化。",
-      "url": "https://doi.org/10.1287/mnsc.2022.04076",
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
-    },
-    {
-      "category": "mgmt",
-      "title_zh": "自下而上加总股票风险溢价",
-      "title_en": "The Aggregated Equity Risk Premium",
-      "authors": "Vitor Azevedo · Christoph Riedersberger · Mihail Velikov",
-      "source": "Management Science · 2026年12月",
-      "tags": [
-        "深度学习",
-        "风险溢价"
-      ],
-      "takeaway": "先预测个股预期收益再加总至市场层面，深度学习组合预测避免先加总公司预测变量造成的信息损失。",
-      "url": "https://doi.org/10.1287/mnsc.2025.01613",
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
+      "takeaway": "通过家庭消费、企业资本开支及信贷供给等渠道，量化比特币大幅下跌与加密寒冬的宏观影响。",
+      "url": "https://www.nber.org/papers/w36167#fromrss",
+      "journal_issn": "",
+      "journal_name": "NBER Working Papers"
     },
     {
       "category": "working_papers",
-      "title_zh": "复杂性厌恶的可处理理论",
-      "title_en": "A Theory of Complexity Aversion",
-      "authors": "Xavier Gabaix",
+      "title_zh": "对外援助的地缘经济回报",
+      "title_en": "In Search of Geoeconomic Payoffs",
+      "authors": "Andrei A. Levchenko · Nitya Pandalai-Nayar · Henry Young",
       "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "行为理论",
-        "复杂决策"
+        "对外援助",
+        "冷战贸易"
       ],
-      "takeaway": "当人们明知复杂情境导致行动误差时，会经历与预期误差规模成比例的效用损失，形成一阶复杂性厌恶。",
-      "url": "https://www.nber.org/papers/w36160#fromrss",
+      "takeaway": "利用二十六国援助流及苏中新数字化数据，发现双边援助提高援助国出口并影响受援国立场。",
+      "url": "https://www.nber.org/papers/w36168#fromrss",
+      "journal_issn": "",
+      "journal_name": "NBER Working Papers"
+    },
+    {
+      "category": "working_papers",
+      "title_zh": "人工智能交易的边界",
+      "title_en": "The Limits of AI Trading",
+      "authors": "Winston Wei Dou · Itay Goldstein · Zigang Li · Liyan Yang",
+      "source": "NBER Working Papers · 2026年12月",
+      "tags": [
+        "Q学习",
+        "算法趋同"
+      ],
+      "takeaway": "不同学习率与探索强度的AI交易者出现算法羊群行为，平均需求曲线却趋向理性预期基准。",
+      "url": "https://www.nber.org/papers/w36170#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     }
@@ -173,19 +164,19 @@
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "今日方法谱系颇为分明：特征函数展开服务超短期权，神经网络保留个股预测信息，本地差分隐私处理噪声数据，随机实验则检验家校短信，识别与计算相映成趣。"
+      "body": "框架田野实验随机化授权横幅，Q学习与level-k推理同场竞技；新数字化的冷战援助资料，也让历史问题获得新的计量入口。"
     },
     {
       "title": "中国议题焦点",
-      "body": "候选文献虽未专论中国，其问题意识仍可照见本土实践：超短交易风险管理、证券借贷摩擦、平台隐私保护与家校沟通，皆为数字市场和教育治理可资借鉴之处。"
+      "body": "冷战援助研究纳入中国新数字化数据，为观察援助、贸易与阵营关系提供史料线索；本期未获中文顶刊候选，相关版面只能留白。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "《金融杂志》聚焦零日期权，《管理科学》连发借券费用、风险溢价与练习难度研究，《运筹学》讨论隐私在线决策，NBER则呈上教育实验和复杂性厌恶理论。"
+      "body": "管理学两刊分别关注专业逻辑受挑战后的创业回应，以及数据授权界面的福利后果；三篇NBER新稿则覆盖加密资产、援助与智能交易。"
     },
     {
       "title": "编者案头记",
-      "body": "七篇新作看似分途，实则同问决策何以更善：价格须读懂细微风险，算法须守住隐私边界，学习者与家庭亦需合宜信息。学术之温厚，正在照见制度背后的人。"
+      "body": "今次候选仅五篇，难以足数成版，更无中文顶刊可充头条。宁留缺项，不添虚文；待来源齐备，再为读者补足均衡全貌。"
     }
   ],
   "out_png": "newspaper_today.png",
