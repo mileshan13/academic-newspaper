@@ -1,162 +1,103 @@
 {
-  "date_g": "2026年12月28日",
-  "date_iso": "2026-12-28",
-  "weekday": "星期一 · 丙午年仲冬",
-  "issue": "第 023 期",
+  "date_g": "2026年12月29日",
+  "date_iso": "2026-12-29",
+  "weekday": "星期二 · 丙午年仲冬",
+  "issue": "第 024 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 6,
-    "journals_updated": 4,
-    "econ_fin": 1,
-    "mgmt": 1,
-    "cn_top": 1,
+    "total": 3,
+    "journals_updated": 2,
+    "econ_fin": 0,
+    "mgmt": 0,
+    "cn_top": 0,
     "working_papers": 3
   },
-  "headline": "算法交易与数据授权边界",
-  "headline_sub": "本期聚焦人工智能交易、数据授权设计与专业身份回应",
+  "headline": "算法决策的边界与代际健康",
+  "headline_sub": "三篇工作论文追问规则退场、多阶段审查与慢病代际传递",
   "hero_img": "illustrations/ai_tech.jpg",
-  "hero_caption": "图：算法与人群在市场中相互映照（复古铜版画）",
+  "hero_caption": "图：算法、规则与人类判断的交界（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "算法学习重塑价格形成",
-      "body": "人工智能交易研究将Q学习与人类level-k推理置于竞争市场，揭示算法羊群行为与平均需求趋向理性预期基准可以并存。数据授权实验则提醒，界面设计会改变用户选择，技术系统的实际后果仍取决于人的判断与制度安排。"
+      "title": "规则价值取决于具体情境",
+      "body": "Gans对“苦涩教训”的追问，把人工智能讨论从笼统的知识无用论拉回情境边界：专家规则可在常规环境提供帮助，却可能在罕见环境误导判断。真正需要辨别的是规则是否遮蔽了有效信号，以及舍弃规则后能否通过学习修正错误，而非一概抛弃人类知识。"
     },
     {
-      "title": "默认规则连接技术与福利",
-      "body": "授权横幅研究显示，视觉引导作用有限，刻意阻碍却能显著改变选择，默认设置与用户信念共同影响福利。它与人工智能交易论文形成呼应：无论是数据分享还是资产交易，形式上的自主选择并不足以保证良好结果。"
+      "title": "算法评估须还原决策链条",
+      "body": "多阶段系统研究提示，算法收益不能只在单一节点上衡量。儿童保护服务中，热线筛查者先决定是否调查，调查者再决定是否立案，前后的人类判断共同塑造最终结果。若忽略这一连续审查结构，单阶段比较便可能显著高估部署算法所能带来的改进。"
     },
     {
-      "title": "外部冲击沿制度网络扩散",
-      "body": "加密寒冬研究把资产价格下跌与消费、投资及信贷供给相连，对外援助论文则追踪贸易与政治回应。专业逻辑研究进一步表明，外部去正当化会引发异质反应；三类文献共同提示，冲击后果须沿行为与制度网络辨察。"
+      "title": "跨代数据连接健康风险",
+      "body": "代际死亡研究把家族病史、慢性病发病与后续死亡风险置于同一分析路径，依托以色列大型医疗体系的跨代行政理赔资料展开估计。它与两篇算法论文共享一种方法论自觉：观察到的总体关联需要被拆解，风险如何传递、决策如何衔接，才决定证据能够支持何种解释。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "算法与数据",
-        "count": 2
-      },
-      {
-        "label": "组织与专业",
+        "label": "人工智能",
         "count": 1
       },
       {
-        "label": "宏观与金融",
+        "label": "算法决策",
         "count": 1
       },
       {
-        "label": "援助与贸易",
-        "count": 1
-      },
-      {
-        "label": "中文栏待补",
+        "label": "健康经济",
         "count": 1
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之4种顶刊与工作论文（共6篇）"
+    "caption": "口径：当日精选之2种顶刊与工作论文（共3篇）"
   },
   "leads": [
     {
-      "category": "英文·管理",
-      "title_zh": "专业逻辑受质疑时医生何以创业",
-      "title_en": "The Company They Keep: When Physicians Resist Delegitimation of Their Professional Logic and Embrace Entrepreneurship",
-      "authors": "Jiang Bian · Riitta Katila",
-      "source": "Administrative Science Quarterly · 2026年12月",
-      "url": "https://doi.org/10.1177/00018392261511901",
-      "question": "长期制度逻辑遭外部去正当化时，自主专业人士为何呈现差异化回应并走向创业？",
-      "method": "以医生群体为研究对象，从专业身份嵌入程度与外部去正当化压力的交互展开理论分析。",
-      "finding": "外部去正当化并非均匀削弱受争议的专业逻辑；专业身份嵌入程度不同的医生反应各异，部分医生在维护专业逻辑的同时拥抱创业。",
-      "implication": "将专业身份嵌入引入制度逻辑受挑战的解释，为理解专业人士创业提供异质性视角。",
-      "keywords": [
-        "专业身份",
-        "制度逻辑",
-        "医生创业"
-      ],
-      "journal_issn": "0001-8392",
-      "journal_name": "Administrative Science Quarterly"
-    },
-    {
       "category": "英文·经济",
-      "title_zh": "数据授权设计如何影响消费者福利",
-      "title_en": "Designing Consent: Choice Architecture and Consumer Welfare in Data Sharing",
-      "authors": "Chiara Farronato · Andrey Fradkin · Tesary Lin",
-      "source": "Management Science · 2026年12月",
-      "url": "https://doi.org/10.1287/mnsc.2025.05405",
-      "question": "Cookie授权横幅的视觉引导、默认设置与授权层级如何改变数据分享及消费者福利？",
-      "method": "采用框架田野实验随机化授权横幅，比较视觉引导、关闭后的默认项及网站与浏览器层级授权。",
-      "finding": "单纯视觉变化影响有限，隐藏“全部拒绝”等刻意阻碍显著改变选择；许多用户直接关闭横幅，福利因而同时取决于网站默认设置与用户信念。",
-      "implication": "把授权界面、默认规则与用户信念纳入同一福利分析，为数据分享同意机制设计提供依据。",
+      "title_zh": "人工智能苦涩教训何时成立",
+      "title_en": "When Does AI's Bitter Lesson Hold?",
+      "authors": "Joshua S. Gans",
+      "source": "NBER Working Papers · 2026年12月",
+      "url": "https://www.nber.org/papers/w36172#fromrss",
+      "question": "内置专家知识何时助推人工智能，又何时限制学习并压低系统表现？",
+      "method": "区分常规与罕见情境，比较保留、舍弃专家规则及重新学习决策的后果",
+      "finding": "专家规则在常规情境有效，却可能在罕见情境出错；当罕见情境改变有效信号时，舍弃规则并学习其决策可修正错误，保留规则则会封顶表现并遮蔽学习收益。",
+      "implication": "将算力成本与知识适用范围纳入规则取舍，为组织采用人工智能提供条件化判断",
       "keywords": [
-        "选择架构",
-        "数据授权",
-        "消费者福利"
+        "人工智能",
+        "专家规则",
+        "机器学习"
       ],
-      "journal_issn": "0025-1909",
-      "journal_name": "Management Science"
-    },
-    {
-      "category": "中文·经济",
-      "title_zh": "中文经管顶刊候选暂缺",
-      "title_en": "",
-      "authors": "候选列表未提供",
-      "source": "中文经管顶刊 · 2026年12月",
-      "url": "https://www.nber.org/papers",
-      "question": "本期候选文献未含中文经管顶刊论文，无法据实提出相应研究问题。",
-      "method": "严格依据候选列表编排，不补造中文论文的作者、来源、链接、方法或研究发现。",
-      "finding": "现有五篇候选文献包括两篇英文管理学论文与三篇NBER工作论文，没有可用于中文顶栏目的真实候选文献。",
-      "implication": "保留该栏以呈现编排限制，后续须待真实中文顶刊候选文献补齐。",
-      "keywords": [
-        "候选缺失",
-        "中文顶刊",
-        "据实编排"
-      ]
+      "journal_issn": "",
+      "journal_name": "NBER Working Papers"
     }
   ],
   "briefs": [
     {
       "category": "working_papers",
-      "title_zh": "加密寒冬的宏观经济效应",
-      "title_en": "The Macroeconomic Effects of a Crypto Winter",
-      "authors": "Francesco Bianchi · Guillermo Ordoñez · David E. Rappoport",
+      "title_zh": "多阶段系统中的人机决策",
+      "title_en": "Human Decisions and Machine Predictions in Multistage Systems",
+      "authors": "E. Jason Baron 等",
       "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "财富效应",
-        "金融溢出"
+        "多阶段决策",
+        "儿童保护"
       ],
-      "takeaway": "通过家庭消费、企业资本开支及信贷供给等渠道，量化比特币大幅下跌与加密寒冬的宏观影响。",
-      "url": "https://www.nber.org/papers/w36167#fromrss",
+      "takeaway": "以儿童保护系统为例，热线筛查与调查相继进行，传统单阶段比较会显著高估算法收益。",
+      "url": "https://www.nber.org/papers/w36173#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     },
     {
       "category": "working_papers",
-      "title_zh": "对外援助的地缘经济回报",
-      "title_en": "In Search of Geoeconomic Payoffs",
-      "authors": "Andrei A. Levchenko · Nitya Pandalai-Nayar · Henry Young",
+      "title_zh": "慢病传递与代际死亡关联",
+      "title_en": "Intergenerational Correlation in Mortality: The Role of Chronic Conditions",
+      "authors": "Dan Zeltzer 等",
       "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "对外援助",
-        "冷战贸易"
+        "行政理赔数据",
+        "代际健康"
       ],
-      "takeaway": "利用二十六国援助流及苏中新数字化数据，发现双边援助提高援助国出口并影响受援国立场。",
-      "url": "https://www.nber.org/papers/w36168#fromrss",
-      "journal_issn": "",
-      "journal_name": "NBER Working Papers"
-    },
-    {
-      "category": "working_papers",
-      "title_zh": "人工智能交易的边界",
-      "title_en": "The Limits of AI Trading",
-      "authors": "Winston Wei Dou · Itay Goldstein · Zigang Li · Liyan Yang",
-      "source": "NBER Working Papers · 2026年12月",
-      "tags": [
-        "Q学习",
-        "算法趋同"
-      ],
-      "takeaway": "不同学习率与探索强度的AI交易者出现算法羊群行为，平均需求曲线却趋向理性预期基准。",
-      "url": "https://www.nber.org/papers/w36170#fromrss",
+      "takeaway": "连接以色列大型医疗体系跨代理赔数据，估计家族病史对应的发病风险及病后死亡风险。",
+      "url": "https://www.nber.org/papers/w36174#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     }
@@ -164,19 +105,19 @@
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "框架田野实验随机化授权横幅，Q学习与level-k推理同场竞技；新数字化的冷战援助资料，也让历史问题获得新的计量入口。"
+      "body": "今日三篇论文各守一种审慎：规则比较须辨认情境，算法评估须还原多阶段流程，代际健康研究则连接跨代理赔记录，分别估计发病与死亡风险。"
     },
     {
       "title": "中国议题焦点",
-      "body": "冷战援助研究纳入中国新数字化数据，为观察援助、贸易与阵营关系提供史料线索；本期未获中文顶刊候选，相关版面只能留白。"
+      "body": "本期候选未收录中国专题论文，不作牵强附会。可供参照者，是智能系统落地时保留何种规则、如何评估完整流程，以及慢病家族史的识别价值。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "管理学两刊分别关注专业逻辑受挑战后的创业回应，以及数据授权界面的福利后果；三篇NBER新稿则覆盖加密资产、援助与智能交易。"
+      "body": "本栏据实只列NBER三篇新工作论文，分别涉及人工智能知识、儿童保护多阶段决策与代际死亡关联；未获经管顶刊及中文论文候选，暂不虚列。"
     },
     {
       "title": "编者案头记",
-      "body": "今次候选仅五篇，难以足数成版，更无中文顶刊可充头条。宁留缺项，不添虚文；待来源齐备，再为读者补足均衡全貌。"
+      "body": "案头三纸，皆提醒人勿被总量收益迷惑。规则有适用之境，审查有先后之序，健康有代际之链；把机制说清，方能让技术判断与公共决策多一分分寸。"
     }
   ],
   "out_png": "newspaper_today.png",
