@@ -1,103 +1,220 @@
 {
-  "date_g": "2026年12月29日",
-  "date_iso": "2026-12-29",
-  "weekday": "星期二 · 丙午年仲冬",
-  "issue": "第 024 期",
+  "date_g": "2026年12月30日",
+  "date_iso": "2026-12-30",
+  "weekday": "星期三 · 丙午年仲冬",
+  "issue": "第 025 期",
   "motto": "格物致知  ·  经世济民  ·  每日经管顶刊精粹",
   "stats": {
-    "total": 3,
-    "journals_updated": 2,
-    "econ_fin": 0,
-    "mgmt": 0,
-    "cn_top": 0,
+    "total": 10,
+    "journals_updated": 8,
+    "econ_fin": 1,
+    "mgmt": 5,
+    "cn_top": 1,
     "working_papers": 3
   },
-  "headline": "算法决策的边界与代际健康",
-  "headline_sub": "三篇工作论文追问规则退场、多阶段审查与慢病代际传递",
-  "hero_img": "illustrations/ai_tech.jpg",
-  "hero_caption": "图：算法、规则与人类判断的交界（复古铜版画）",
+  "headline": "信息噪声与信号失真之辨",
+  "headline_sub": "从做空披露到技术注水，市场如何识别真实价值",
+  "hero_img": "illustrations/org_strategy.jpg",
+  "hero_caption": "图：信息迷雾中的价值甄别（复古铜版画）",
   "trend_title": "头版 · 跨刊趋势观察",
   "trend_paras": [
     {
-      "title": "规则价值取决于具体情境",
-      "body": "Gans对“苦涩教训”的追问，把人工智能讨论从笼统的知识无用论拉回情境边界：专家规则可在常规环境提供帮助，却可能在罕见环境误导判断。真正需要辨别的是规则是否遮蔽了有效信号，以及舍弃规则后能否通过学习修正错误，而非一概抛弃人类知识。"
+      "title": "信息噪声下的识别困境",
+      "body": "从做空者的策略性披露到企业的技术注水，再到职业认证的良莠不齐，本期文献共同指向信息经济学核心难题。当信号发送者拥有策略性动机，或监管标签存在延迟与噪声时，市场参与者如何甄别真伪成为关键。无论是利用机器学习剥离欺诈噪声，还是构建理论模型揭示虚假信号，学界正致力于在信息不对称的迷雾中寻找价值锚点。"
     },
     {
-      "title": "算法评估须还原决策链条",
-      "body": "多阶段系统研究提示，算法收益不能只在单一节点上衡量。儿童保护服务中，热线筛查者先决定是否调查，调查者再决定是否立案，前后的人类判断共同塑造最终结果。若忽略这一连续审查结构，单阶段比较便可能显著高估部署算法所能带来的改进。"
+      "title": "市场微观结构与政策",
+      "body": "住房市场的搜索摩擦与国际货币的竞争格局，看似分属微观与宏观，实则均关乎市场结构对政策效果的塑造。按揭监管在分割市场中的传导依赖于交易微观机制，而国际安全资产的地位则受制于国家间的声誉博弈。这些研究提示我们，忽视市场参与者的异质性与互动摩擦，将难以准确评估政策干预的真实成本与收益。"
     },
     {
-      "title": "跨代数据连接健康风险",
-      "body": "代际死亡研究把家族病史、慢性病发病与后续死亡风险置于同一分析路径，依托以色列大型医疗体系的跨代行政理赔资料展开估计。它与两篇算法论文共享一种方法论自觉：观察到的总体关联需要被拆解，风险如何传递、决策如何衔接，才决定证据能够支持何种解释。"
+      "title": "行为偏差与决策前沿",
+      "body": "家庭投资组合的选择不仅取决于客观风险，更受主观感知协方差的驱动，且这种感知往往偏离人口统计特征。与此同时，品牌中立的内容营销正在重塑消费者的搜索路径。这些发现结合分布式强化学习的统计进展，展示了学界正通过更精细的数据与模型，深入理解决策过程中的心理机制与算法逻辑，为商业实践提供新知。"
     }
   ],
   "chart": {
     "bars": [
       {
-        "label": "人工智能",
-        "count": 1
+        "label": "信息信号",
+        "count": 4
       },
       {
-        "label": "算法决策",
-        "count": 1
+        "label": "市场结构",
+        "count": 2
       },
       {
-        "label": "健康经济",
-        "count": 1
+        "label": "行为决策",
+        "count": 2
+      },
+      {
+        "label": "方法综述",
+        "count": 2
       }
     ],
     "title": "本期经管议题分布",
-    "caption": "口径：当日精选之2种顶刊与工作论文（共3篇）"
+    "caption": "口径：当日精选之8种顶刊与工作论文（共10篇）"
   },
   "leads": [
     {
-      "category": "英文·经济",
-      "title_zh": "人工智能苦涩教训何时成立",
-      "title_en": "When Does AI's Bitter Lesson Hold?",
-      "authors": "Joshua S. Gans",
+      "category": "英文·金融",
+      "title_zh": "国际货币竞争与安全资产声誉",
+      "title_en": "International Currency Competition",
+      "authors": "Christopher Clayton · Amanda Dos Santos · Matteo Maggiori · Jesse Schreger",
       "source": "NBER Working Papers · 2026年12月",
-      "url": "https://www.nber.org/papers/w36172#fromrss",
-      "question": "内置专家知识何时助推人工智能，又何时限制学习并压低系统表现？",
-      "method": "区分常规与罕见情境，比较保留、舍弃专家规则及重新学习决策的后果",
-      "finding": "专家规则在常规情境有效，却可能在罕见情境出错；当罕见情境改变有效信号时，舍弃规则并学习其决策可修正错误，保留规则则会封顶表现并遮蔽学习收益。",
-      "implication": "将算力成本与知识适用范围纳入规则取舍，为组织采用人工智能提供条件化判断",
+      "url": "https://www.nber.org/papers/w36175#fromrss",
+      "question": "各国如何通过放弃事后征收来竞争国际安全资产提供者的地位？",
+      "method": "构建政府向共同投资者借款的动态模型，分析声誉建立与竞争策略的互动机制。",
+      "finding": "竞争降低了高声誉带来的过度特权，削弱了建立声誉的激励，使更多国家陷入低声誉水平。既有在位者可利用此效应，通过增加发行来阻止新兴竞争者崛起。",
+      "implication": "揭示了国际货币体系中的竞争悖论，为理解美元霸权及多极化货币格局的演变提供了新的理论视角。",
       "keywords": [
-        "人工智能",
-        "专家规则",
-        "机器学习"
+        "货币竞争",
+        "安全资产",
+        "国家声誉"
       ],
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
+    },
+    {
+      "category": "英文·管理",
+      "title_zh": "前沿技术并购中的虚假信号理论",
+      "title_en": "Caveat Emptor: A Theory of False Signaling to Explain Technology Padding in Frontier-Technology Acquisitions",
+      "authors": "Yang Liu · Gautam Ahuja",
+      "source": "Administrative Science Quarterly · 2026年12月",
+      "url": "https://doi.org/10.1177/00018392261509131",
+      "question": "为何寻求被收购的企业会在前期通过专利申请来粉饰技术形象？",
+      "method": "基于斯宾塞信号模型构建虚假信号理论，并利用美国专利申请数据集进行实证检验。",
+      "finding": "企业为成为更具吸引力的收购目标，会在收购前申请专利以填充技术组合。研究发现了技术注水现象的证据，并阐释了其动机、实践方式及后果。",
+      "implication": "将信号理论拓展至前沿技术并购领域，警示收购方需警惕目标企业的策略性专利布局与信息误导。",
+      "keywords": [
+        "技术并购",
+        "虚假信号",
+        "专利注水"
+      ],
+      "journal_issn": "0001-8392",
+      "journal_name": "Administrative Science Quarterly"
+    },
+    {
+      "category": "中文·经济",
+      "title_zh": "分割住房市场中的按揭监管",
+      "title_en": "",
+      "authors": "Yushi Peng",
+      "source": "Management Science · 2026年12月",
+      "url": "https://doi.org/10.1287/mnsc.2025.02851",
+      "question": "在存在搜索摩擦的分割住房市场中，按揭监管如何影响房价与流动性？",
+      "method": "利用中国独特交易数据，估计异质性住房产品的挂牌、销售与购买结构模型。",
+      "finding": "通过反事实实验量化了按揭信贷条件变化对房价和市场流动性的影响，揭示了住房市场微观结构在政策传导中的作用。",
+      "implication": "为理解中国住房市场的分割特征与信贷政策效果提供了微观结构证据，助力精准调控。",
+      "keywords": [
+        "住房市场",
+        "按揭监管",
+        "搜索摩擦"
+      ],
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
     }
   ],
   "briefs": [
     {
+      "category": "econ_fin",
+      "title_zh": "做空者信息的传播悖论",
+      "title_en": "The Dissemination of Short-Sellers’ Information",
+      "authors": "Paolo Colla · Paolo Vitale",
+      "source": "Management Science · 2026年12月",
+      "tags": [
+        "信息披露",
+        "动态模型"
+      ],
+      "takeaway": "短视风险规避的袭击者在信息为正或足够负面时选择披露，以利用市场反应获利。",
+      "url": "https://doi.org/10.1287/mnsc.2026.00195",
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "噪声标签下的公司欺诈检测",
+      "title_en": "Detecting Corporate Fraud with Noisy Labels",
+      "authors": "Min Zhu · Liu Yang · Daniel Ahfock · You‐Gan Wang 等",
+      "source": "Management Science · 2026年12月",
+      "tags": [
+        "机器学习",
+        "欺诈检测"
+      ],
+      "takeaway": "开发双过程正例-未标记学习框架，分别建模欺诈实施与监管发现，解决标签延迟问题。",
+      "url": "https://doi.org/10.1287/mnsc.2024.05806",
+      "journal_issn": "0025-1909",
+      "journal_name": "Management Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "分布式时序差分学习的统计效率",
+      "title_en": "Statistical Efficiency of Distributional Temporal Difference Learning and Freedman’s Inequality in Hilbert Spaces",
+      "authors": "Peng Ling Yang · Liangyu Zhang · Zhihua Zhang",
+      "source": "Operations Research · 2026年12月",
+      "tags": [
+        "强化学习",
+        "统计效率"
+      ],
+      "takeaway": "建立分布式强化学习的有限样本分析，探讨准确学习回报分布所需的数据量。",
+      "url": "https://doi.org/10.1287/opre.2025.1639",
+      "journal_issn": "0030-364X",
+      "journal_name": "Operations Research"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "品牌中立内容营销与搜索优势",
+      "title_en": "Brand-Neutral Content Marketing and Endogenous Search Prominence",
+      "authors": "Michelle Y. Lu",
+      "source": "Marketing Science · 2026年12月",
+      "tags": [
+        "内容营销",
+        "搜索顺序"
+      ],
+      "takeaway": "品牌中立内容可使企业成为消费者首选搜索目的地，其价值取决于信息需求与对手定价。",
+      "url": "https://doi.org/10.1287/mksc.2023.0558",
+      "journal_issn": "0732-2399",
+      "journal_name": "Marketing Science"
+    },
+    {
+      "category": "mgmt",
+      "title_zh": "家庭与创业的跨学科整合",
+      "title_en": "The Family–Entrepreneurship Nexus: An Integrative Review and Future Research Agenda",
+      "authors": "Yifan Hao · Siqi Wang",
+      "source": "Journal of Management · 2026年12月",
+      "tags": [
+        "文献综述",
+        "创业研究"
+      ],
+      "takeaway": "整合1992至2026年间272篇文献，梳理家庭与创业交叉领域的碎片化研究现状。",
+      "url": "https://doi.org/10.1177/01492063261513692",
+      "journal_issn": "0149-2063",
+      "journal_name": "Journal of Management"
+    },
+    {
       "category": "working_papers",
-      "title_zh": "多阶段系统中的人机决策",
-      "title_en": "Human Decisions and Machine Predictions in Multistage Systems",
-      "authors": "E. Jason Baron 等",
+      "title_zh": "感知消费风险与家庭投资组合",
+      "title_en": "The Missing Covariance: Perceived Consumption Risk and Household Portfolio Choice",
+      "authors": "Olivier Coibion · Yuriy Gorodnichenko · Kiyea Jin · Michael Weber",
       "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "多阶段决策",
-        "儿童保护"
+        "家庭金融",
+        "主观预期"
       ],
-      "takeaway": "以儿童保护系统为例，热线筛查与调查相继进行，传统单阶段比较会显著高估算法收益。",
-      "url": "https://www.nber.org/papers/w36173#fromrss",
+      "takeaway": "直接调查万余美国受访者，发现感知协方差与人口统计特征几乎无关，挑战标准模型。",
+      "url": "https://www.nber.org/papers/w36176#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     },
     {
       "category": "working_papers",
-      "title_zh": "慢病传递与代际死亡关联",
-      "title_en": "Intergenerational Correlation in Mortality: The Role of Chronic Conditions",
-      "authors": "Dan Zeltzer 等",
+      "title_zh": "职业认证究竟认证了什么",
+      "title_en": "What Do Certifications Certify?",
+      "authors": "Mark L. Egan · Gregor Matvos · Amit Seru · Hanbin Yang",
       "source": "NBER Working Papers · 2026年12月",
       "tags": [
-        "行政理赔数据",
-        "代际健康"
+        "信息不对称",
+        "职业认证"
       ],
-      "takeaway": "连接以色列大型医疗体系跨代理赔数据，估计家族病史对应的发病风险及病后死亡风险。",
-      "url": "https://www.nber.org/papers/w36174#fromrss",
+      "takeaway": "研究美国金融顾问行业两百余种认证，探讨认证市场本身存在信息摩擦时的后果。",
+      "url": "https://www.nber.org/papers/w36177#fromrss",
       "journal_issn": "",
       "journal_name": "NBER Working Papers"
     }
@@ -105,19 +222,19 @@
   "footer_cols": [
     {
       "title": "方法与数据前沿",
-      "body": "今日三篇论文各守一种审慎：规则比较须辨认情境，算法评估须还原多阶段流程，代际健康研究则连接跨代理赔记录，分别估计发病与死亡风险。"
+      "body": "本期方法亮点纷呈：针对欺诈标签延迟的双过程正例-未标记学习框架，以及分布式时序差分学习的有限样本统计效率分析，为处理复杂数据提供了新工具。主观预期调查亦拓展了数据边界。"
     },
     {
       "title": "中国议题焦点",
-      "body": "本期候选未收录中国专题论文，不作牵强附会。可供参照者，是智能系统落地时保留何种规则、如何评估完整流程，以及慢病家族史的识别价值。"
+      "body": "中国独特的住房交易数据成为研究焦点。通过估计包含搜索摩擦的结构模型，研究量化了按揭信贷条件对分割市场中房价与流动性的影响，为理解中国房地产调控的微观机制提供了重要经验证据。"
     },
     {
       "title": "顶刊上新雷达",
-      "body": "本栏据实只列NBER三篇新工作论文，分别涉及人工智能知识、儿童保护多阶段决策与代际死亡关联；未获经管顶刊及中文论文候选，暂不虚列。"
+      "body": "管理学顶刊密集关注信息策略：ASQ揭示技术并购中的专利注水，MS探讨做空者信息披露与品牌中立内容营销，JOM则系统梳理家庭与创业的交叉研究，共同勾勒组织与市场的信息图景。"
     },
     {
       "title": "编者案头记",
-      "body": "案头三纸，皆提醒人勿被总量收益迷惑。规则有适用之境，审查有先后之序，健康有代际之链；把机制说清，方能让技术判断与公共决策多一分分寸。"
+      "body": "岁末观文，深感“信号”二字之重。无论是国家货币声誉、企业技术形象，抑或个人职业认证，皆在发送与解读之间博弈。去伪存真，不仅是模型的任务，更是市场良序运行的基石。"
     }
   ],
   "out_png": "newspaper_today.png",
