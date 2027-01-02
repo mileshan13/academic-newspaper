@@ -1,5 +1,5 @@
 {
-  "last_issue": 27,
+  "last_issue": 28,
   "sent_keys": [
     "10.1093/rfs/hhag067",
     "10.1093/rfs/hhaf094",
@@ -252,7 +252,23 @@
     "https://cjyj.sufe.edu.cn/j/j00001/article/details/n61rlud6-w7tk-lyld-uixj-2ur018opki7t",
     "https://cjyj.sufe.edu.cn/j/j00002/article/details/pnqcga4q-f9mg-o9x8-jxad-z8q6uhzwx6wf",
     "http://www.jryj.org.cn/cn/abstract/abstract1675.shtml",
-    "arxiv:2612.47244"
+    "arxiv:2612.47244",
+    "10.1111/1911-3846.70111",
+    "10.1257/aer.20230557",
+    "10.1257/aer.20231640",
+    "10.1016/j.jpubeco.2026.105850",
+    "10.1080/07350015.2026.2782832",
+    "10.1093/rof/rfag061",
+    "10.1287/mnsc.2023.04205",
+    "10.1287/mnsc.2024.08575",
+    "10.1002/sej.70077",
+    "10.1002/sej.70076",
+    "10.1177/00222437261522405",
+    "https://cjyj.sufe.edu.cn/j/j00001/article/details/nmn8bene-evzc-8ul3-ngmg-sdlqumzmkuxd",
+    "https://cjyj.sufe.edu.cn/j/j00001/article/details/pvbhsasw-3hgo-vwwx-nn1q-6wn7ythshgvf",
+    "https://cjyj.sufe.edu.cn/j/j00002/article/details/vmukr5gz-fcog-57cz-0drb-9lhh5vz1g1ug",
+    "https://nbr.nankai.edu.cn/nkglpl/article/abstract/251216619?st=article_issue",
+    "arxiv:2612.49269"
   ],
   "sent_dates": [
     "2026-12-06",
@@ -278,6 +294,7 @@
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
   ]
 }
